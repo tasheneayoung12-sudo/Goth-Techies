@@ -2927,7 +2927,7 @@ function processHackerCommand(cmd) {
       appendTerminalLog("raw", "<span class='text-neon-yellow font-bold'>glitch</span> - Trigger a screen neural distortion waveform", true);
       appendTerminalLog("raw", "<span class='text-neon-yellow font-bold'>whoami</span> - Display Tashenea's short blurb & operative profile", true);
       appendTerminalLog("raw", "<span class='text-neon-yellow font-bold'>projects / vault</span> - Output featured top CS archive projects", true);
-      appendTerminalLog("raw", "<span class='text-neon-yellow font-bold'>stack / skills</span> - Output tech stack and engineering pipelines", true);
+      appendTerminalLog("raw", "<span class='text-neon-yellow font-bold'>skills</span> - Output tech stack and engineering pipelines", true);
       appendTerminalLog("raw", "<span class='text-neon-yellow font-bold'>dossier / bio</span> - Read Tashenea's profile data", true);
       appendTerminalLog("raw", "<span class='text-neon-yellow font-bold'>trex / dino</span> - Launch T-Rex Google Dino Run Arcade Game", true);
       appendTerminalLog("raw", "<span class='text-neon-yellow font-bold'>socials / links</span> - Display official YouTube, Instagram & TikTok channels", true);
@@ -3005,7 +3005,6 @@ function processHackerCommand(cmd) {
       break;
 
     case "skills":
-    case "stack":
       appendTerminalLog("system", "⚡ ENGINEERING PIPELINES & SKILL MATRIX:");
       appendTerminalLog("raw", "<span class='text-neon-green font-bold'>[LANGUAGES]:</span> C++, Python, JavaScript (ES6+), TypeScript, HTML5, CSS3/Tailwind", true);
       appendTerminalLog("raw", "<span class='text-neon-magenta font-bold'>[BACKEND]:</span> Node.js, Express, MongoDB, Firebase, Web Audio API, REST APIs", true);
