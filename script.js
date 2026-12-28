@@ -496,15 +496,109 @@ const state = {
   ],
   archiveLogs: [
     {
-      id: "arch_01",
+      id: "arch_gothtechies",
+      hash: "0xGT2601",
+      title: "Goth Techies — Full-Stack Portfolio & Community Hub",
+      category: "WEB_CODE",
+      date: "2026",
+      description: "Custom cyber-goth full-stack web platform featuring interactive Web Audio synthesis, live MongoDB Atlas community recommendations, Web3Forms contact delivery, and an accessible Plain English mode.",
+      tags: ["HTML5", "Tailwind CSS", "JavaScript", "Node.js", "Express", "MongoDB Atlas", "REST APIs"],
+      status: "LIVE",
+      extendedLog: "Designed and engineered as the digital home for Goth Techies—blending alternative aesthetics with full-stack engineering. Built with a Node.js and Express backend, MongoDB Atlas persistence, input sanitization, rate limiting, security headers, Web Audio sound design, and a custom neon CRT interface."
+    },
+    {
+      id: "arch_trex",
+      hash: "0x7R3X99",
+      title: "T-Rex Dino Run (Cyber-Goth Edition)",
+      category: "WEB_CODE",
+      date: "2026",
+      description: "Playable browser recreation of the classic Chrome Dino Runner built in HTML5 Canvas—jump over cyber spikes, duck under drones, toggle themes, and beat your saved high score.",
+      tags: ["HTML5 Canvas", "JavaScript", "Arcade Game", "Web Audio", "Physics Engine"],
+      status: "PLAYABLE",
+      extendedLog: "Built with a 60 FPS requestAnimationFrame game loop, custom AABB collision detection hitboxes, escalating speed physics, Web Audio synthesizer jump and game-over sound effects, mobile touch controls, and persistent high scores stored in local storage.",
+      embedHtml: `<div class="mt-4 border-t border-white/5 pt-4">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-neon-yellow uppercase font-bold tracking-wider text-[11px] flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-neon-yellow animate-ping"></span>
+            INTERACTIVE_ARCADE_DEMO
+          </span>
+          <button onclick="window.switchCodingSubTab('trex')" class="px-3 py-1 bg-neon-magenta/20 hover:bg-neon-magenta/40 text-neon-magenta border border-neon-magenta/50 rounded text-xs font-terminal tracking-wider transition-all shadow-[0_0_10px_rgba(255,0,127,0.3)] cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i> LAUNCH GAME
+          </button>
+        </div>
+        <div class="bg-black/60 border border-neon-cyan/30 rounded-lg p-3 text-center">
+          <p class="text-xs text-zinc-300 font-sans mb-3">Click below to play the interactive T-Rex Dino Run right here on the page!</p>
+          <button onclick="window.switchCodingSubTab('trex')" class="w-full py-2.5 bg-gradient-to-r from-neon-purple via-neon-magenta to-neon-cyan text-white font-terminal font-bold rounded tracking-widest uppercase hover:brightness-110 shadow-[0_0_15px_rgba(255,0,127,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer text-xs">
+            🦖 PLAY T-REX DINO RUN NOW
+          </button>
+        </div>
+      </div>`
+    },
+    {
+      id: "arch_cifar10",
+      hash: "0xDL10AI",
+      title: "Deep Learning & Image Classification (CIFAR-10)",
+      category: "AI_CS",
+      date: "2026",
+      description: "Graduate AI/ML project working with the CIFAR-10 image dataset—covering image inspection, data cleaning, preprocessing pipelines, data augmentation, and deep learning preparation.",
+      tags: ["Python", "Deep Learning", "CIFAR-10", "Data Augmentation", "Computer Vision"],
+      status: "COMPLETED",
+      extendedLog: "Completed as part of my M.S. in Computer Science (AI & Machine Learning specialization) at Western Governors University. Focused on preparing real-world image data for neural network training through visual inspection, normalization, cleaning, and augmentation strategies to improve model generalization."
+    },
+    {
+      id: "arch_nlp",
+      hash: "0xNLP402",
+      title: "Natural Language Processing Workflows",
+      category: "AI_CS",
+      date: "2026",
+      description: "Computational approaches to human language, text preprocessing, tokenization, and applied NLP workflows built with Python and modern NLP libraries.",
+      tags: ["Python", "NLP", "Text Processing", "Machine Learning", "WGU M.S."],
+      status: "COMPLETED",
+      extendedLog: "Explored how machines parse, clean, represent, and extract meaning from human language. Built hands-on Python pipelines for text normalization, feature extraction, and language modeling workflows."
+    },
+    {
+      id: "arch_algo",
+      hash: "0xALG301",
+      title: "Algorithm Development: Shortest-Path Analysis",
+      category: "AI_CS",
+      date: "2025",
+      description: "Implemented and evaluated Dijkstra's and Bellman-Ford shortest-path graph algorithms to compare runtime performance, edge-case behavior, and algorithmic efficiency.",
+      tags: ["Algorithms", "Dijkstra", "Bellman-Ford", "Graph Theory", "Performance Analysis"],
+      status: "COMPLETED",
+      extendedLog: "Implemented both Dijkstra's algorithm and the Bellman-Ford algorithm from first principles, benchmarking computational complexity, negative-weight edge handling, and scalability across varying graph densities."
+    },
+    {
+      id: "arch_ai_foundations",
+      hash: "0xAI2027",
+      title: "AI Foundations & Advanced AI Systems (WGU M.S.)",
+      category: "AI_CS",
+      date: "2026–2027",
+      description: "Ongoing graduate computer science work spanning data preparation, clustering, categorization, core AI problem-solving, responsible AI, and advanced computational systems.",
+      tags: ["Artificial Intelligence", "Clustering", "Responsible AI", "AI Ethics", "WGU M.S."],
+      status: "IN PROGRESS",
+      extendedLog: "Actively advancing through Western Governors University's M.S. in Computer Science (AI & ML specialization, anticipated graduation February 2027), combining technical implementation with a strong focus on responsible AI, algorithmic accountability, and ethics."
+    },
+    {
+      id: "arch_linux",
+      hash: "0xSH3LL7",
+      title: "UNIX & Linux Shell Automation Scripts",
+      category: "WEB_CODE",
+      date: "2024",
+      description: "Automated Bash and shell scripting toolkit for user account provisioning, deletion, permissions handling, and routine administrative workflows in Linux environments.",
+      tags: ["Linux", "UNIX", "Bash", "Shell Scripting", "Systems Admin"],
+      status: "COMPLETED",
+      extendedLog: "Developed reliable shell scripts to automate repetitive system administration tasks—including bulk user creation, safe account removal, validation checks, and environment setup across UNIX/Linux systems."
+    },
+    {
+      id: "arch_capybara",
       hash: "0x8F9C11",
-      title: "Lego Capybara AI Video & Cyberpunk OS UI",
-      category: "STUDENT_WORK",
-      date: "2026-06-18",
-      description: "Student Work Project: Interactive Canva AI Video animation featuring Lego Capybara alongside an offline-first browser OS using Tailwind v4, Web Audio synthesis, and dynamic responsive layout blocks.",
-      tags: ["Student Work", "Lego Capybara", "Canva Video", "AI Animation", "Tailwind 4"],
-      status: "COMPILED",
-      extendedLog: "Student work project: Interactive Lego Capybara AI video animation uplink embedded alongside optimized browser OS UI structure, custom Web Audio synthesis, and CRT matrix aesthetic controls.",
+      title: "Lego Capybara — AI Video Animation",
+      category: "CONTENT",
+      date: "2026",
+      description: "Creative Canva AI video animation project featuring a Lego Capybara, showcasing playful AI-assisted storytelling and digital media production.",
+      tags: ["Canva Video", "AI Animation", "Digital Storytelling", "Creative Tech"],
+      status: "LIVE",
+      extendedLog: "Playful AI-assisted animation project exploring how generative media tools and creative direction come together to make short-form visual storytelling fun and approachable.",
       embedHtml: `<div class="mt-4 border-t border-white/5 pt-4">
         <div class="flex items-center justify-between mb-2">
           <span class="text-neon-cyan uppercase block text-[10px] font-bold tracking-wider flex items-center gap-1.5">
@@ -512,7 +606,7 @@ const state = {
             AI_VIDEO_UPLINK://STREAM_READY
           </span>
           <button onclick="window.replayCanvaVideo()" class="px-2.5 py-1 border border-neon-cyan/30 hover:border-neon-cyan bg-neon-cyan/15 hover:bg-neon-cyan/30 text-neon-cyan rounded text-[10px] font-mono tracking-wider transition-all duration-300 flex items-center gap-1.5 cursor-pointer hover:shadow-[0_0_8px_rgba(0,245,255,0.4)]">
-            <i data-lucide="rotate-ccw" class="w-3 h-3"></i> REPLAY_STREAM
+            <i data-lucide="rotate-ccw" class="w-3 h-3"></i> REPLAY
           </button>
         </div>
         <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%; padding-bottom: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.5); overflow: hidden; border-radius: 8px; will-change: transform;" class="border border-neon-cyan/20">
@@ -523,94 +617,57 @@ const state = {
           </iframe>
         </div>
         <div class="mt-2 text-[10px] font-sans text-zinc-500 flex justify-between items-center">
-          <span>Video: <a href="https://www.canva.com/design/DAHOqcFLJg8/3wvBD1Hxxf6HFVs7tbgJ-w/watch?utm_content=DAHOqcFLJg8&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener" class="text-neon-cyan hover:underline font-bold">Lego-Capybara</a></span>
-          <span>By Tashenea Burns-young</span>
+          <span>Video: <a href="https://www.canva.com/design/DAHOqcFLJg8/3wvBD1Hxxf6HFVs7tbgJ-w/watch?utm_content=DAHOqcFLJg8&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener noreferrer" class="text-neon-cyan hover:underline font-bold">Lego-Capybara</a></span>
+          <span>By Tashenea Burns-Young</span>
         </div>
       </div>`
     },
     {
-      id: "arch_trex",
-      hash: "0x7R3X99",
-      title: "T-Rex Game - Google Dino Run (Cyber-Goth Edition)",
-      category: "STUDENT_WORK",
-      date: "2026-07-25",
-      description: "Student Work Project: Playable recreation of the famous Chrome Dino Runner. Jump over cacti & cyber spikes, duck under flying drones, and track high scores in real-time.",
-      tags: ["Student Work", "HTML5 Canvas", "JavaScript", "Arcade Game", "Physics Engine"],
-      status: "PLAYABLE",
-      extendedLog: "Student work project: Full physics state engine compiled with 60 FPS requestAnimationFrame loop, collision detection hitboxes, Web Audio synthesizer jump SFX, mobile touch gesture controls, and persistent high scores stored in browser memory.",
+      id: "arch_tashtalks",
+      hash: "0xTASH01",
+      title: "TashTalks — LinkedIn Newsletter",
+      category: "CONTENT",
+      date: "2026",
+      description: "Thought leadership newsletter exploring the intersection of lived experience, computer science, education, and career growth—including 'The Skills I Had Before I Knew Their Names.'",
+      tags: ["Writing", "LinkedIn Newsletter", "Tech Careers", "Systems Thinking"],
+      status: "LIVE",
+      extendedLog: "Through TashTalks, I reflect on how the skills people develop while navigating complex real-world systems translate directly into computational thinking, problem-solving, and technical capability.",
       embedHtml: `<div class="mt-4 border-t border-white/5 pt-4">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-neon-yellow uppercase font-bold tracking-wider text-[11px] flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-neon-yellow animate-ping"></span>
-            STUDENT_WORK_ARCADE_SIMULATION
-          </span>
-          <button onclick="window.switchCodingSubTab('trex')" class="px-3 py-1 bg-neon-magenta/20 hover:bg-neon-magenta/40 text-neon-magenta border border-neon-magenta/50 rounded text-xs font-terminal tracking-wider transition-all shadow-[0_0_10px_rgba(255,0,127,0.3)] cursor-pointer flex items-center gap-1.5">
-            <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i> LAUNCH FULLSCREEN GAME
-          </button>
-        </div>
-        <div class="bg-black/60 border border-neon-cyan/30 rounded-lg p-3 text-center">
-          <p class="text-xs text-zinc-300 font-sans mb-3">Click below to launch the interactive T-Rex Runner student work game!</p>
-          <button onclick="window.switchCodingSubTab('trex')" class="w-full py-2.5 bg-gradient-to-r from-neon-purple via-neon-magenta to-neon-cyan text-white font-terminal font-bold rounded tracking-widest uppercase hover:brightness-110 shadow-[0_0_15px_rgba(255,0,127,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer text-xs">
-            🦖 PLAY T-REX DINO RUN NOW
-          </button>
-        </div>
+        <a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7537311970912489472" target="_blank" rel="noopener noreferrer" onclick="playCyberSound('click')" class="w-full py-2.5 px-4 bg-neon-purple/20 hover:bg-neon-purple/30 text-white border border-neon-purple/50 rounded-lg font-terminal font-bold tracking-wider uppercase transition-all flex items-center justify-center gap-2 text-xs">
+          <i data-lucide="linkedin" class="w-4 h-4 text-neon-purple"></i>
+          <span>Subscribe to TashTalks on LinkedIn</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-neon-purple"></i>
+        </a>
       </div>`
     },
     {
-      id: "arch_02",
-      hash: "0x3A2B5E",
-      title: "Sacred Code AI Wisdom Parser",
-      category: "AI_EXPERIMENT",
-      date: "2026-04-12",
-      description: "An experimental natural language processing model that maps ethical principles and Biblical prompts into digital workspace tasks.",
-      tags: ["Python", "HuggingFace", "BERT", "Text Classification"],
-      status: "ARCHIVED",
-      extendedLog: "Uncompromising semantic classifications loaded. Proven that Christian value alignments in code environments increase developer wellness and operational stability."
-    },
-    {
-      id: "arch_03",
-      hash: "0xF7C3D0",
-      title: "Master's Thesis: Neural Network Weight Viz",
-      category: "STUDENT_WORK",
-      date: "2026-05-01",
-      description: "Master's academic work in AI visualizing deep layers of neural networks during reinforcement training on simulated hex environments.",
-      tags: ["AI", "PyTorch", "D3.js", "Neural Nets"],
-      status: "EXECUTING",
-      extendedLog: "Visualized feed-forward weight adjustments in real time during backpropagation. Visualizations rendered beautifully inside WebGL sandbox, proving cognitive structures can be styled with dark synthwave schemes."
-    },
-    {
-      id: "arch_church",
-      hash: "0x777EPC",
-      title: "Lighthouse Evangelistic Prayer Cathedral (formerly EPC)",
-      category: "VALUES",
-      date: "2026-07-29",
-      description: "My Church Home — Lighthouse Evangelistic Prayer Cathedral (formerly known as EPC), overseen by Apostle and Bishop Dr. Louvell A. Anderson (serving since 1998) alongside Presiding Prelate Bishop J. Faraja Kafela.",
-      tags: ["Church Home", "Apostolic Guidance", "Evangelistic Prayer Cathedral", "Faith & Purpose", "Spiritual Refuge"],
-      status: "LIGHT_SOURCE",
-      extendedLog: "Lighthouse Evangelistic Prayer Cathedral (formerly known as EPC) is a vibrant, Spirit-filled house of worship and spiritual refuge dedicated to fervent prayer, evangelism, community transformation, and biblical truth. Overseen faithfully by Apostle and Bishop Dr. Louvell A. Anderson (serving since 1998) alongside Presiding Prelate Bishop J. Faraja Kafela, the cathedral stands as a beacon of divine light, empowering believers through apostolic leadership, divine truth, and transformative faith.",
-      embedHtml: `<div class="mt-3 p-3.5 bg-black/60 border border-neon-purple/40 rounded-lg flex flex-col gap-2 font-sans shadow-[0_0_15px_rgba(157,78,221,0.2)]">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-terminal font-bold text-neon-purple uppercase flex items-center gap-1.5">
-            <span>✝️ LIGHTHOUSE EVANGELISTIC PRAYER CATHEDRAL</span>
-          </span>
-          <span class="px-2 py-0.5 text-[9px] font-mono bg-neon-purple/20 text-neon-purple border border-neon-purple/40 rounded uppercase font-bold">FORMERLY EPC</span>
-        </div>
-        <div class="text-xs text-zinc-300 space-y-1">
-          <p><strong class="text-white">Apostolic Leadership:</strong> Overseen by <strong>Apostle and Bishop Dr. Louvell A. Anderson</strong> (serving since 1998) alongside <strong>Presiding Prelate Bishop J. Faraja Kafela</strong>.</p>
-          <p><strong class="text-white">Church Summary:</strong> A vibrant, Spirit-filled house of worship and spiritual refuge dedicated to fervent prayer, evangelism, community outreach, and empowering believers through apostolic truth and divine purpose.</p>
-        </div>
+      id: "arch_quietbloom",
+      hash: "0xQB2026",
+      title: "Quiet Bloom — Digital Productivity Shop",
+      category: "VENTURES",
+      date: "2026",
+      description: "A digital product initiative centered on gentle productivity, personal growth, intentional goal-setting, organization, and printable resources built for sustainable progress.",
+      tags: ["Digital Products", "Gumroad", "Productivity", "Entrepreneurship"],
+      status: "LIVE",
+      extendedLog: "Quiet Bloom offers thoughtfully designed printable planners, templates, and gentle productivity tools created to support sustainable daily progress without burnout.",
+      embedHtml: `<div class="mt-4 border-t border-white/5 pt-4">
+        <a href="https://quietbloompdfs.gumroad.com/" target="_blank" rel="noopener noreferrer" onclick="playCyberSound('click')" class="w-full py-2.5 px-4 bg-neon-green/15 hover:bg-neon-green/25 text-neon-green border border-neon-green/50 rounded-lg font-terminal font-bold tracking-wider uppercase transition-all flex items-center justify-center gap-2 text-xs">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>Visit Quiet Bloom on Gumroad</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
       </div>`
     },
     {
-      id: "arch_04",
-      hash: "0x4D0E12",
-      title: "Goth Techie Empowerment Framework",
-      category: "VALUES",
-      date: "2026-03-30",
-      description: "A comprehensive guide, resource directory, and open-source starter folder enabling Goth Techies globally to study computer science and build spooky content.",
-      tags: ["Mentorship", "Teaching", "Gaming", "Resource Kit"],
-      status: "COMPILED",
-      extendedLog: "Authored detailed workflows on educational curricula, live streaming schedules, building gothic narratives, and mentoring young women in AI."
+      id: "arch_bitznbrains",
+      hash: "0xBNB001",
+      title: "BitzNBrainsCo — Animated CS & AI Education",
+      category: "VENTURES",
+      date: "Upcoming",
+      description: "Upcoming creative tech education brand making computer science and artificial intelligence fun, accessible, and approachable through animated storytelling and original characters.",
+      tags: ["CS Education", "AI Literacy", "Animation", "Storytelling", "Work in Progress"],
+      status: "UPCOMING",
+      extendedLog: "BitzNBrainsCo is currently in development with a clear mission: inspire curiosity, build confidence, and empower the next generation of tech thinkers through beginner-friendly educational stories and creative characters."
     }
   ],
   transmissions: []
@@ -2417,22 +2474,29 @@ function toggleSkillDetail(id) {
 }
 
 // Project Archive diagnostics display
-let activeLogId = "arch_01";
-const filters = ["ALL", "CODING", "AI_EXPERIMENT", "STUDENT_WORK", "VALUES"];
+let activeLogId = "arch_gothtechies";
+const filters = ["ALL", "AI_CS", "WEB_CODE", "CONTENT", "VENTURES"];
 let selectedFilter = "ALL";
 
-function initArchive() {
-  renderArchiveLogsList();
-  
+const ARCHIVE_CATEGORY_LABELS = {
+  AI_CS: "AI & Graduate CS",
+  WEB_CODE: "Web, Code & Games",
+  CONTENT: "Content & Media",
+  VENTURES: "Ventures & Products"
+};
+
+function renderLogDiagnosticsPanel(log) {
   const detailsContainer = document.getElementById("log-diagnostics-details");
-  const log = state.archiveLogs.find(l => l.id === activeLogId);
-  if (log && detailsContainer) {
+  if (!detailsContainer) return;
+
+  if (log) {
+    const categoryLabel = ARCHIVE_CATEGORY_LABELS[log.category] || log.category;
     detailsContainer.innerHTML = `
       <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-neon-cyan to-transparent animate-pulse-glow"></div>
 
       <div class="flex items-center justify-between border-b border-white/5 pb-2">
-        <span class="text-neon-cyan uppercase font-bold tracking-wider">LOG BUFFER DIAGNOSTICS</span>
-        <span class="text-zinc-600 font-bold">${log.hash}</span>
+        <span class="text-neon-cyan uppercase font-bold tracking-wider">PROJECT DETAILS</span>
+        <span class="text-zinc-500 font-bold text-[10px] uppercase">${categoryLabel}</span>
       </div>
 
       <div class="flex flex-col gap-2">
@@ -2440,7 +2504,7 @@ function initArchive() {
           ${log.title}
         </div>
         <div>
-          <span class="text-zinc-500 uppercase block mb-1">Extended Log Metrics:</span>
+          <span class="text-zinc-500 uppercase block mb-1">Overview:</span>
           <div class="text-zinc-300 font-sans leading-relaxed text-xs p-2.5 bg-cyber-dark rounded border border-white/5">
             ${log.extendedLog}
           </div>
@@ -2449,7 +2513,7 @@ function initArchive() {
       </div>
 
       <div>
-        <span class="text-zinc-500 uppercase block mb-1.5">Active Tech Tokens:</span>
+        <span class="text-zinc-500 uppercase block mb-1.5">Skills &amp; Tech Stack:</span>
         <div class="flex flex-wrap gap-1.5">
           ${log.tags.map(tag => `
             <span class="px-2 py-1 border border-neon-cyan/20 bg-neon-cyan/5 text-neon-cyan rounded text-[10px]">
@@ -2460,16 +2524,40 @@ function initArchive() {
       </div>
 
       <div class="border-t border-white/5 pt-3 mt-1 flex justify-between items-center text-[10px] text-zinc-500">
-        <span>COMPILER: v19.2.0-secure</span>
-        <span>STATUS: SECURE_VAULT</span>
+        <span>YEAR: ${log.date}</span>
+        <span>STATUS: ${log.status}</span>
       </div>
     `;
-    lucide.createIcons();
+  } else {
+    detailsContainer.innerHTML = `
+      <div class="border border-white/5 bg-cyber-dark/40 rounded-lg p-8 flex flex-col justify-center items-center text-center text-zinc-500 font-terminal gap-4.5 min-h-[340px]">
+        <div class="w-12 h-12 border border-white/10 rounded-full flex items-center justify-center bg-black/20 text-zinc-600 animate-pulse">
+          <i data-lucide="folder-git" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-zinc-400 font-bold uppercase mb-1">PICK A PROJECT TO PREVIEW</div>
+          <p class="text-xs font-sans text-zinc-500 max-w-xs leading-relaxed">
+            Click any project card on the left to view its full overview, tech stack, and live links or demos.
+          </p>
+        </div>
+      </div>
+    `;
+  }
+  lucide.createIcons();
+}
+
+function initArchive() {
+  renderArchiveLogsList();
+
+  const initialLog = state.archiveLogs.find(l => l.id === activeLogId) || state.archiveLogs[0];
+  if (initialLog) {
+    activeLogId = initialLog.id;
+    renderLogDiagnosticsPanel(initialLog);
   }
 
   // Check URL params for T-Rex Game deep link
   if (window.location.hash === "#trex" || window.location.search.includes("trex") || window.location.search.includes("dino")) {
-    filterArchive("CODING");
+    filterArchive("WEB_CODE");
     switchCodingSubTab("trex");
   }
 }
@@ -2489,21 +2577,36 @@ function filterArchive(filter) {
   });
 
   const subtabsBar = document.getElementById("coding-subtabs-bar");
+  const showTrexBar = filter === "WEB_CODE" || filter === "ALL";
   if (subtabsBar) {
-    if (filter === "CODING" || filter === "STUDENT_WORK" || filter === "ALL") {
+    if (showTrexBar) {
       subtabsBar.classList.remove("hidden");
     } else {
       subtabsBar.classList.add("hidden");
     }
   }
 
-  if (codingSubTab === "trex" && (filter === "CODING" || filter === "STUDENT_WORK" || filter === "ALL")) {
+  if (codingSubTab === "trex" && showTrexBar) {
     switchCodingSubTab("trex");
   } else {
+    codingSubTab = "list";
+    const listBtn = document.getElementById("subtab-btn-list");
+    const trexBtn = document.getElementById("subtab-btn-trex");
+    if (listBtn) listBtn.className = "px-3 py-1.5 rounded font-terminal font-bold transition-all bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/50 shadow-[0_0_8px_rgba(0,245,255,0.2)] flex items-center gap-1.5 cursor-pointer";
+    if (trexBtn) trexBtn.className = "px-3 py-1.5 rounded font-terminal font-bold transition-all text-zinc-400 hover:text-neon-yellow border border-white/10 hover:border-neon-yellow/40 bg-black/40 flex items-center gap-2 cursor-pointer group";
+
     const gameWorkspace = document.getElementById("trex-game-workspace");
     const logsList = document.getElementById("archive-logs-list");
     if (gameWorkspace) gameWorkspace.classList.add("hidden");
     if (logsList) logsList.classList.remove("hidden");
+
+    const filtered = selectedFilter === "ALL"
+      ? state.archiveLogs
+      : state.archiveLogs.filter(l => l.category === selectedFilter);
+    if (filtered.length > 0 && !filtered.some(l => l.id === activeLogId)) {
+      activeLogId = filtered[0].id;
+      renderLogDiagnosticsPanel(filtered[0]);
+    }
     renderArchiveLogsList();
   }
 }
@@ -2526,18 +2629,21 @@ function renderArchiveLogsList() {
         : 'border-white/5 bg-cyber-dark/40 hover:border-white/15'
     }`;
     
-    let statusClass = "border-zinc-500 text-zinc-500 bg-zinc-500/5";
-    if (log.status === "EXECUTING") statusClass = "border-neon-green/30 text-neon-green bg-neon-green/5 animate-pulse";
-    if (log.status === "COMPILED") statusClass = "border-neon-cyan/25 text-neon-cyan bg-neon-cyan/5";
+    let statusClass = "border-zinc-500 text-zinc-400 bg-zinc-500/10";
+    if (log.status === "LIVE") statusClass = "border-neon-green/40 text-neon-green bg-neon-green/10 font-bold";
+    if (log.status === "COMPLETED") statusClass = "border-neon-cyan/30 text-neon-cyan bg-neon-cyan/10";
     if (log.status === "PLAYABLE") statusClass = "border-neon-yellow/40 text-neon-yellow bg-neon-yellow/10 font-bold animate-pulse";
-    if (log.status === "LIGHT_SOURCE") statusClass = "border-neon-purple/50 text-neon-purple bg-neon-purple/20 font-bold shadow-[0_0_8px_rgba(157,78,221,0.3)]";
+    if (log.status === "IN PROGRESS") statusClass = "border-neon-magenta/40 text-neon-magenta bg-neon-magenta/10";
+    if (log.status === "UPCOMING") statusClass = "border-neon-purple/40 text-neon-purple bg-neon-purple/15 font-bold";
+
+    const categoryLabel = ARCHIVE_CATEGORY_LABELS[log.category] || log.category;
 
     div.innerHTML = `
       <div class="flex justify-between items-center text-[10px] sm:text-xs font-mono">
         <div class="flex items-center gap-2">
           <span class="text-neon-cyan font-bold">${log.hash}</span>
           <span class="text-zinc-600">|</span>
-          <span class="text-zinc-500 uppercase">${log.category}</span>
+          <span class="text-zinc-400 uppercase">${categoryLabel}</span>
         </div>
         <div class="flex items-center gap-2">
           <span class="text-zinc-500">${log.date}</span>
@@ -2549,11 +2655,11 @@ function renderArchiveLogsList() {
 
       <div class="flex justify-between items-start gap-4">
         <div>
-          <h3 class="text-sm md:text-base font-terminal font-bold uppercase text-white tracking-wide hover:text-neon-purple transition-colors flex items-center gap-2">
+          <h3 class="text-sm md:text-base font-terminal font-bold uppercase text-white tracking-wide hover:text-neon-purple transition-colors flex items-center gap-2 flex-wrap">
             <span>${log.title}</span>
             ${log.id === "arch_trex" ? '<span class="px-1.5 py-0.2 bg-neon-magenta/20 text-neon-magenta text-[9px] rounded border border-neon-magenta/40">GAME</span>' : ''}
           </h3>
-          <p class="text-xs font-sans text-zinc-400 mt-1 lines-clamp-2 leading-relaxed">
+          <p class="text-xs font-sans text-zinc-400 mt-1 leading-relaxed">
             ${log.description}
           </p>
         </div>
@@ -3237,63 +3343,8 @@ function selectLogDiagnostics(id) {
   // Re-render list to highlight correct item
   renderArchiveLogsList();
 
-  const detailsContainer = document.getElementById("log-diagnostics-details");
   const log = state.archiveLogs.find(l => l.id === id);
-
-  if (log) {
-    detailsContainer.innerHTML = `
-      <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-neon-cyan to-transparent animate-pulse-glow"></div>
-
-      <div class="flex items-center justify-between border-b border-white/5 pb-2">
-        <span class="text-neon-cyan uppercase">LOG BUFFER DIAGNOSTICS</span>
-        <span class="text-zinc-600 font-bold">${log.hash}</span>
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <div class="text-white text-sm font-terminal font-bold uppercase tracking-wider mb-1">
-          ${log.title}
-        </div>
-        <div>
-          <span class="text-zinc-500 uppercase block mb-1">Extended Log Metrics:</span>
-          <div class="text-zinc-300 font-sans leading-relaxed text-xs p-2.5 bg-cyber-dark rounded border border-white/5">
-            ${log.extendedLog}
-          </div>
-        </div>
-        ${log.embedHtml ? log.embedHtml : ""}
-      </div>
-
-      <div>
-        <span class="text-zinc-500 uppercase block mb-1.5">Active Tech Tokens:</span>
-        <div class="flex flex-wrap gap-1.5">
-          ${log.tags.map(tag => `
-            <span class="px-2 py-1 border border-neon-cyan/20 bg-neon-cyan/5 text-neon-cyan rounded text-[10px]">
-              #${tag}
-            </span>
-          `).join("")}
-        </div>
-      </div>
-
-      <div class="border-t border-white/5 pt-3 mt-1 flex justify-between items-center text-[10px] text-zinc-500">
-        <span>COMPILER: v19.2.0-secure</span>
-        <span>STATUS: SECURE_VAULT</span>
-      </div>
-    `;
-  } else {
-    detailsContainer.innerHTML = `
-      <div class="border border-white/5 bg-cyber-dark/40 rounded-lg p-8 flex flex-col justify-center items-center text-center text-zinc-500 font-terminal gap-4.5 min-h-[340px]">
-        <div class="w-12 h-12 border border-white/10 rounded-full flex items-center justify-center bg-black/20 text-zinc-600 animate-pulse">
-          <i data-lucide="folder-git" class="w-6 h-6"></i>
-        </div>
-        <div>
-          <div class="text-zinc-400 font-bold uppercase mb-1">DIAGNOSTICS BUFFER IDLE</div>
-          <p class="text-xs font-sans text-zinc-500 max-w-xs leading-relaxed">
-            Select any project, AI experiment, or student logging protocol from the Data Vault directory file listing to boot diagnostics.
-          </p>
-        </div>
-      </div>
-    `;
-  }
-  lucide.createIcons();
+  renderLogDiagnosticsPanel(log);
 }
 
 // Tunnel Transmission Tab view
@@ -4053,7 +4104,7 @@ function processHackerCommand(cmd) {
     case "play":
       appendTerminalLog("success", "🦖 BOOTING CYBER-GOTH T-REX GAME ENGINE...");
       if (document.getElementById("trex-game-workspace")) {
-        filterArchive("CODING");
+        filterArchive("WEB_CODE");
         switchCodingSubTab("trex");
         const el = document.getElementById("coding-subtabs-bar");
         if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -4386,13 +4437,14 @@ function bindNeuralTabClicks() {
       const cat = btn.getAttribute('data-filter-btn');
       const catColors = {
         'ALL': 'purple',
-        'CODING': 'cyan',
-        'AI_EXPERIMENT': 'magenta',
-        'STUDENT_WORK': 'yellow',
-        'VALUES': 'green'
+        'AI_CS': 'magenta',
+        'WEB_CODE': 'cyan',
+        'CONTENT': 'yellow',
+        'VENTURES': 'green'
       };
       if (catColors[cat]) {
-        setNeuralWavelengthTheme(catColors[cat], `VAULT // ${cat}`, null, true);
+        const label = ARCHIVE_CATEGORY_LABELS[cat] || cat;
+        setNeuralWavelengthTheme(catColors[cat], `PROJECTS // ${label.toUpperCase()}`, null, true);
       }
     });
   });
@@ -4455,13 +4507,12 @@ const JARGON_TO_PLAIN_MAP = {
   // Vault (Projects) Page
   "INDEX_LOG://PROJECT_ARCHIVE://PORTFOLIO_LOGS": "Projects & Code Portfolio",
   "DATA_VAULT://SYSTEM_LOGS // Projects & Code Archive": "My Projects & Code Gallery",
-  "Archived systems files, neural network weights, open-source empowerment packages, and real computer science projects. Click to query individual log buffers.": "Browse my student projects, AI experiments, coding demos, and playable games. Click any project to see the full details!",
   "📁 ALL": "📁 All Projects",
-  "📁 CODING": "📁 Coding",
-  "📁 AI_EXPERIMENT": "📁 AI Projects",
-  "📁 STUDENT_WORK": "📁 School & Student Work",
-  "✝️ PURPOSES // VALUES": "✝️ Faith & Community",
-  "📁 CODING PROJECTS": "📁 Project List",
+  "🧠 AI & GRADUATE CS": "🧠 AI & Grad CS",
+  "💻 WEB, CODE & GAMES": "💻 Web, Code & Games",
+  "🎬 CONTENT & MEDIA": "🎬 Content & Media",
+  "🚀 VENTURES & PRODUCTS": "🚀 Ventures & Products",
+  "📁 PROJECT LIST": "📁 Project List",
   "🦖 T-REX GAME (DINO RUN)": "🦖 Play Dino Run Game",
   "MODULE://CANVAS_DINO_ENGINE": "Playable Browser Game",
   "T-REX DINO RUN // GOOGLE DINO GAME": "Playable Dino Runner Game",
