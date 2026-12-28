@@ -232,18 +232,18 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Left Panel: Hobbies Selection -->
+            <!-- Left Panel: Curated Favorites -->
             <div class="lg:col-span-5 flex flex-col gap-6">
               <div class="flex flex-col gap-2">
-                <h2 class="text-2xl md:text-3xl font-terminal font-bold text-white uppercase tracking-wider">
-                  HOBBIES_LOG://METADATA
+                <h2 class="text-2xl md:text-3xl font-terminal font-bold text-white uppercase tracking-wider" data-jargon="HOBBIES_LOG://MY_FAVORITES" data-plain="My Current Favorites">
+                  HOBBIES_LOG://MY_FAVORITES
                 </h2>
                 <p class="text-xs font-sans text-zinc-400">
-                  Interactive aesthetic indicators. Select any node below to decode my focus interests in anime, horror speculation, and deep allegorical fantasy.
+                  Pick a category below to explore my favorite anime, horror classics, fantasy &amp; sci-fi picks, and music &amp; gaming vibes.
                 </p>
               </div>
 
-              <!-- Selection List -->
+              <!-- 4 Curated Category Tabs -->
               <div class="flex flex-col gap-3">
                 <div
                   onclick="selectHobby('anime')"
@@ -255,7 +255,7 @@
                       <i data-lucide="tv" class="w-5 h-5 animate-pulse"></i>
                     </div>
                     <div>
-                      <h4 class="font-terminal font-bold text-sm tracking-wide text-white uppercase">Anime & Mecha Lore</h4>
+                      <h4 class="font-terminal font-bold text-sm tracking-wide text-white uppercase">Anime &amp; Manga</h4>
                       <p class="text-[11px] font-mono text-neon-yellow font-bold">FAVORITE: DOROHEDORO 🐊</p>
                     </div>
                   </div>
@@ -272,11 +272,11 @@
                       <i data-lucide="skull" class="w-5 h-5"></i>
                     </div>
                     <div>
-                      <h4 class="font-terminal font-bold text-sm tracking-wide text-white uppercase">Survival Horror & Mystery</h4>
+                      <h4 class="font-terminal font-bold text-sm tracking-wide text-white uppercase">Horror &amp; Mystery</h4>
                       <p class="text-[11px] font-mono text-neon-magenta font-bold">FAVORITE: TEXAS CHAINSAW MASSACRE (1979) ⛓️</p>
                     </div>
                   </div>
-                  <span class="text-neon-magenta font-mono text-xs font-bold">[ON_LINE]</span>
+                  <span class="text-neon-magenta font-mono text-xs font-bold">[ONLINE]</span>
                 </div>
 
                 <div
@@ -286,29 +286,46 @@
                 >
                   <div class="flex items-center gap-3">
                     <div class="p-2 rounded bg-black/40 border border-white/5 text-zinc-500">
-                      <i data-lucide="crown" class="w-5 h-5"></i>
+                      <i data-lucide="book-open" class="w-5 h-5"></i>
                     </div>
                     <div>
-                      <h4 class="font-terminal font-bold text-sm tracking-wide text-white uppercase">Fantasy & Sacred Allegory</h4>
-                      <p class="text-[11px] font-mono text-neon-purple font-bold">OPEN FOR SUGGESTIONS 💬</p>
+                      <h4 class="font-terminal font-bold text-sm tracking-wide text-white uppercase">Books &amp; Fantasy</h4>
+                      <p class="text-[11px] font-mono text-neon-purple font-bold">SCI-FI, CYBERPUNK &amp; EPIC FANTASY 📚</p>
                     </div>
                   </div>
-                  <span class="text-neon-purple font-mono text-xs font-bold">[ON_LINE]</span>
+                  <span class="text-neon-purple font-mono text-xs font-bold">[ONLINE]</span>
+                </div>
+
+                <div
+                  onclick="selectHobby('music')"
+                  data-hobby-card="music"
+                  class="p-4 border border-white/5 bg-cyber-dark/40 rounded-lg cursor-pointer transition-all flex items-center justify-between select-none hover:border-white/10"
+                >
+                  <div class="flex items-center gap-3">
+                    <div class="p-2 rounded bg-black/40 border border-white/5 text-zinc-500">
+                      <i data-lucide="headphones" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-terminal font-bold text-sm tracking-wide text-white uppercase">Music &amp; Gaming</h4>
+                      <p class="text-[11px] font-mono text-neon-green font-bold">ALT SOUNDS &amp; TWITCH: TASHIBEE 🎮</p>
+                    </div>
+                  </div>
+                  <span class="text-neon-green font-mono text-xs font-bold">[ONLINE]</span>
                 </div>
               </div>
 
               <!-- Dynamic Hobby Console Box -->
               <div id="hobby-log-display" class="border border-neon-cyan/40 bg-cyber-black/90 rounded-lg p-5 font-mono text-xs flex flex-col gap-3 relative shadow-[0_0_15px_rgba(0,240,255,0.1)]">
                 <div class="flex justify-between items-center text-[10px] text-zinc-500 border-b border-white/5 pb-2">
-                  <span>DECRYPTED FOCUS: ANIME_NODE</span>
+                  <span>DECRYPTED FOCUS: ANIME_MANGA_NODE</span>
                   <span class="animate-pulse text-neon-green">ACTIVE_READ</span>
                 </div>
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <h5 class="font-terminal font-bold text-sm text-neon-yellow uppercase">
-                    Cyber-Anime Subculture Integration
+                    Cyber-Anime &amp; Dark Fantasy Picks
                   </h5>
-                  <span class="px-2 py-0.5 bg-neon-yellow/10 border border-neon-yellow/40 text-neon-yellow rounded text-[10px] font-terminal font-bold">
-                    🔥 CURRENT FAVORITE
+                  <span class="px-2 py-0.5 bg-neon-yellow/10 border border-neon-yellow/40 text-neon-yellow rounded text-[10px] font-terminal font-bold shrink-0">
+                    🔥 #1 PICK
                   </span>
                 </div>
                 
@@ -324,15 +341,17 @@
                 </div>
 
                 <p class="font-sans text-zinc-300 leading-relaxed text-xs">
-                  Deep obsession with dark gritty magic, psychological thrillers, futuristic mecha settings, neoclassic cyber-rebellion and dark fantasy storyboards.
+                  Deep love for dark gritty magic, psychological thrillers, futuristic mecha settings, cyber-rebellion, and surreal storyboards.
                 </p>
                 <div class="flex flex-col gap-1.5 mt-1">
-                  <span class="text-zinc-500 uppercase text-[10px]">AESTHETIC REFERENCE SAMPLES & LORE:</span>
+                  <span class="text-zinc-500 uppercase text-[10px]">FAVORITE ANIME:</span>
                   <div class="flex flex-wrap gap-1.5 mt-1">
-                    <span class="bg-neon-yellow/15 px-2.5 py-1 text-neon-yellow border border-neon-yellow/50 rounded font-terminal font-bold text-[11px]">🐊 Dorohedoro (CURRENT FAVORITE #1)</span>
+                    <span class="bg-neon-yellow/15 px-2.5 py-1 text-neon-yellow border border-neon-yellow/50 rounded font-terminal font-bold text-[11px]">🐊 Dorohedoro (#1)</span>
                     <span class="bg-white/5 px-2 py-1 text-zinc-300 border border-white/10 rounded font-sans text-[11px]">⛓️ Chainsaw Man</span>
                     <span class="bg-white/5 px-2 py-1 text-zinc-300 border border-white/10 rounded font-sans text-[11px]">🌀 Ergo Proxy</span>
                     <span class="bg-white/5 px-2 py-1 text-zinc-300 border border-white/10 rounded font-sans text-[11px]">🍿 Serial Experiments Lain</span>
+                    <span class="bg-white/5 px-2 py-1 text-zinc-300 border border-white/10 rounded font-sans text-[11px]">🍿 Ghost in the Shell</span>
+                    <span class="bg-white/5 px-2 py-1 text-zinc-300 border border-white/10 rounded font-sans text-[11px]">🍿 Psycho-Pass</span>
                   </div>
                 </div>
 
@@ -346,96 +365,83 @@
                     <span class="bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/30 px-2 py-1 rounded font-sans text-[11px]">📖 Blame!</span>
                   </div>
                 </div>
-
-                <div class="flex flex-col gap-1.5 mt-2">
-                  <span class="text-neon-yellow font-terminal font-bold uppercase text-[10px]">📚 RECOMMENDED CYBERPUNK & SCI-FI BOOKS:</span>
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="bg-neon-yellow/10 text-neon-yellow border border-neon-yellow/30 px-2 py-1 rounded font-sans text-[11px]">📚 Neuromancer (William Gibson)</span>
-                    <span class="bg-neon-yellow/10 text-neon-yellow border border-neon-yellow/30 px-2 py-1 rounded font-sans text-[11px]">📚 Do Androids Dream of Electric Sheep?</span>
-                    <span class="bg-neon-yellow/10 text-neon-yellow border border-neon-yellow/30 px-2 py-1 rounded font-sans text-[11px]">📚 Dune</span>
-                    <span class="bg-neon-yellow/10 text-neon-yellow border border-neon-yellow/30 px-2 py-1 rounded font-sans text-[11px]">📚 Blindsight</span>
-                  </div>
-                </div>
               </div>
             </div>
 
-            <!-- Right Panel: Dream Protocol Form -->
+            <!-- Right Panel: Drop a Recommendation + Filterable Community Wall -->
             <div class="lg:col-span-7 border border-neon-cyan/20 bg-cyber-dark/80 rounded-lg p-6 md:p-8 flex flex-col gap-6 relative">
-              <div class="absolute top-4 right-4 text-[9px] font-mono text-neon-cyan/40">SYS_DREAM_DOCK</div>
+              <div class="absolute top-4 right-4 text-[9px] font-mono text-neon-cyan/40">COMMUNITY_WALL</div>
 
               <div class="flex flex-col gap-2">
                 <h3 class="text-2xl font-terminal font-bold text-white uppercase tracking-wider flex items-center gap-2">
                   <i data-lucide="network" class="w-6 h-6 text-neon-cyan"></i>
-                  VISION://DREAM_INJECTOR // Community Survey & Feedback
+                  <span data-jargon="VISION://COMMUNITY_RECOMMENDATIONS" data-plain="Drop a Recommendation">VISION://COMMUNITY_RECOMMENDATIONS</span>
                 </h3>
                 <p class="text-xs font-sans text-zinc-300">
-                  Join our frequency! Submit your email and suggestions for <strong>anime</strong>, <strong>horror</strong>, <strong>music</strong>, or <strong>dream checkpoints</strong>. Every submission is logged securely inside our MongoDB database.
+                  Got an anime, horror movie, book, song, game, or word of encouragement I should check out? Drop it below and it'll show up right on the community wall.
                 </p>
               </div>
 
               <form onsubmit="injectDream(event)" class="border border-white/5 bg-cyber-black/80 rounded-lg p-4 font-mono text-xs flex flex-col gap-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="flex flex-col gap-1.5">
-                    <label class="text-neon-cyan uppercase font-bold tracking-wider">Your Node Email:</label>
-                    <input
-                      id="dream-email-input"
-                      type="email"
-                      value="tashenea.young12@gmail.com"
-                      placeholder="e.g., computer.ghost@cyberhive.net"
-                      class="w-full bg-cyber-dark px-3.5 py-2 border border-white/10 rounded outline-none focus:border-neon-cyan text-xs font-mono text-zinc-200"
-                      required
-                    />
-                  </div>
-
-                  <div class="flex flex-col gap-1.5">
-                    <label class="text-neon-magenta uppercase font-bold tracking-wider">Protocol Category:</label>
+                    <label for="dream-cat-select" class="text-neon-magenta uppercase font-bold tracking-wider" data-jargon="CATEGORY_NODE:" data-plain="Category:">CATEGORY_NODE:</label>
                     <select
                       id="dream-cat-select"
-                      class="w-full bg-cyber-dark border border-white/10 rounded p-2 outline-none focus:border-neon-magenta text-zinc-300 text-xs font-mono"
+                      class="w-full bg-cyber-dark border border-white/10 rounded p-2.5 outline-none focus:border-neon-magenta text-zinc-200 text-xs font-mono cursor-pointer"
                     >
-                      <option value="HORROR">💀 Horror Content Recommendation</option>
-                      <option value="ANIME">🍿 Anime/ Manga Suggestions</option>
-                      <option value="MUSIC">🎵 Music Suggestions</option>
+                      <option value="ANIME">🍿 Anime &amp; Manga</option>
+                      <option value="HORROR">💀 Horror &amp; Mystery</option>
+                      <option value="BOOKS">📚 Books &amp; Fantasy</option>
+                      <option value="MUSIC">🎵 Music &amp; Gaming</option>
                       <option value="ENCOURAGEMENT">🤝 Words of Encouragement</option>
                       <option value="PRAYER">🙏 Prayer Request</option>
                     </select>
                   </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="dream-title-input" class="text-neon-cyan uppercase font-bold tracking-wider" data-jargon="REC_TITLE:" data-plain="Title / Pick:">REC_TITLE:</label>
+                    <input
+                      id="dream-title-input"
+                      type="text"
+                      placeholder="e.g., Silent Hill 2 / Deftones / Berserk"
+                      class="w-full bg-cyber-dark px-3.5 py-2.5 border border-white/10 rounded outline-none focus:border-neon-cyan text-xs font-mono text-zinc-200"
+                      required
+                    />
+                  </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <!-- Subscribe Newsletter Toggle Button Yes/No -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="dream-desc-input" class="text-neon-cyan uppercase font-bold tracking-wider" data-jargon="PAYLOAD_NOTE:" data-plain="Why do you recommend it?">PAYLOAD_NOTE:</label>
+                  <textarea
+                    id="dream-desc-input"
+                    rows="2"
+                    placeholder="Tell me why you love it, or share an encouraging note..."
+                    class="w-full bg-cyber-dark px-3.5 py-2.5 border border-white/10 rounded outline-none focus:border-neon-cyan text-xs font-sans text-zinc-200 resize-none"
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
                   <div class="flex flex-col gap-1.5">
-                    <label class="text-neon-cyan uppercase font-bold tracking-wider text-[10px]">Would you like to subscribe to the Email Newsletter?</label>
-                    <div class="flex gap-2">
-                      <button
-                        type="button"
-                        id="toggle-subscribe-yes"
-                        onclick="setNewsletterSubscribe(true)"
-                        class="flex-1 py-1.5 border border-neon-cyan bg-neon-cyan/20 text-neon-cyan font-bold rounded text-center transition-all cursor-pointer text-[10px] tracking-wider font-mono"
-                      >
-                        YES
-                      </button>
-                      <button
-                        type="button"
-                        id="toggle-subscribe-no"
-                        onclick="setNewsletterSubscribe(false)"
-                        class="flex-1 py-1.5 border border-white/10 text-zinc-500 font-bold rounded text-center transition-all cursor-pointer text-[10px] tracking-wider font-mono hover:text-zinc-300"
-                      >
-                        NO
-                      </button>
-                    </div>
-                    <input type="hidden" id="dream-subscribe-input" value="true" />
+                    <label for="dream-name-input" class="text-zinc-300 uppercase font-bold tracking-wider text-[10px]" data-jargon="SENDER_TAG (OPTIONAL):" data-plain="Your Name (Optional):">SENDER_TAG (OPTIONAL):</label>
+                    <input
+                      id="dream-name-input"
+                      type="text"
+                      placeholder="Leave blank or add your name / handle"
+                      class="w-full bg-cyber-dark px-3.5 py-2 border border-white/10 rounded outline-none focus:border-neon-cyan text-xs font-mono text-zinc-200"
+                    />
                   </div>
 
                   <!-- Post Anonymously Toggle Button Yes/No -->
                   <div class="flex flex-col gap-1.5">
-                    <label class="text-neon-cyan uppercase font-bold tracking-wider text-[10px]">The option to post anonymously:</label>
+                    <label class="text-zinc-300 uppercase font-bold tracking-wider text-[10px]">Post Anonymously?</label>
                     <div class="flex gap-2">
                       <button
                         type="button"
                         id="toggle-anon-yes"
                         onclick="setAnonymousPost(true)"
-                        class="flex-1 py-1.5 border border-white/10 text-zinc-500 font-bold rounded text-center transition-all cursor-pointer text-[10px] tracking-wider font-mono hover:text-zinc-300"
+                        class="flex-1 py-2 border border-white/10 text-zinc-500 font-bold rounded text-center transition-all cursor-pointer text-[10px] tracking-wider font-mono hover:text-zinc-300"
                       >
                         YES
                       </button>
@@ -443,7 +449,7 @@
                         type="button"
                         id="toggle-anon-no"
                         onclick="setAnonymousPost(false)"
-                        class="flex-1 py-1.5 border border-neon-cyan bg-neon-cyan/20 text-neon-cyan font-bold rounded text-center transition-all cursor-pointer text-[10px] tracking-wider font-mono"
+                        class="flex-1 py-2 border border-neon-cyan bg-neon-cyan/20 text-neon-cyan font-bold rounded text-center transition-all cursor-pointer text-[10px] tracking-wider font-mono"
                       >
                         NO
                       </button>
@@ -452,55 +458,30 @@
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div class="flex flex-col gap-1.5">
-                    <label class="text-neon-cyan uppercase font-bold tracking-wider">Suggestion / Checkpoint Title:</label>
-                    <input
-                      id="dream-title-input"
-                      type="text"
-                      placeholder="e.g., Serial Experiments Lain / Silent Hill 2 / Bauhaus"
-                      class="w-full bg-cyber-dark px-3.5 py-2 border border-white/10 rounded outline-none focus:border-neon-cyan text-xs font-mono text-zinc-200"
-                      required
-                    />
-                  </div>
-
-                  <div class="flex flex-col gap-1.5">
-                    <label class="text-neon-yellow uppercase font-bold tracking-wider">Target Year / Release Era:</label>
-                    <input
-                      id="dream-year-input"
-                      type="text"
-                      value="2026"
-                      class="w-full bg-cyber-dark px-3.5 py-2 border border-white/10 rounded outline-none focus:border-neon-yellow text-xs font-mono text-zinc-300"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div class="flex flex-col gap-1.5">
-                  <label class="text-neon-cyan uppercase font-bold tracking-wider">Detailed Description / Transmission Payload:</label>
-                  <textarea
-                    id="dream-desc-input"
-                    rows="2"
-                    placeholder="Provide details about your anime recommendation, music suggestion, or dream checkpoint..."
-                    class="w-full bg-cyber-dark px-3.5 py-2 border border-white/10 rounded outline-none focus:border-neon-cyan text-xs font-mono text-zinc-200 resize-none"
-                    required
-                  ></textarea>
-                </div>
-
                 <button
                   type="submit"
-                  class="mt-2 py-3 bg-neon-cyan hover:bg-neon-cyan/25 hover:text-neon-cyan border border-neon-cyan text-cyber-black font-terminal font-bold uppercase tracking-widest rounded cursor-pointer transition-all flex items-center justify-center gap-2"
+                  class="mt-1 py-3 bg-neon-cyan hover:bg-neon-cyan/25 hover:text-neon-cyan border border-neon-cyan text-cyber-black font-terminal font-bold uppercase tracking-widest rounded cursor-pointer transition-all flex items-center justify-center gap-2"
                 >
                   <i data-lucide="plus" class="w-4 h-4"></i>
-                  INJECT PROTOCOL & TRANSMIT
+                  <span data-jargon="INJECT TO COMMUNITY WALL" data-plain="Add to Community Wall">INJECT TO COMMUNITY WALL</span>
                 </button>
               </form>
 
-              <!-- Injected dreams list -->
-              <div class="flex flex-col gap-3 mt-2">
-                <h4 class="text-xs font-mono font-bold text-zinc-400 uppercase tracking-widest">
-                  ACTIVE_DREAM_RECORDS:
-                </h4>
+              <!-- Filterable Community Picks Wall -->
+              <div class="flex flex-col gap-3 mt-1">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <h4 class="text-xs font-mono font-bold text-zinc-300 uppercase tracking-widest" data-jargon="COMMUNITY_WALL://ACTIVE_PICKS" data-plain="Community Picks Wall">
+                    COMMUNITY_WALL://ACTIVE_PICKS
+                  </h4>
+                  <div class="flex flex-wrap gap-1.5" id="dream-filter-bar">
+                    <button type="button" onclick="filterDreams('ALL')" data-dream-filter="ALL" class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase border border-neon-cyan bg-neon-cyan/15 text-neon-cyan cursor-pointer transition-all">All</button>
+                    <button type="button" onclick="filterDreams('ANIME')" data-dream-filter="ANIME" class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase border border-white/10 bg-black/40 text-zinc-400 hover:text-white cursor-pointer transition-all">Anime</button>
+                    <button type="button" onclick="filterDreams('HORROR')" data-dream-filter="HORROR" class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase border border-white/10 bg-black/40 text-zinc-400 hover:text-white cursor-pointer transition-all">Horror</button>
+                    <button type="button" onclick="filterDreams('BOOKS')" data-dream-filter="BOOKS" class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase border border-white/10 bg-black/40 text-zinc-400 hover:text-white cursor-pointer transition-all">Books</button>
+                    <button type="button" onclick="filterDreams('MUSIC')" data-dream-filter="MUSIC" class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase border border-white/10 bg-black/40 text-zinc-400 hover:text-white cursor-pointer transition-all">Music &amp; Gaming</button>
+                    <button type="button" onclick="filterDreams('ENCOURAGEMENT')" data-dream-filter="ENCOURAGEMENT" class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase border border-white/10 bg-black/40 text-zinc-400 hover:text-white cursor-pointer transition-all">Encouragement</button>
+                  </div>
+                </div>
                 <div id="dreams-grid-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <!-- Injected dynamically by script.js -->
                 </div>

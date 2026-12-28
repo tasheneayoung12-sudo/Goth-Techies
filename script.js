@@ -1898,14 +1898,8 @@ const hobbyLogs = {
       "📖 Tokyo Ghoul (Sui Ishida)",
       "📖 Blame! (Tsutomu Nihei)"
     ],
-    books: [
-      "📚 Neuromancer (William Gibson)",
-      "📚 Do Androids Dream of Electric Sheep? (Philip K. Dick)",
-      "📚 Dune (Frank Herbert)",
-      "📚 Blindsight (Peter Watts)"
-    ],
     tag: "ANIME_MANGA_NODE",
-    badgeLabel: "🔥 CURRENT FAVORITE: DOROHEDORO",
+    badgeLabel: "🔥 #1 PICK: DOROHEDORO",
     badgeClass: "bg-neon-yellow/10 border-neon-yellow/40 text-neon-yellow",
     spotlight: {
       title: "🐊 DOROHEDORO (ドロヘドロ)",
@@ -1938,8 +1932,8 @@ const hobbyLogs = {
     }
   },
   fantasy: {
-    title: "Dark Fantasy, Epic Shows & Sacred Allegory",
-    desc: "Appreciation of grand high-fantasy television series, rich worldbuilding, high-magic engineering protocols, and classical sacred allegory integrations. Open for suggestions!",
+    title: "Books, Cyberpunk Sci-Fi & Dark Fantasy",
+    desc: "Grand high-fantasy worlds, dystopian cyberpunk literature, rich worldbuilding, and sacred allegory. Always open for your next book or fantasy series recommendation!",
     specs: [
       "👑 Game of Thrones",
       "🐉 House of the Dragon",
@@ -1948,15 +1942,42 @@ const hobbyLogs = {
       "☸️ The Wheel of Time",
       "💬 Open for More Suggestions!"
     ],
-    tag: "FANTASY_REALM",
-    badgeLabel: "👑 EPIC FANTASY SHOWS + OPEN FOR SUGGESTIONS",
+    books: [
+      "📚 Neuromancer (William Gibson)",
+      "📚 Do Androids Dream of Electric Sheep? (Philip K. Dick)",
+      "📚 Dune (Frank Herbert)",
+      "📚 Blindsight (Peter Watts)"
+    ],
+    tag: "BOOKS_FANTASY_REALM",
+    badgeLabel: "📚 SCI-FI & EPIC FANTASY",
     badgeClass: "bg-neon-purple/10 border-neon-purple/40 text-neon-purple",
     spotlight: {
-      title: "👑 GAME OF THRONES & EPIC FANTASY SHOWS",
-      meta: "WESTEROS // DARK FANTASY // OPEN FOR SUGGESTIONS",
+      title: "👑 DARK FANTASY & CYBERPUNK READS",
+      meta: "WESTEROS // CYBERPUNK LIT // OPEN FOR RECS",
       borderColor: "border-neon-purple/40",
       titleColor: "text-neon-purple",
-      desc: "Obsessed with epic dark fantasy sagas like Game of Thrones, House of the Dragon, and The Witcher! Always open for more high-fantasy, sacred allegory, or medieval lore suggestions."
+      desc: "Obsessed with epic dark fantasy sagas like Game of Thrones, House of the Dragon, and The Witcher alongside foundational cyberpunk and sci-fi reads."
+    }
+  },
+  music: {
+    title: "Alternative Music & Gaming Sessions",
+    desc: "Late-night coding soundtracks, alternative & darkwave vibes, story-driven adventures, and hanging out live on Twitch.",
+    specs: [
+      "🎮 Live on Twitch: twitch.tv/tashibee",
+      "🎧 Alternative, Goth & Darkwave",
+      "🕹️ Survival Horror & Story-Driven Games",
+      "🎹 Late-Night Coding Playlists",
+      "💬 Drop Your Song & Game Recs!"
+    ],
+    tag: "MUSIC_GAMING_NODE",
+    badgeLabel: "🎮 TWITCH: TASHIBEE",
+    badgeClass: "bg-neon-green/10 border-neon-green/40 text-neon-green",
+    spotlight: {
+      title: "🎮 GAMING & ALTERNATIVE SOUNDSCAPES",
+      meta: "TWITCH.TV/TASHIBEE // OPEN FOR PLAYLIST & GAME RECS",
+      borderColor: "border-neon-green/40",
+      titleColor: "text-neon-green",
+      desc: "From atmospheric survival horror games to late-night coding playlists, I love discovering new artists, indie games, and hidden gems from the community."
     }
   }
 };
@@ -1973,9 +1994,10 @@ function selectHobby(key) {
       if (key === "anime") card.className += " border-neon-cyan bg-neon-cyan/5 border-glow-cyan";
       if (key === "horror") card.className += " border-neon-magenta bg-neon-magenta/5 border-glow-magenta";
       if (key === "fantasy") card.className += " border-neon-purple bg-neon-purple/5 border-glow-purple";
+      if (key === "music") card.className += " border-neon-green bg-neon-green/5 border-glow-green";
     } else {
       // Remove specific highlights
-      card.className = card.className.replace(/border-neon-cyan|bg-neon-cyan\/5|border-glow-cyan|border-neon-magenta|bg-neon-magenta\/5|border-glow-magenta|border-neon-purple|bg-neon-purple\/5|border-glow-purple/g, "");
+      card.className = card.className.replace(/border-neon-cyan|bg-neon-cyan\/5|border-glow-cyan|border-neon-magenta|bg-neon-magenta\/5|border-glow-magenta|border-neon-purple|bg-neon-purple\/5|border-glow-purple|border-neon-green|bg-neon-green\/5|border-glow-green/g, "");
       card.className += " border-white/5 bg-cyber-dark/40";
     }
   });
@@ -1983,6 +2005,7 @@ function selectHobby(key) {
   // Render detail log
   const data = hobbyLogs[key];
   const container = document.getElementById("hobby-log-display");
+  if (!data || !container) return;
   
   const spotlightHtml = data.spotlight ? `
     <div class="p-3 bg-cyber-dark/80 border ${data.spotlight.borderColor || 'border-neon-yellow/40'} rounded-md flex flex-col gap-1.5 my-1">
@@ -2001,24 +2024,25 @@ function selectHobby(key) {
       <span>DECRYPTED FOCUS: ${data.tag}</span>
       <span class="animate-pulse text-neon-green">ACTIVE_READ</span>
     </div>
-    <div class="flex items-center justify-between">
+    <div class="flex items-center justify-between gap-2">
       <h5 class="font-terminal font-bold text-sm text-neon-yellow uppercase">
         ${data.title}
       </h5>
-      ${data.badgeLabel ? `<span class="px-2 py-0.5 border ${data.badgeClass} rounded text-[10px] font-terminal font-bold">${data.badgeLabel}</span>` : ''}
+      ${data.badgeLabel ? `<span class="px-2 py-0.5 border ${data.badgeClass} rounded text-[10px] font-terminal font-bold shrink-0">${data.badgeLabel}</span>` : ''}
     </div>
     ${spotlightHtml}
     <p class="font-sans text-zinc-300 leading-relaxed text-xs">
       ${data.desc}
     </p>
     <div class="flex flex-col gap-1.5 mt-2.5">
-      <span class="text-zinc-500 uppercase text-[10px]">AESTHETIC REFERENCE SAMPLES & LORE:</span>
+      <span class="text-zinc-500 uppercase text-[10px]">FAVORITES &amp; HIGHLIGHTS:</span>
       <div class="flex flex-wrap gap-1.5 mt-1">
         ${data.specs.map(item => {
           let badgeStyle = 'bg-white/5 text-zinc-300 border border-white/10 font-sans';
           if (item.includes('Dorohedoro')) badgeStyle = 'bg-neon-yellow/15 text-neon-yellow border border-neon-yellow/50 font-terminal font-bold';
           if (item.includes('Texas Chainsaw') || item.includes('Tiffany') || item.includes('Michael Myers')) badgeStyle = 'bg-neon-magenta/15 text-neon-magenta border border-neon-magenta/50 font-terminal font-bold';
           if (item.includes('Game of Thrones') || item.includes('House of the Dragon') || item.includes('Witcher') || item.includes('Open for')) badgeStyle = 'bg-neon-purple/15 text-neon-purple border border-neon-purple/50 font-terminal font-bold';
+          if (item.includes('Twitch')) badgeStyle = 'bg-neon-green/15 text-neon-green border border-neon-green/50 font-terminal font-bold';
           
           return `<span class="${badgeStyle} px-2 py-1 rounded text-[11px]">${item}</span>`;
         }).join("")}
@@ -2036,7 +2060,7 @@ function selectHobby(key) {
 
     ${data.books ? `
       <div class="flex flex-col gap-1.5 mt-2">
-        <span class="text-neon-yellow font-terminal font-bold uppercase text-[10px]">📚 RECOMMENDED CYBERPUNK & SCI-FI BOOKS:</span>
+        <span class="text-neon-yellow font-terminal font-bold uppercase text-[10px]">📚 RECOMMENDED CYBERPUNK &amp; SCI-FI BOOKS:</span>
         <div class="flex flex-wrap gap-1.5">
           ${data.books.map(b => `<span class="bg-neon-yellow/10 text-neon-yellow border border-neon-yellow/30 px-2 py-1 rounded font-sans text-[11px]">${b}</span>`).join("")}
         </div>
@@ -2127,46 +2151,92 @@ async function fetchLocationString() {
   return "Online Visitor";
 }
 
+let activeDreamFilter = "ALL";
+
+function filterDreams(category) {
+  playCyberSound("click");
+  activeDreamFilter = (category || "ALL").toUpperCase();
+
+  document.querySelectorAll("[data-dream-filter]").forEach((btn) => {
+    const filterKey = btn.getAttribute("data-dream-filter");
+    if (filterKey === activeDreamFilter) {
+      btn.className = "px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase border border-neon-cyan bg-neon-cyan/15 text-neon-cyan cursor-pointer transition-all";
+    } else {
+      btn.className = "px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase border border-white/10 bg-black/40 text-zinc-400 hover:text-white cursor-pointer transition-all";
+    }
+  });
+
+  renderDreams();
+}
+
+function escapeSafeText(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 function renderDreams() {
   const container = document.getElementById("dreams-grid-container");
   if (!container) return;
   container.innerHTML = "";
 
-  state.dreams.forEach((dream) => {
+  const filtered = state.dreams.filter((dream) => {
+    if (activeDreamFilter === "ALL") return true;
+    const cat = (dream.category || "").toUpperCase();
+    if (activeDreamFilter === "ENCOURAGEMENT") {
+      return cat === "ENCOURAGEMENT" || cat === "PRAYER";
+    }
+    return cat === activeDreamFilter;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="md:col-span-2 p-6 rounded-lg border border-white/5 bg-black/30 text-center text-xs font-sans text-zinc-400">
+        No recommendations in this category yet—be the first to drop one above!
+      </div>
+    `;
+    return;
+  }
+
+  filtered.forEach((dream) => {
     let catClass = "bg-neon-yellow/10 border-neon-yellow/35 text-neon-yellow";
     let catLabel = dream.category;
 
     if (dream.category === "ANIME") {
       catClass = "bg-neon-cyan/10 border-neon-cyan/35 text-neon-cyan";
-      catLabel = "🍿 ANIME SUGGESTION";
+      catLabel = "🍿 ANIME & MANGA";
     } else if (dream.category === "HORROR") {
       catClass = "bg-neon-magenta/10 border-neon-magenta/35 text-neon-magenta";
-      catLabel = "💀 HORROR RECOMMENDATION";
+      catLabel = "💀 HORROR & MYSTERY";
+    } else if (dream.category === "BOOKS") {
+      catClass = "bg-neon-purple/10 border-neon-purple/35 text-neon-purple";
+      catLabel = "📚 BOOKS & FANTASY";
     } else if (dream.category === "MUSIC") {
       catClass = "bg-neon-green/10 border-neon-green/35 text-neon-green";
-      catLabel = "🎵 MUSIC SUGGESTION";
+      catLabel = "🎵 MUSIC & GAMING";
     } else if (dream.category === "ENCOURAGEMENT") {
       catClass = "bg-neon-purple/10 border-neon-purple/35 text-neon-purple";
       catLabel = "🤝 ENCOURAGEMENT";
     } else if (dream.category === "PRAYER") {
-      catClass = "bg-neon-red/10 border-neon-red/35 text-neon-red";
+      catClass = "bg-neon-magenta/10 border-neon-magenta/35 text-neon-magenta";
       catLabel = "🙏 PRAYER REQUEST";
     }
 
     const div = document.createElement("div");
     div.className = "border border-white/5 hover:border-white/15 bg-black/40 rounded-lg p-4 flex flex-col justify-between relative group transition-all";
     
-    const obfNode = obfuscateEmail(dream.email);
+    const posterLabel = dream.isAnonymous
+      ? "Anonymous"
+      : (dream.senderName || (dream.email && !dream.email.includes("anonymous") ? obfuscateEmail(dream.email) : "Community Member"));
     const descHTML = dream.description 
-      ? `<p class="text-[11px] font-sans text-zinc-400 mt-1.5 leading-relaxed italic border-l border-white/10 pl-2">${dream.description}</p>`
+      ? `<p class="text-[11px] font-sans text-zinc-400 mt-1.5 leading-relaxed italic border-l border-white/10 pl-2">${escapeSafeText(dream.description)}</p>`
       : "";
 
-    const locationHTML = dream.location 
-      ? `<span class="flex items-center gap-1 text-[9px] text-zinc-500 font-mono"><i data-lucide="map-pin" class="w-2.5 h-2.5 text-neon-yellow"></i> ${dream.location}</span>`
-      : `<span class="flex items-center gap-1 text-[9px] text-zinc-500 font-mono"><i data-lucide="map-pin" class="w-2.5 h-2.5 text-zinc-600"></i> CYBER_GRID</span>`;
-
-    const dateStr = dream.timestamp ? new Date(dream.timestamp).toLocaleDateString() : "RECENT_SEC";
-    const timestampHTML = `<span class="text-[9px] text-zinc-600 font-mono">${dateStr}</span>`;
+    const dateVal = dream.createdAt || dream.timestamp;
+    const dateStr = dateVal ? new Date(dateVal).toLocaleDateString() : "Recent";
+    const dreamId = dream._id || dream.id || "";
 
     div.innerHTML = `
       <div class="flex flex-col gap-2">
@@ -2174,30 +2244,26 @@ function renderDreams() {
           <span class="px-2 py-0.5 border rounded-sm font-bold ${catClass}">
             ${catLabel}
           </span>
-          <span class="text-zinc-600 font-bold">${dream.targetYear || '2026'}</span>
+          <span class="text-zinc-500 font-mono">${dateStr}</span>
         </div>
         <div>
-          <p class="font-sans text-xs text-zinc-200 font-medium leading-relaxed">
-            ${dream.title}
+          <p class="font-sans text-xs text-zinc-100 font-semibold leading-relaxed">
+            ${escapeSafeText(dream.title)}
           </p>
           ${descHTML}
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-1.5 border-t border-white/5 pt-1.5 mt-1">
-          ${locationHTML}
-          ${timestampHTML}
         </div>
       </div>
 
       <div class="flex justify-between items-center border-t border-white/5 pt-3 mt-3 text-[10px] font-mono">
-        <span class="text-zinc-500 font-bold text-[9px] flex items-center gap-1">
-          <i data-lucide="shield" class="w-3 h-3 text-neon-cyan"></i>
-          ${obfNode}
+        <span class="text-zinc-400 font-bold text-[10px] flex items-center gap-1.5">
+          <i data-lucide="user" class="w-3 h-3 text-neon-cyan"></i>
+          ${escapeSafeText(posterLabel)}
         </span>
         
         <button
-          onclick="deleteDream('${dream.id}', event)"
+          onclick="deleteDream('${dreamId}', event)"
           class="opacity-0 group-hover:opacity-100 p-1 hover:bg-neon-magenta/20 hover:text-neon-magenta text-zinc-500 rounded transition-all cursor-pointer"
-          title="Abort mission suggestion"
+          title="Remove from view"
         >
           <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
         </button>
@@ -2210,17 +2276,17 @@ function renderDreams() {
 
 async function injectDream(e) {
   e.preventDefault();
-  const emailInput = document.getElementById("dream-email-input");
+  const nameInput = document.getElementById("dream-name-input");
   const titleInput = document.getElementById("dream-title-input");
   const catSelect = document.getElementById("dream-cat-select");
   const descInput = document.getElementById("dream-desc-input");
-  const subscribeInput = document.getElementById("dream-subscribe-input");
+  const anonInput = document.getElementById("dream-anon-input");
 
-  const email = emailInput ? emailInput.value.trim() : "";
+  const isAnonymous = anonInput ? anonInput.value === "true" : false;
+  const senderName = isAnonymous ? "Anonymous" : (nameInput ? nameInput.value.trim() : "") || "Community Member";
   const title = titleInput ? titleInput.value.trim() : "";
   const category = catSelect ? catSelect.value : "ANIME";
   const description = descInput ? descInput.value.trim() : "";
-  const newsletterConsent = subscribeInput ? subscribeInput.value === "true" : true;
 
   // Initialize status message container in form
   let statusDiv = document.getElementById("dream-form-status");
@@ -2231,22 +2297,12 @@ async function injectDream(e) {
     const form = e.target;
     form.insertBefore(statusDiv, form.querySelector("button[type='submit']"));
   }
-  statusDiv.className = "hidden"; // Reset
-
-  // 1. Client-side Validations
-  const emailRegex = /^\S+@\S+\.\S+$/;
-  if (!email || !emailRegex.test(email)) {
-    playCyberSound("glitch");
-    statusDiv.className = "text-center font-mono text-[11px] font-bold p-2.5 rounded border border-neon-magenta/30 bg-neon-magenta/10 text-neon-magenta mt-1";
-    statusDiv.innerHTML = `<span>❌ INVALID NODE EMAIL. PLEASE ENTER A VALID EMAIL ADDRESS.</span>`;
-    statusDiv.classList.remove("hidden");
-    return;
-  }
+  statusDiv.className = "hidden";
 
   if (!title) {
     playCyberSound("glitch");
     statusDiv.className = "text-center font-mono text-[11px] font-bold p-2.5 rounded border border-neon-magenta/30 bg-neon-magenta/10 text-neon-magenta mt-1";
-    statusDiv.innerHTML = `<span>❌ TRANSMISSION TITLE IS REQUIRED.</span>`;
+    statusDiv.innerHTML = `<span>Please enter a title for your recommendation.</span>`;
     statusDiv.classList.remove("hidden");
     return;
   }
@@ -2254,7 +2310,7 @@ async function injectDream(e) {
   if (!description) {
     playCyberSound("glitch");
     statusDiv.className = "text-center font-mono text-[11px] font-bold p-2.5 rounded border border-neon-magenta/30 bg-neon-magenta/10 text-neon-magenta mt-1";
-    statusDiv.innerHTML = `<span>❌ DETAILED TRANSMISSION PAYLOAD IS REQUIRED.</span>`;
+    statusDiv.innerHTML = `<span>Please add a quick note on why you recommend it.</span>`;
     statusDiv.classList.remove("hidden");
     return;
   }
@@ -2267,20 +2323,28 @@ async function injectDream(e) {
     submitBtn.disabled = true;
     submitBtn.innerHTML = `
       <div class="w-4 h-4 border-2 border-t-transparent rounded-full animate-spin border-current"></div>
-      <span>UPLINK_BROADCAST_IN_PROGRESS...</span>
+      <span>ADDING TO COMMUNITY WALL...</span>
     `;
   }
 
-  // 2. Fetch submit to Mongoose backend survey endpoint
-  fetch(getApiEndpoint("/api/website-survey"), {
+  const location = await fetchLocationString();
+
+  fetch(getApiEndpoint("/api/dreams/inject"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, category, title, description, newsletterConsent })
+    body: JSON.stringify({
+      senderName,
+      category,
+      title,
+      description,
+      isAnonymous,
+      location
+    })
   })
     .then(async res => {
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || "Database server transmission error.");
+        throw new Error(data.error || "Could not save recommendation.");
       }
       return data;
     })
@@ -2291,39 +2355,30 @@ async function injectDream(e) {
         submitBtn.innerHTML = originalBtnHTML;
       }
 
-      // Display success feedback
       statusDiv.className = "text-center font-mono text-[11px] font-bold p-2.5 rounded border border-neon-green/30 bg-neon-green/10 text-neon-green mt-1";
-      statusDiv.innerHTML = `<span>✔ TRANSMISSION RECEIVED! SAVE FREQUENCY LOGGED TO ATLAS DATABASE (websiteSurvey).</span>`;
+      statusDiv.innerHTML = `<span>✔ Recommendation added to the Community Wall!</span>`;
       statusDiv.classList.remove("hidden");
 
-      if (newsletterConsent) {
-        syncToMarketingPlaceholder(email, {}, "Submitted Project Idea", { category, title, source: "Dream Incubator" });
-      }
+      const newEntry = (data && data.dream) || {
+        id: `dream_${Date.now()}`,
+        category,
+        title,
+        description,
+        senderName,
+        isAnonymous,
+        timestamp: new Date().toISOString()
+      };
+      state.dreams.unshift(newEntry);
+      renderDreams();
 
-      // Optionally insert into live feedback logs so it appears on grid
-      if (data && data.data) {
-        const localDoc = {
-          id: data.data._id || `survey_${Date.now()}`,
-          category: data.data.category,
-          title: data.data.title,
-          targetYear: "2026",
-          description: data.data.description,
-          email: data.data.email,
-          timestamp: data.data.createdAt || new Date().toISOString()
-        };
-        state.dreams.unshift(localDoc);
-        renderDreams();
-      }
-
-      // 6. Clear form after successful submission
       if (titleInput) titleInput.value = "";
       if (descInput) descInput.value = "";
+      if (nameInput) nameInput.value = "";
 
-      // Hide success message after several seconds
       setTimeout(() => {
         statusDiv.className = "hidden";
         statusDiv.innerHTML = "";
-      }, 7000);
+      }, 6000);
     })
     .catch(err => {
       console.error(err);
@@ -2333,7 +2388,7 @@ async function injectDream(e) {
         submitBtn.innerHTML = originalBtnHTML;
       }
       statusDiv.className = "text-center font-mono text-[11px] font-bold p-2.5 rounded border border-neon-magenta/30 bg-neon-magenta/10 text-neon-magenta mt-1";
-      statusDiv.innerHTML = `<span>❌ TRANSMISSION FAULT: ${err.message || "COULD NOT ESTABLISH SECURE TERMINAL UPLINK"}</span>`;
+      statusDiv.innerHTML = `<span>❌ ${err.message || "Could not add recommendation right now."}</span>`;
       statusDiv.classList.remove("hidden");
     });
 }
@@ -4883,6 +4938,7 @@ window.toggleMobileMenu = toggleMobileMenu;
 window.closeMobileMenu = closeMobileMenu;
 window.setNewsletterSubscribe = setNewsletterSubscribe;
 window.setAnonymousPost = setAnonymousPost;
+window.filterDreams = filterDreams;
 window.toggleMatrixRain = toggleMatrixRain;
 window.stopMatrixRainAndDisable = stopMatrixRainAndDisable;
 window.triggerScreenGlitch = triggerScreenGlitch;

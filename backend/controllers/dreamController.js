@@ -1,5 +1,4 @@
 import { Dream } from "../models/Dream.js";
-import { Subscriber } from "../models/Subscriber.js";
 import { processLeadAndNotify } from "../services/emailMarketingService.js";
 import mongoose from "mongoose";
 import fs from "fs";
@@ -35,43 +34,45 @@ function saveLocalDream(dream) {
  */
 export const injectDream = async (req, res, next) => {
   try {
-    const { email, category, title, targetYear, description, subscribeNewsletter, isAnonymous, location } = req.body;
+    const { email, senderName, category, title, targetYear, description, isAnonymous, location } = req.body;
 
-    if (!email || typeof email !== "string" || !email.includes("@")) {
-      return res.status(400).json({ success: false, error: "Invalid email address." });
-    }
     if (!title || typeof title !== "string" || title.trim() === "") {
-      return res.status(400).json({ success: false, error: "Title details cannot be empty." });
+      return res.status(400).json({ success: false, error: "Title cannot be empty." });
     }
 
-    const trimmedEmail = email.trim().toLowerCase();
+    const anonymous = isAnonymous === true || isAnonymous === "true";
+    const trimmedEmail = (email && typeof email === "string" && email.includes("@"))
+      ? email.trim().toLowerCase()
+      : "anonymous@community.local";
+    const displayName = anonymous
+      ? "Anonymous"
+      : ((senderName && typeof senderName === "string" && senderName.trim()) ? senderName.trim() : "Community Member");
     const trimmedTitle = title.trim();
     const trimmedCategory = (category || "ANIME").toUpperCase();
-    const year = targetYear || "2026";
+    const year = targetYear || String(new Date().getFullYear());
     const desc = (description || "").trim();
-    const shouldSubscribe = subscribeNewsletter === true || subscribeNewsletter === "true";
-    const anonymous = isAnonymous === true || isAnonymous === "true";
-    const loc = (location || "GENERIC_NODE").trim();
+    const loc = (location || "Online Visitor").trim();
 
-    // Forward project idea to gothtechies26@gmail.com & run marketing placeholder hook
+    // Forward community recommendation notification
     const delivery = await processLeadAndNotify({
       email: trimmedEmail,
-      formType: "Dream Incubator Idea",
-      subject: `New Project Idea (${trimmedCategory}): ${trimmedTitle}`,
-      eventName: "Submitted Project Idea",
-      subscribeToList: shouldSubscribe,
+      firstName: displayName,
+      formType: "Community Recommendation",
+      subject: `${displayName} - Recommendation (${trimmedCategory}): ${trimmedTitle}`,
+      eventName: "Submitted Community Recommendation",
+      subscribeToList: false,
       fields: {
         Category: trimmedCategory,
         Title: trimmedTitle,
-        "Target Year": String(year),
         Description: desc || "None provided",
-        "Newsletter Opt-In": shouldSubscribe ? "Yes" : "No"
+        PostedBy: displayName
       }
     });
 
     if (mongoose.connection.readyState === 1) {
       const dreamDoc = await Dream.create({
         email: trimmedEmail,
+        senderName: displayName,
         category: trimmedCategory,
         title: trimmedTitle,
         description: desc,
@@ -80,22 +81,15 @@ export const injectDream = async (req, res, next) => {
         location: loc
       });
 
-      if (shouldSubscribe) {
-        await Subscriber.findOneAndUpdate(
-          { email: trimmedEmail },
-          { email: trimmedEmail },
-          { upsert: true, new: true }
-        );
-      }
-
       const returnedDoc = dreamDoc.toObject();
       if (anonymous) {
         returnedDoc.email = "ANONYMOUS_NODE";
+        returnedDoc.senderName = "Anonymous";
       }
 
       return res.status(201).json({
         success: true,
-        message: "Uplink success! Stored in MongoDB Atlas & forwarded to inbox.",
+        message: "Recommendation added to the community wall!",
         delivery,
         dream: returnedDoc
       });
@@ -110,6 +104,7 @@ export const injectDream = async (req, res, next) => {
       targetYear: year,
       status: "INJECTED_NODE",
       email: trimmedEmail,
+      senderName: displayName,
       isAnonymous: anonymous,
       location: loc,
       timestamp: new Date().toISOString()
@@ -120,11 +115,12 @@ export const injectDream = async (req, res, next) => {
     const returnedDream = { ...newDream };
     if (anonymous) {
       returnedDream.email = "ANONYMOUS_NODE";
+      returnedDream.senderName = "Anonymous";
     }
 
     return res.json({
       success: true,
-      message: "Uplink success! Suggestion stored safely & forwarded to inbox.",
+      message: "Recommendation added to the community wall!",
       database: "Local File DB",
       delivery,
       dream: returnedDream
@@ -146,6 +142,7 @@ export const getAllDreams = async (req, res, next) => {
         const obj = d.toObject();
         if (obj.isAnonymous) {
           obj.email = "ANONYMOUS_NODE";
+          obj.senderName = "Anonymous";
         }
         return obj;
       });
@@ -156,6 +153,7 @@ export const getAllDreams = async (req, res, next) => {
       const d = { ...doc };
       if (d.isAnonymous) {
         d.email = "ANONYMOUS_NODE";
+        d.senderName = "Anonymous";
       }
       return d;
     });

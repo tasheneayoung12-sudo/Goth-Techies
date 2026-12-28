@@ -4,7 +4,12 @@ const dreamSchema = new mongoose.Schema(
   {
     email: {
       type: String,
-      required: [true, "Email address is required."],
+      default: "anonymous@community.local",
+      trim: true
+    },
+    senderName: {
+      type: String,
+      default: "Anonymous",
       trim: true
     },
     category: {

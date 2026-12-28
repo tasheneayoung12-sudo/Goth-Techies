@@ -135,23 +135,25 @@ export const validateNewsletterInput = (req, res, next) => {
  * Middleware: Validate Dream / Suggestion Injections
  */
 export const validateDreamInput = (req, res, next) => {
-  const { email, title, category, description } = req.body || {};
-
-  if (!email || !isValidEmail(email)) {
-    return res.status(400).json({
-      success: false,
-      error: "Security Validation Error: A valid email address is required."
-    });
-  }
+  const { email, senderName, title, category, description, isAnonymous } = req.body || {};
 
   if (!title || typeof title !== "string" || title.trim() === "") {
     return res.status(400).json({
       success: false,
-      error: "Security Validation Error: Suggestion title cannot be empty."
+      error: "Please enter a title for your recommendation."
     });
   }
 
-  req.body.email = email.trim().toLowerCase();
+  const trimmedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
+  if (trimmedEmail && !isValidEmail(trimmedEmail)) {
+    return res.status(400).json({
+      success: false,
+      error: "Please enter a valid email address or leave it blank."
+    });
+  }
+
+  req.body.email = trimmedEmail || "anonymous@community.local";
+  req.body.senderName = isAnonymous ? "Anonymous" : sanitizeText(senderName || "Community Member", 80);
   req.body.title = sanitizeText(title, 200);
   req.body.category = sanitizeText(category || "ANIME", 50).toUpperCase();
   if (description) {
