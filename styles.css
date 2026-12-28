@@ -2,7 +2,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 110px; /* Offset for the sticky cyber header */
+  scroll-padding-top: 145px; /* Offset for the sticky cyber header with neural wavelength strip */
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -187,6 +187,13 @@ body {
   box-shadow: 0 0 10px rgba(57, 255, 20, 0.15);
   text-shadow: 0 0 5px rgba(57, 255, 20, 0.5);
 }
+.nav-item-teal.active-nav {
+  color: #06b6d4 !important;
+  border-color: rgba(6, 182, 212, 0.4) !important;
+  background-color: rgba(6, 182, 212, 0.08) !important;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.15);
+  text-shadow: 0 0 5px rgba(6, 182, 212, 0.5);
+}
 
 .active-nav .nav-indicator {
   display: inline-block !important;
@@ -286,4 +293,326 @@ body {
     line-height: 1.1 !important;
   }
 }
+
+/* =========================================================================
+   SMOOTH MULTI-PAGE TRANSITIONS (VIEW TRANSITIONS + GLIDE CURTAIN)
+   ========================================================================= */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: page-vt-out 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+::view-transition-new(root) {
+  animation: page-vt-in 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes page-vt-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.995);
+  }
+}
+
+@keyframes page-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Smooth entrance glide for page content */
+#workspace-screen main {
+  animation: workspace-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes workspace-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth exit glide when navigating to another page */
+body.page-exiting #workspace-screen main,
+body.page-exiting #workspace-screen footer {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.995);
+  transition: opacity 200ms cubic-bezier(0.4, 0, 1, 1),
+              transform 200ms cubic-bezier(0.4, 0, 1, 1);
+  pointer-events: none;
+}
+
+/* Sleek glass veil overlay during page navigation */
+#page-transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(16, 18, 34, 0.88) 0%, rgba(5, 5, 10, 0.96) 75%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#page-transition-curtain.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#page-transition-curtain .ptc-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--ptc-accent, #00f0ff), #ff007f, #facc15);
+  box-shadow: 0 0 12px var(--ptc-accent, #00f0ff);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#page-transition-curtain.active .ptc-progress {
+  transform: scaleX(0.88);
+}
+
+#page-transition-curtain .ptc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--ptc-accent, #00f0ff) 45%, transparent);
+  background: rgba(8, 10, 20, 0.9);
+  color: #f8fafc;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 22px color-mix(in srgb, var(--ptc-accent, #00f0ff) 25%, transparent);
+  transform: translateY(6px) scale(0.97);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#page-transition-curtain.active .ptc-badge {
+  transform: translateY(0) scale(1);
+}
+
+#page-transition-curtain .ptc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--ptc-accent, #00f0ff);
+  box-shadow: 0 0 10px var(--ptc-accent, #00f0ff);
+}
+
+/* =========================================================================
+   TECHNICAL JARGON <-> PLAIN LANGUAGE TOGGLE SYSTEM
+   ========================================================================= */
+
+.lang-toggle-shell {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 4px;
+  border-radius: 0.75rem;
+  background: rgba(6, 8, 18, 0.92);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+body.plain-mode .lang-toggle-shell {
+  border-color: rgba(57, 255, 20, 0.45);
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.lang-toggle-slider {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  border-radius: 0.55rem;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(0, 240, 255, 0.28));
+  border: 1px solid rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+  transform: translateX(0%);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              background 240ms ease,
+              border-color 240ms ease,
+              box-shadow 240ms ease;
+  pointer-events: none;
+}
+
+body.plain-mode .lang-toggle-slider {
+  transform: translateX(100%);
+  background: linear-gradient(135deg, rgba(57, 255, 20, 0.28), rgba(250, 204, 21, 0.26));
+  border-color: rgba(57, 255, 20, 0.7);
+  box-shadow: 0 0 14px rgba(57, 255, 20, 0.28);
+}
+
+.lang-toggle-option {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  min-height: 40px;
+  border-radius: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #94a3b8;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 180ms ease, transform 160ms ease;
+}
+
+.lang-toggle-option:hover {
+  color: #f8fafc;
+}
+
+.lang-toggle-option:focus-visible {
+  outline: 2px solid #00f0ff;
+  outline-offset: 2px;
+}
+
+.lang-toggle-option[aria-pressed="true"] {
+  color: #ffffff;
+}
+
+body.plain-mode .lang-toggle-option[data-lang-choice="plain"][aria-pressed="true"] {
+  color: #d9f99d;
+}
+
+/* Compact header toggle variant */
+.lang-toggle-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  min-height: 32px;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  background: rgba(13, 13, 21, 0.9);
+  color: #00f0ff;
+  font-family: "Fira Code", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 150ms ease;
+  white-space: nowrap;
+}
+
+.lang-toggle-compact:hover {
+  border-color: #00f0ff;
+  background: rgba(0, 240, 255, 0.12);
+}
+
+.lang-toggle-compact:focus-visible {
+  outline: 2px solid #00f0ff;
+  outline-offset: 2px;
+}
+
+.lang-toggle-compact:active {
+  transform: scale(0.96);
+}
+
+body.plain-mode .lang-toggle-compact {
+  border-color: rgba(57, 255, 20, 0.5);
+  background: rgba(57, 255, 20, 0.12);
+  color: #86efac;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+
+body.plain-mode .lang-toggle-compact:hover {
+  border-color: #39ff14;
+  background: rgba(57, 255, 20, 0.2);
+}
+
+/* Playful micro-morph pulse when language flips */
+.lang-swapping {
+  animation: lang-text-morph 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes lang-text-morph {
+  0% {
+    opacity: 0.35;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Friendly visual polish when Plain Language mode is active */
+body.plain-mode .scanlines {
+  opacity: 0.08 !important;
+  transition: opacity 300ms ease;
+}
+
+body.plain-mode #navbar-links a {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+body.plain-mode h1,
+body.plain-mode h2,
+body.plain-mode h3 {
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  #workspace-screen main,
+  .lang-swapping {
+    animation: none !important;
+  }
+
+  body.page-exiting #workspace-screen main,
+  body.page-exiting #workspace-screen footer,
+  #page-transition-curtain,
+  #page-transition-curtain .ptc-progress,
+  #page-transition-curtain .ptc-badge,
+  .lang-toggle-slider {
+    transition: none !important;
+  }
+}
+
 

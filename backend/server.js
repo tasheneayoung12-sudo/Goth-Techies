@@ -13,6 +13,7 @@ import newsletterRoutes from "./routes/newsletterRoutes.js";
 import dreamRoutes from "./routes/dreamRoutes.js";
 import geminiRoutes from "./routes/geminiRoutes.js";
 import secureMessageRoutes from "./routes/secureMessageRoutes.js";
+import marketingRoutes from "./routes/marketingRoutes.js";
 
 // Load environment variables from .env file
 dotenv.config();
@@ -78,12 +79,15 @@ connectDB();
 // 6. Health Check Route
 app.get("/api/health", (req, res) => {
   const isMongoConnected = mongoose.connection.readyState === 1;
+  const isEmailConfigured = Boolean(process.env.SMTP_PASS);
   res.json({
     status: "ok",
     message: "Production Backend Service Active",
     backend: "ONLINE",
     mongodb: isMongoConnected ? "CONNECTED" : "OFFLINE",
     mongoReadyState: mongoose.connection.readyState,
+    emailForwarding: isEmailConfigured ? "ACTIVE" : "PENDING_SMTP_SECRET",
+    marketingProvider: process.env.MARKETING_PROVIDER || "placeholder",
     timestamp: new Date().toISOString()
   });
 });
@@ -94,6 +98,7 @@ app.use("/api/secure-message", secureMessageRoutes);
 app.use("/api/newsletter", newsletterRoutes);
 app.use("/api/dreams", dreamRoutes);
 app.use("/api/gemini", geminiRoutes);
+app.use("/api/marketing", marketingRoutes);
 
 // 8. Global Error Handler
 app.use(errorHandler);

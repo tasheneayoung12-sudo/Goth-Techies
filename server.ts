@@ -15,6 +15,7 @@ import newsletterRoutes from "./backend/routes/newsletterRoutes.js";
 import dreamRoutes from "./backend/routes/dreamRoutes.js";
 import geminiRoutes from "./backend/routes/geminiRoutes.js";
 import secureMessageRoutes from "./backend/routes/secureMessageRoutes.js";
+import marketingRoutes from "./backend/routes/marketingRoutes.js";
 
 dotenv.config();
 
@@ -78,12 +79,15 @@ connectDB();
 // Health Check Endpoint
 app.get("/api/health", (req, res) => {
   const isMongoConnected = mongoose.connection.readyState === 1;
+  const isEmailConfigured = Boolean(process.env.SMTP_PASS);
   res.json({
     status: "ok",
     message: "Server backend active",
     backend: "ONLINE",
     mongodb: isMongoConnected ? "CONNECTED" : "OFFLINE",
     mongoReadyState: mongoose.connection.readyState,
+    emailForwarding: isEmailConfigured ? "ACTIVE" : "PENDING_SMTP_SECRET",
+    marketingProvider: process.env.MARKETING_PROVIDER || "placeholder",
     timestamp: new Date().toISOString()
   });
 });
@@ -94,6 +98,7 @@ app.use("/api/secure-message", secureMessageRoutes);
 app.use("/api/newsletter", newsletterRoutes);
 app.use("/api/dreams", dreamRoutes);
 app.use("/api/gemini", geminiRoutes);
+app.use("/api/marketing", marketingRoutes);
 
 // Images API Endpoint for backend & frontend visibility
 app.get("/api/images", (req, res) => {
@@ -293,9 +298,51 @@ async function startServer() {
 
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: false,
+        ws: false,
+      },
       appType: "mpa",
     });
+
+    // HMR WebSockets are disabled in this preview environment; serve a clean no-op
+    // /@vite/client module so browsers never throw "WebSocket closed without opened."
+    app.get("/@vite/client", (_req, res) => {
+      res.type("application/javascript").send(
+        `export function createHotContext() {
+  return {
+    data: {},
+    accept() {},
+    acceptDeps() {},
+    acceptExports() {},
+    dispose() {},
+    prune() {},
+    decline() {},
+    invalidate() {},
+    on() {},
+    off() {},
+    send() {},
+  };
+}
+export function updateStyle(id, content) {
+  let style = document.querySelector(\`style[data-vite-dev-id="\${CSS.escape(id)}"]\`);
+  if (!style) {
+    style = document.createElement("style");
+    style.setAttribute("data-vite-dev-id", id);
+    document.head.appendChild(style);
+  }
+  style.textContent = content;
+}
+export function removeStyle(id) {
+  const style = document.querySelector(\`style[data-vite-dev-id="\${CSS.escape(id)}"]\`);
+  if (style) style.remove();
+}
+export function injectQuery(url) { return url; }
+`
+      );
+    });
+
     app.use(vite.middlewares);
   } else {
     // Primary build output static server

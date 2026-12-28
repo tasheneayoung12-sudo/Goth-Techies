@@ -1,4 +1,5 @@
 import { SecureMessage } from "../models/SecureMessage.js";
+import { processLeadAndNotify } from "../services/emailMarketingService.js";
 import mongoose from "mongoose";
 import fs from "fs";
 import path from "path";
@@ -48,6 +49,25 @@ export const createSecureMessage = async (req, res, next) => {
       return res.status(400).json({ success: false, error: "Raw message payload cannot be empty." });
     }
 
+    const numericCoffee = coffeeAmount ? Number(coffeeAmount) : null;
+
+    // Forward contact message to gothtechies26@gmail.com & run marketing placeholder hook
+    const delivery = await processLeadAndNotify({
+      email: senderEmail,
+      firstName: senderName !== "Anonymous Node" ? senderName : undefined,
+      formType: numericCoffee ? "Fuel Coffee Support" : "Contact Message",
+      subject: numericCoffee
+        ? `Coffee Support ($${numericCoffee}) from ${senderName}`
+        : `New Message (${categoryVal}) from ${senderName}`,
+      eventName: numericCoffee ? "Fuel Coffee Contribution" : "Contact Message Submitted",
+      subscribeToList: false,
+      fields: {
+        Category: categoryVal,
+        Message: payloadVal,
+        ...(numericCoffee ? { "Coffee Support": `$${numericCoffee}` } : {})
+      }
+    });
+
     // Store in MongoDB Atlas if connected
     if (mongoose.connection.readyState === 1) {
       const doc = await SecureMessage.create({
@@ -55,13 +75,14 @@ export const createSecureMessage = async (req, res, next) => {
         email: senderEmail,
         protocol_category: categoryVal,
         raw_message_payload: payloadVal,
-        coffeeAmount: coffeeAmount ? Number(coffeeAmount) : null
+        coffeeAmount: numericCoffee
       });
 
       return res.status(201).json({
         success: true,
-        message: "SIGNAL TRANSMITTED: Stored in Secure_Message database collection.",
+        message: "SIGNAL TRANSMITTED: Stored in Secure_Message & forwarded to inbox.",
         database: "MongoDB Atlas (Secure_Message)",
+        delivery,
         data: doc
       });
     }
@@ -73,7 +94,7 @@ export const createSecureMessage = async (req, res, next) => {
       email: senderEmail,
       protocol_category: categoryVal,
       raw_message_payload: payloadVal,
-      coffeeAmount: coffeeAmount ? Number(coffeeAmount) : null,
+      coffeeAmount: numericCoffee,
       createdAt: new Date().toISOString()
     };
 
@@ -81,8 +102,9 @@ export const createSecureMessage = async (req, res, next) => {
 
     return res.status(200).json({
       success: true,
-      message: "SIGNAL TRANSMITTED: Stored in local fallback buffer.",
+      message: "SIGNAL TRANSMITTED: Stored locally & forwarded to inbox.",
       database: "Local Secure Message Storage",
+      delivery,
       data: localMsg
     });
   } catch (error) {

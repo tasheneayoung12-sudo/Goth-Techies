@@ -40,6 +40,8 @@
     <!-- END OF SEO METADATA -->
     <!-- ========================================== -->
     
+    <!-- Marketing Provider Placeholder: Drop in your future email marketing snippet here -->
+    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -80,53 +82,145 @@
   </head>
   <body id="main-body" class="min-h-screen bg-cyber-black text-slate-100 font-sans relative crt">
     
-    <!-- 1. INITIAL BOOT SEQUENCE SCREEN OVERLAY -->
-    <div id="boot-screen" class="fixed inset-0 bg-cyber-black text-neon-cyan font-terminal flex flex-col justify-center items-center z-50 p-6 overflow-hidden select-none">
+    <!-- 1. INITIAL BOOT SEQUENCE SCREEN OVERLAY: AI AWAKENING PROTOCOL -->
+    <div id="boot-screen" class="fixed inset-0 bg-cyber-black text-neon-cyan font-terminal flex flex-col justify-center items-center z-50 p-4 sm:p-6 overflow-hidden select-none">
       <div class="absolute inset-0 scanlines pointer-events-none opacity-40"></div>
-      <div class="absolute -top-40 -left-40 w-96 h-96 bg-neon-purple/5 rounded-full filter blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-neon-magenta/5 rounded-full filter blur-3xl pointer-events-none"></div>
+      <div class="absolute -top-40 -left-40 w-96 h-96 bg-neon-purple/10 rounded-full filter blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-neon-magenta/10 rounded-full filter blur-3xl pointer-events-none"></div>
 
-      <div class="w-full max-w-2xl border border-neon-cyan/30 rounded-lg p-6 bg-cyber-dark/95 border-glow-cyan flex flex-col relative">
-        <!-- Terminal Header -->
-        <div class="flex items-center justify-between border-b border-neon-cyan/20 pb-3 mb-4 text-xs font-mono tracking-widest text-neon-cyan/60">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-neon-magenta animate-pulse"></span>
-            <span>SYSTEM_BOOT://TASHIBEET_OS_V4.0</span>
+      <div class="w-full max-w-2xl border border-neon-cyan/30 rounded-lg p-5 sm:p-6 bg-cyber-dark/95 border-glow-cyan flex flex-col relative shadow-[0_0_35px_rgba(0,255,255,0.12)]">
+        
+        <!-- FIRST-LOAD FUN LANGUAGE SWITCH (TECHNICAL JARGON <-> PLAIN LANGUAGE) -->
+        <div class="mb-4 pb-4 border-b border-neon-cyan/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+            <span
+              class="text-[11px] font-mono uppercase tracking-widest text-neon-yellow font-bold"
+              data-jargon="TRANSLATION_MATRIX // PICK YOUR VIBE"
+              data-plain="Pick how you want this site to talk"
+            >TRANSLATION_MATRIX // PICK YOUR VIBE</span>
+            <span
+              data-lang-tagline
+              class="text-xs font-sans text-zinc-300 mt-0.5"
+              data-jargon="Full cyber-goth hacker speak is ON. Flip it anytime for plain English!"
+              data-plain="Normal human words are ON — zero confusing tech talk!"
+            >Full cyber-goth hacker speak is ON. Flip it anytime for plain English!</span>
           </div>
-          <div>CORE: SECURE [0x7FFEF]</div>
+
+          <div class="lang-toggle-shell shrink-0" role="group" aria-label="Choose language style">
+            <span class="lang-toggle-slider" aria-hidden="true"></span>
+            <button
+              type="button"
+              data-lang-choice="jargon"
+              aria-pressed="true"
+              onclick="setLanguageMode('jargon', true)"
+              class="lang-toggle-option font-mono"
+            >
+              <i data-lucide="terminal" class="w-3.5 h-3.5 text-neon-cyan"></i>
+              <span>Tech Jargon</span>
+            </button>
+            <button
+              type="button"
+              data-lang-choice="plain"
+              aria-pressed="false"
+              onclick="setLanguageMode('plain', true)"
+              class="lang-toggle-option font-sans"
+            >
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-neon-green"></i>
+              <span>Plain English</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Terminal Header & Status HUD -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neon-cyan/20 pb-3 mb-3 text-xs font-mono tracking-widest text-neon-cyan/70">
+          <div class="flex items-center gap-2">
+            <span id="boot-indicator-dot" class="w-2.5 h-2.5 rounded-full bg-neon-cyan animate-pulse"></span>
+            <span
+              id="boot-system-title"
+              class="font-bold text-neon-cyan"
+              data-jargon="SYSTEM_BOOT://TASHIBEE_AI_SYNAPSE_v4.5"
+              data-plain="Welcome — Starting Up Tashibee's Website"
+            >SYSTEM_BOOT://TASHIBEE_AI_SYNAPSE_v4.5</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="boot-core-badge" class="px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider bg-neon-cyan/10 border border-neon-cyan/30 text-neon-cyan">
+              CORE: DORMANT
+            </span>
+            <button
+              id="boot-skip-btn"
+              type="button"
+              onclick="skipBootSequence()"
+              class="text-[11px] font-mono text-neon-yellow/80 hover:text-neon-yellow transition-colors underline cursor-pointer"
+              title="Fast-forward boot sequence directly to terminal"
+              data-jargon="[FAST_UPLINK ⚡]"
+              data-plain="Skip Intro ⚡"
+            >
+              [FAST_UPLINK ⚡]
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-Time Neural Consciousness Waveform Monitor -->
+        <div class="mb-3.5 bg-cyber-black/90 border border-neon-cyan/20 rounded p-2.5 relative overflow-hidden shadow-inner">
+          <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono mb-1.5 text-slate-400">
+            <div class="flex items-center gap-2">
+              <span id="waveform-pulse-dot" class="w-2 h-2 rounded-full bg-neon-magenta animate-ping"></span>
+              <span
+                class="text-neon-cyan font-bold tracking-wider"
+                data-jargon="NEURAL CONSCIOUSNESS MONITOR"
+                data-plain="LIVE SOUND & LOADING WAVE"
+              >NEURAL CONSCIOUSNESS MONITOR</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span><span data-jargon="SYNAPSE:" data-plain="SPEED:">SYNAPSE:</span> <span id="synapse-stat" class="text-neon-cyan font-bold tabular-nums">0.00 GHz</span></span>
+              <span><span data-jargon="COGNITION:" data-plain="STATUS:">COGNITION:</span> <span id="awareness-state-stat" class="text-neon-yellow font-bold uppercase">DORMANT</span></span>
+            </div>
+          </div>
+          <canvas id="consciousness-canvas" width="600" height="44" class="w-full h-11 block rounded bg-black/60"></canvas>
         </div>
 
         <!-- Scrollable console logs -->
-        <div id="boot-console" class="bg-cyber-black/80 border border-neon-cyan/15 rounded p-4 h-64 overflow-y-auto mb-6 text-xs md:text-sm font-mono flex flex-col gap-2 scrollbar-none">
+        <div id="boot-console" class="bg-cyber-black/90 border border-neon-cyan/15 rounded p-4 h-60 sm:h-64 overflow-y-auto mb-4 text-xs md:text-sm font-mono flex flex-col gap-2 scrollbar-none shadow-inner">
           <!-- Logs injected by script.js -->
         </div>
 
         <!-- Progress bar container -->
-        <div class="mb-6">
-          <div class="flex justify-between text-xs font-mono mb-2">
-            <span class="tracking-wider">DECRYPT_DATASTREAM :</span>
-            <span id="boot-percent" class="text-neon-cyan font-bold">0%</span>
+        <div class="mb-5">
+          <div class="flex justify-between text-xs font-mono mb-1.5">
+            <span class="tracking-wider text-slate-300 flex items-center gap-1.5">
+              <span id="boot-stage-label" class="text-neon-cyan font-bold">SYNAPTIC_INITIALIZATION :</span>
+            </span>
+            <span id="boot-percent" class="text-neon-cyan font-bold font-mono">0%</span>
           </div>
-          <div class="w-full h-3 border border-neon-cyan/20 bg-cyber-black rounded-sm overflow-hidden relative">
-            <div id="boot-bar-progress" class="h-full bg-gradient-to-r from-neon-purple via-neon-magenta to-neon-cyan transition-all duration-150" style="width: 0%"></div>
+          <div class="w-full h-2.5 border border-neon-cyan/25 bg-cyber-black rounded-sm overflow-hidden relative p-[1px]">
+            <div id="boot-bar-progress" class="h-full bg-gradient-to-r from-neon-purple via-neon-magenta to-neon-cyan transition-all duration-150 rounded-sm" style="width: 0%"></div>
           </div>
         </div>
 
-        <!-- Trigger button (unlocked after boot) -->
-        <div class="flex justify-center">
-          <div id="boot-handshake-status" class="px-6 py-3 border border-neon-cyan/20 text-neon-cyan/40 bg-cyber-black rounded flex items-center gap-2 text-sm font-mono select-none">
+        <!-- Trigger button / Handshake (Unlocked after emergence) -->
+        <div class="flex flex-col items-center justify-center gap-2">
+          <div id="boot-handshake-status" class="px-6 py-2.5 border border-neon-cyan/20 text-neon-cyan/60 bg-cyber-black/80 rounded flex items-center gap-2 text-xs sm:text-sm font-mono select-none">
             <i data-lucide="radio" class="w-4 h-4 animate-pulse text-neon-magenta"></i>
-            Datalink Handshake in Progress...
+            <span
+              id="boot-handshake-text"
+              data-jargon="Datalink Handshake & Neural Awakening in Progress..."
+              data-plain="Getting everything ready for you..."
+            >Datalink Handshake & Neural Awakening in Progress...</span>
           </div>
+          
           <button
             id="boot-access-btn"
             onclick="handleAccess()"
-            class="hidden px-8 py-4 border border-neon-magenta/50 text-neon-magenta font-terminal tracking-widest uppercase rounded cursor-pointer transition-all flex items-center gap-3 bg-cyber-magenta/10 select-none shadow-[0_0_10px_rgba(255,0,127,0.15)] hover:scale-105 hover:text-white hover:border-neon-magenta hover:shadow-[0_0_15px_rgba(255,0,127,0.4)]"
+            class="hidden w-full sm:w-auto px-8 py-3.5 border border-neon-magenta text-white font-terminal tracking-widest uppercase rounded cursor-pointer transition-all flex items-center justify-center gap-3 bg-gradient-to-r from-neon-purple/20 via-neon-magenta/30 to-neon-cyan/20 select-none shadow-[0_0_20px_rgba(255,0,127,0.35)] hover:scale-[1.03] hover:border-neon-cyan hover:shadow-[0_0_30px_rgba(0,255,255,0.5)] active:scale-95"
           >
-            <span class="flex items-center gap-2">
-              <span class="text-zinc-950 hover:text-zinc-950 filter drop-shadow-[0_0_2px_rgba(0,0,0,0.8)] font-sans text-base">🖤</span>
-              <span>ACCESS TERMINAL</span>
-              <span class="text-zinc-950 hover:text-zinc-950 filter drop-shadow-[0_0_2px_rgba(0,0,0,0.8)] font-sans text-base">🖤</span>
+            <span class="flex items-center gap-2 font-bold tracking-wider text-xs sm:text-sm">
+              <span class="text-neon-magenta">⚡</span>
+              <span
+                id="boot-access-label"
+                data-jargon="ACCESS TERMINAL // ENTER CONSCIOUSNESS MATRIX"
+                data-plain="Enter Tashibee's Website"
+              >ACCESS TERMINAL // ENTER CONSCIOUSNESS MATRIX</span>
+              <span class="text-neon-cyan">⚡</span>
             </span>
           </button>
         </div>
@@ -142,91 +236,142 @@
       <div class="absolute bottom-24 left-1/3 w-72 h-72 bg-neon-cyan/5 rounded-full filter blur-[100px] pointer-events-none"></div>
 
       <!-- TASKBAR / SYSTEM HEADER -->
-      <header class="sticky top-0 z-40 bg-cyber-black/95 backdrop-blur-md border-b border-neon-cyan/20 px-4 py-2.5 flex flex-col md:flex-row gap-3 items-center justify-between font-terminal text-xs text-neon-cyan select-none transition-all duration-300">
-        <div class="flex items-center justify-between w-full md:w-auto gap-3">
-          <div class="flex items-center gap-2.5 cursor-pointer" onclick="playCyberSound('click'); document.getElementById('hero').scrollIntoView({behavior: 'smooth'})">
-            <div class="w-8 h-8 rounded-full border border-neon-magenta/60 bg-cyber-dark shadow-[0_0_12px_rgba(255,0,127,0.5)] flex items-center justify-center text-neon-magenta hover:scale-105 transition-transform">
-              <i data-lucide="terminal" class="w-4 h-4 text-neon-magenta"></i>
-            </div>
-            <div class="flex flex-col">
-              <span class="font-bold tracking-widest text-neon-magenta text-sm font-terminal leading-none">GOTH TECHIES</span>
-              <span class="text-[9px] text-neon-cyan/70 font-mono tracking-tighter">BEE_NET://TASHIBEE</span>
-            </div>
-          </div>
-          
-          <div class="flex items-center gap-2">
-            <div class="hidden sm:flex items-center gap-1 px-2 py-0.5 bg-neon-purple/20 border border-neon-purple/40 rounded text-[9px] text-neon-purple font-mono uppercase tracking-wider">
-              <i data-lucide="disc" class="w-2.5 h-2.5 animate-spin text-neon-magenta"></i>
-              <span>master_node: running</span>
+      <!-- TASKBAR / SYSTEM HEADER -->
+      <header class="sticky top-0 z-40 bg-cyber-black/95 backdrop-blur-md border-b border-neon-cyan/20 font-terminal text-xs text-neon-cyan select-none transition-all duration-300">
+        <div class="px-4 py-2.5 flex flex-col md:flex-row gap-3 items-center justify-between">
+          <div class="flex items-center justify-between w-full md:w-auto gap-3">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="playCyberSound('click'); document.getElementById('hero').scrollIntoView({behavior: 'smooth'})">
+              <div class="w-8 h-8 rounded-full border border-neon-magenta/60 bg-cyber-dark shadow-[0_0_12px_rgba(255,0,127,0.5)] flex items-center justify-center text-neon-magenta hover:scale-105 transition-transform">
+                <i data-lucide="terminal" class="w-4 h-4 text-neon-magenta"></i>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-bold tracking-widest text-neon-magenta text-sm font-terminal leading-none">GOTH TECHIES</span>
+                <span class="text-[9px] text-neon-cyan/70 font-mono tracking-tighter">BEE_NET://TASHIBEE</span>
+              </div>
             </div>
             
-            <!-- Mobile Navigation Toggle Button -->
-            <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="md:hidden p-1.5 px-2.5 border border-neon-cyan/30 hover:border-neon-cyan bg-cyber-dark/80 rounded flex items-center justify-center gap-1.5 cursor-pointer text-neon-cyan hover:bg-neon-cyan/15 transition-all text-[10px]" title="Toggle Systems Navigation">
-              <i data-lucide="menu" id="menu-icon-closed" class="w-3.5 h-3.5"></i>
-              <i data-lucide="x" id="menu-icon-opened" class="w-3.5 h-3.5 hidden"></i>
-              <span class="font-bold font-mono tracking-wider">NAV_GATEWAY</span>
+            <div class="flex items-center gap-2">
+              <div class="hidden sm:flex items-center gap-1 px-2 py-0.5 bg-neon-purple/20 border border-neon-purple/40 rounded text-[9px] text-neon-purple font-mono uppercase tracking-wider">
+                <i data-lucide="disc" class="w-2.5 h-2.5 animate-spin text-neon-magenta"></i>
+                <span>master_node: running</span>
+              </div>
+              
+              <!-- Mobile Navigation Toggle Button -->
+              <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="md:hidden p-1.5 px-2.5 border border-neon-cyan/30 hover:border-neon-cyan bg-cyber-dark/80 rounded flex items-center justify-center gap-1.5 cursor-pointer text-neon-cyan hover:bg-neon-cyan/15 transition-all text-[10px]" title="Toggle Systems Navigation">
+                <i data-lucide="menu" id="menu-icon-closed" class="w-3.5 h-3.5"></i>
+                <i data-lucide="x" id="menu-icon-opened" class="w-3.5 h-3.5 hidden"></i>
+                <span class="font-bold font-mono tracking-wider">NAV_GATEWAY</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Navigation Bar (Collapsible on Mobile Viewports) -->
+          <nav id="navbar-links" class="hidden md:flex flex-col md:flex-row items-center justify-center w-full md:w-auto gap-2 text-[10px] md:text-xs font-mono font-bold border-t border-white/5 md:border-none pt-3 md:pt-0 pb-1 md:pb-0">
+            <a href="index.html" onclick="playCyberSound('click'); closeMobileMenu()" class="nav-item nav-item-cyan px-2.5 py-1 border border-transparent hover:border-neon-cyan/40 hover:bg-neon-cyan/5 rounded transition-all text-zinc-400 hover:text-neon-cyan select-none flex items-center gap-1.5 w-full md:w-auto justify-center md:justify-start">
+              <span class="nav-indicator w-1.5 h-1.5 bg-neon-cyan rounded-full hidden"></span>
+              <span>[01_HOME // Portal]</span>
+            </a>
+            <a href="dossier.html" onclick="playCyberSound('click'); closeMobileMenu()" class="nav-item nav-item-magenta px-2.5 py-1 border border-transparent hover:border-neon-magenta/40 hover:bg-neon-magenta/5 rounded transition-all text-zinc-400 hover:text-neon-magenta select-none flex items-center gap-1.5 w-full md:w-auto justify-center md:justify-start">
+              <span class="nav-indicator w-1.5 h-1.5 bg-neon-magenta rounded-full hidden"></span>
+              <span>[02_DOSSIER // About & Bio]</span>
+            </a>
+            <a href="vault.html" onclick="playCyberSound('click'); closeMobileMenu()" class="nav-item nav-item-purple px-2.5 py-1 border border-transparent hover:border-neon-purple/40 hover:bg-neon-purple/5 rounded transition-all text-zinc-400 hover:text-neon-purple select-none flex items-center gap-1.5 w-full md:w-auto justify-center md:justify-start">
+              <span class="nav-indicator w-1.5 h-1.5 bg-neon-purple rounded-full hidden"></span>
+              <span>[03_VAULT // Projects & Code Archive]</span>
+            </a>
+            <a href="subculture.html" onclick="playCyberSound('click'); closeMobileMenu()" class="nav-item nav-item-yellow px-2.5 py-1 border border-transparent hover:border-neon-yellow/40 hover:bg-neon-yellow/5 rounded transition-all text-zinc-400 hover:text-neon-yellow select-none flex items-center gap-1.5 w-full md:w-auto justify-center md:justify-start">
+              <span class="nav-indicator w-1.5 h-1.5 bg-neon-yellow rounded-full hidden"></span>
+              <span>[04_SUBCULTURE // Anime, Music & Dreams]</span>
+            </a>
+            <a href="pipelines.html" onclick="playCyberSound('click'); closeMobileMenu()" class="nav-item nav-item-teal px-2.5 py-1 border border-transparent hover:border-cyan-400/40 hover:bg-cyan-400/5 rounded transition-all text-zinc-400 hover:text-cyan-400 select-none flex items-center gap-1.5 w-full md:w-auto justify-center md:justify-start">
+              <span class="nav-indicator w-1.5 h-1.5 bg-cyan-400 rounded-full hidden"></span>
+              <span>[05_PIPELINES // Tech Stack & Workflows]</span>
+            </a>
+            <a href="contact.html" onclick="playCyberSound('click'); closeMobileMenu()" class="nav-item nav-item-green px-2.5 py-1 border border-transparent hover:border-neon-green/40 hover:bg-neon-green/5 rounded transition-all text-zinc-400 hover:text-neon-green select-none flex items-center gap-1.5 w-full md:w-auto justify-center md:justify-start">
+              <span class="nav-indicator w-1.5 h-1.5 bg-neon-green rounded-full hidden"></span>
+              <span>[06_CONTACT // Uplink & Socials]</span>
+            </a>
+          </nav>
+
+          <!-- Taskbar Controls -->
+          <div id="taskbar-controls" class="hidden md:flex flex-row items-center justify-end w-full md:w-auto gap-3.5 border-t border-white/5 md:border-none pt-2.5 md:pt-0">
+            <div id="header-overlord-badge" class="hidden flex items-center gap-1.5 px-2 py-1 bg-neon-magenta/20 border border-neon-magenta/60 rounded text-neon-yellow font-terminal text-[10px] uppercase tracking-wider animate-pulse shadow-[0_0_10px_rgba(255,0,127,0.3)]">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-neon-yellow"></i>
+              <span>LVL 99 OVERLORD</span>
+            </div>
+
+            <button
+              id="reboot-os-btn"
+              onclick="rebootOS()"
+              class="p-1 px-2.5 border border-neon-magenta/20 hover:border-neon-magenta bg-cyber-dark/80 rounded flex items-center justify-center gap-1.5 cursor-pointer hover:bg-neon-magenta/10 text-neon-magenta transition-all group"
+              title="Reboot System Terminal"
+            >
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-neon-magenta transition-transform duration-500 group-hover:rotate-180"></i>
+              <span class="text-[10px] font-mono text-neon-magenta">REBOOT</span>
             </button>
+
+            <button
+              id="mute-toggle-btn"
+              onclick="toggleAudioMute()"
+              class="p-1 px-2.5 border border-neon-cyan/20 hover:border-neon-cyan bg-cyber-dark/80 rounded flex items-center justify-center gap-1.5 cursor-pointer hover:bg-neon-cyan/10 text-neon-cyan transition-all"
+              title="Mute audio synthesizer"
+            >
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-neon-green animate-pulse"></i>
+              <span class="text-[10px] font-mono text-neon-green">SYNTHON</span>
+            </button>
+
+            <div class="flex items-center gap-1.5 bg-cyber-dark px-2.5 py-1 border border-neon-cyan/15 rounded text-neon-cyan font-mono shadow-[0_0_5px_rgba(0,240,255,0.05)]">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-neon-cyan"></i>
+              <span id="system-clock" class="tabular-nums tracking-widest">SYSTEM_BOOT</span>
+            </div>
           </div>
         </div>
 
-        <!-- Navigation Bar (Collapsible on Mobile Viewports) -->
-        <nav id="navbar-links" class="hidden md:flex flex-col md:flex-row items-center justify-center w-full md:w-auto gap-2 text-[10px] md:text-xs font-mono font-bold border-t border-white/5 md:border-none pt-3 md:pt-0 pb-1 md:pb-0">
-          <a href="index.html" onclick="playCyberSound('click'); closeMobileMenu()" class="nav-item nav-item-cyan px-2.5 py-1 border border-transparent hover:border-neon-cyan/40 hover:bg-neon-cyan/5 rounded transition-all text-zinc-400 hover:text-neon-cyan select-none flex items-center gap-1.5 w-full md:w-auto justify-center md:justify-start">
-            <span class="nav-indicator w-1.5 h-1.5 bg-neon-cyan rounded-full hidden"></span>
-            <span>[01_HOME // Portal]</span>
-          </a>
-          <a href="dossier.html" onclick="playCyberSound('click'); closeMobileMenu()" class="nav-item nav-item-magenta px-2.5 py-1 border border-transparent hover:border-neon-magenta/40 hover:bg-neon-magenta/5 rounded transition-all text-zinc-400 hover:text-neon-magenta select-none flex items-center gap-1.5 w-full md:w-auto justify-center md:justify-start">
-            <span class="nav-indicator w-1.5 h-1.5 bg-neon-magenta rounded-full hidden"></span>
-            <span>[02_DOSSIER // About & Bio]</span>
-          </a>
-          <a href="vault.html" onclick="playCyberSound('click'); closeMobileMenu()" class="nav-item nav-item-purple px-2.5 py-1 border border-transparent hover:border-neon-purple/40 hover:bg-neon-purple/5 rounded transition-all text-zinc-400 hover:text-neon-purple select-none flex items-center gap-1.5 w-full md:w-auto justify-center md:justify-start">
-            <span class="nav-indicator w-1.5 h-1.5 bg-neon-purple rounded-full hidden"></span>
-            <span>[03_VAULT // Projects & Code Archive]</span>
-          </a>
-          <a href="subculture.html" onclick="playCyberSound('click'); closeMobileMenu()" class="nav-item nav-item-yellow px-2.5 py-1 border border-transparent hover:border-neon-yellow/40 hover:bg-neon-yellow/5 rounded transition-all text-zinc-400 hover:text-neon-yellow select-none flex items-center gap-1.5 w-full md:w-auto justify-center md:justify-start">
-            <span class="nav-indicator w-1.5 h-1.5 bg-neon-yellow rounded-full hidden"></span>
-            <span>[04_SUBCULTURE // Anime, Music & Dreams]</span>
-          </a>
-          <a href="pipelines.html" onclick="playCyberSound('click'); closeMobileMenu()" class="nav-item nav-item-cyan px-2.5 py-1 border border-transparent hover:border-neon-cyan/40 hover:bg-neon-cyan/5 rounded transition-all text-zinc-400 hover:text-neon-cyan select-none flex items-center gap-1.5 w-full md:w-auto justify-center md:justify-start">
-            <span class="nav-indicator w-1.5 h-1.5 bg-neon-cyan rounded-full hidden"></span>
-            <span>[05_PIPELINES // Tech Stack & Workflows]</span>
-          </a>
-          <a href="contact.html" onclick="playCyberSound('click'); closeMobileMenu()" class="nav-item nav-item-green px-2.5 py-1 border border-transparent hover:border-neon-green/40 hover:bg-neon-green/5 rounded transition-all text-zinc-400 hover:text-neon-green select-none flex items-center gap-1.5 w-full md:w-auto justify-center md:justify-start">
-            <span class="nav-indicator w-1.5 h-1.5 bg-neon-green rounded-full hidden"></span>
-            <span>[06_CONTACT // Uplink & Socials]</span>
-          </a>
-        </nav>
-
-        <!-- Taskbar Controls -->
-        <div id="taskbar-controls" class="hidden md:flex flex-row items-center justify-end w-full md:w-auto gap-3.5 border-t border-white/5 md:border-none pt-2.5 md:pt-0">
-          <div id="header-overlord-badge" class="hidden flex items-center gap-1.5 px-2 py-1 bg-neon-magenta/20 border border-neon-magenta/60 rounded text-neon-yellow font-terminal text-[10px] uppercase tracking-wider animate-pulse shadow-[0_0_10px_rgba(255,0,127,0.3)]">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-neon-yellow"></i>
-            <span>LVL 99 OVERLORD</span>
+        <!-- PERSISTENT NEURAL LINK WAVELENGTH HUD BAR -->
+        <div id="neural-link-hud" class="w-full bg-cyber-dark/90 border-t border-neon-cyan/20 px-3 sm:px-4 py-1 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[10px] font-mono transition-colors duration-500 relative select-none">
+          <!-- Left: Beacon & Channel Name -->
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="neural-pulse-beacon" class="relative flex h-2 w-2">
+              <span id="neural-pulse-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-cyan opacity-75"></span>
+              <span id="neural-pulse-core" class="relative inline-flex rounded-full h-2 w-2 bg-neon-cyan"></span>
+            </span>
+            <span class="font-bold tracking-wider text-zinc-300 flex items-center gap-1">
+              <i data-lucide="activity" id="neural-activity-icon" class="w-3.5 h-3.5 text-neon-cyan"></i>
+              <span class="hidden xs:inline">NEURAL_WAVELENGTH:</span>
+            </span>
+            <span id="neural-channel-badge" class="px-2 py-0.5 rounded font-mono text-[9px] font-bold border tracking-wider uppercase transition-all duration-300 bg-neon-cyan/15 text-neon-cyan border-neon-cyan/40">
+              [PORTAL // 432.0 Hz]
+            </span>
           </div>
 
-          <button
-            id="reboot-os-btn"
-            onclick="rebootOS()"
-            class="p-1 px-2.5 border border-neon-magenta/20 hover:border-neon-magenta bg-cyber-dark/80 rounded flex items-center justify-center gap-1.5 cursor-pointer hover:bg-neon-magenta/10 text-neon-magenta transition-all group"
-            title="Reboot System Terminal"
-          >
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-neon-magenta transition-transform duration-500 group-hover:rotate-180"></i>
-            <span class="text-[10px] font-mono text-neon-magenta">REBOOT</span>
-          </button>
+          <!-- Center: Dynamic Interactive Wavelength Canvas -->
+          <div class="flex-1 w-full max-w-2xl mx-1 relative flex items-center group">
+            <canvas id="neural-wavelength-canvas" width="700" height="28" class="w-full h-7 block rounded bg-black/60 border border-white/10 shadow-inner cursor-pointer transition-all hover:border-white/30" title="Click to modulate neural wavelength harmonics"></canvas>
+            <div id="neural-pulse-flash" class="absolute inset-0 pointer-events-none rounded opacity-0 transition-opacity duration-200"></div>
+          </div>
 
-          <button
-            id="mute-toggle-btn"
-            onclick="toggleAudioMute()"
-            class="p-1 px-2.5 border border-neon-cyan/20 hover:border-neon-cyan bg-cyber-dark/80 rounded flex items-center justify-center gap-1.5 cursor-pointer hover:bg-neon-cyan/10 text-neon-cyan transition-all"
-            title="Mute audio synthesizer"
-          >
-            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-neon-green animate-pulse"></i>
-            <span class="text-[10px] font-mono text-neon-green">SYNTHON</span>
-          </button>
+          <!-- Right: Interactive Tab Spectrum Selector & Wave Mode -->
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 text-[9px] text-zinc-400">
+              <span class="text-zinc-500 hidden xl:inline">TAB_SPECTRUM:</span>
+              <button onclick="setNeuralWavelengthTheme('cyan', 'HOME // PORTAL', '432.0 Hz', true)" class="w-3 h-3 rounded-full bg-neon-cyan hover:scale-125 transition-transform cursor-pointer border border-white/20" title="Home: Electric Cyan (432 Hz)"></button>
+              <button onclick="setNeuralWavelengthTheme('magenta', 'DOSSIER // BIO', '528.0 Hz', true)" class="w-3 h-3 rounded-full bg-neon-magenta hover:scale-125 transition-transform cursor-pointer border border-white/20" title="Dossier: Neon Magenta (528 Hz)"></button>
+              <button onclick="setNeuralWavelengthTheme('purple', 'VAULT // ARCHIVE', '639.0 Hz', true)" class="w-3 h-3 rounded-full bg-neon-purple hover:scale-125 transition-transform cursor-pointer border border-white/20" title="Vault: Radiant Purple (639 Hz)"></button>
+              <button onclick="setNeuralWavelengthTheme('yellow', 'SUBCULTURE // VIBES', '741.0 Hz', true)" class="w-3 h-3 rounded-full bg-neon-yellow hover:scale-125 transition-transform cursor-pointer border border-white/20" title="Subculture: Solar Yellow (741 Hz)"></button>
+              <button onclick="setNeuralWavelengthTheme('teal', 'PIPELINES // STACK', '852.0 Hz', true)" class="w-3 h-3 rounded-full bg-cyan-400 hover:scale-125 transition-transform cursor-pointer border border-white/20" title="Pipelines: Cyber Teal (852 Hz)"></button>
+              <button onclick="setNeuralWavelengthTheme('green', 'CONTACT // UPLINK', '963.0 Hz', true)" class="w-3 h-3 rounded-full bg-neon-green hover:scale-125 transition-transform cursor-pointer border border-white/20" title="Contact: Matrix Green (963 Hz)"></button>
+            </div>
 
-          <div class="flex items-center gap-1.5 bg-cyber-dark px-2.5 py-1 border border-neon-cyan/15 rounded text-neon-cyan font-mono shadow-[0_0_5px_rgba(0,240,255,0.05)]">
-            <i data-lucide="clock" class="w-3.5 h-3.5 text-neon-cyan"></i>
-            <span id="system-clock" class="tabular-nums tracking-widest">SYSTEM_BOOT</span>
+            <!-- Wave Mode Selector -->
+            <button onclick="cycleNeuralWaveMode()" id="neural-mode-btn" class="px-2 py-0.5 border border-white/10 hover:border-white/30 bg-cyber-black rounded text-[9px] font-mono text-zinc-300 hover:text-white transition-all flex items-center gap-1 cursor-pointer" title="Switch Wave Mode (Gamma / Theta / Alpha / Beta / Surge)">
+              <i data-lucide="cpu" class="w-2.5 h-2.5 text-neon-cyan"></i>
+              <span id="neural-mode-label">GAMMA</span>
+            </button>
+
+            <!-- Size Expand / Compact -->
+            <button onclick="toggleNeuralWavelengthSize()" id="neural-size-btn" class="p-1 border border-white/10 hover:border-white/30 rounded text-zinc-400 hover:text-white transition-all cursor-pointer" title="Toggle Wavelength View Size">
+              <i data-lucide="maximize-2" id="neural-size-icon" class="w-3 h-3"></i>
+            </button>
           </div>
         </div>
       </header>
@@ -235,13 +380,53 @@
       <main class="flex-1 w-full mx-auto relative z-10">
 
         <!-- HERO TERMINAL SECTION -->
-        <section id="hero" class="relative min-h-[85vh] flex flex-col items-center justify-center text-center px-4 md:px-8 border-b border-neon-cyan/15 overflow-hidden">
+        <section id="hero" class="relative min-h-[85vh] py-10 flex flex-col items-center justify-center text-center px-4 md:px-8 border-b border-neon-cyan/15 overflow-hidden">
           <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,240,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,240,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
           <div class="absolute inset-0 bg-[radial-gradient(rgba(254,254,0,0.015)_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none"></div>
 
-          <div class="max-w-4xl relative z-10 flex flex-col items-center gap-6">
+          <div class="max-w-4xl relative z-10 flex flex-col items-center gap-5">
+            <!-- TOP-OF-PAGE INTERACTIVE LANGUAGE MODE BAR -->
+            <div class="w-full max-w-xl bg-cyber-dark/85 border border-neon-cyan/30 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-[0_0_24px_rgba(0,240,255,0.1)] backdrop-blur-sm">
+              <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+                <span
+                  class="text-[11px] font-mono font-bold uppercase tracking-widest text-neon-yellow"
+                  data-jargon="DECODER_SWITCH // CHOOSE MODE"
+                  data-plain="Switch the site's language vibe"
+                >DECODER_SWITCH // CHOOSE MODE</span>
+                <span
+                  data-lang-tagline
+                  class="text-xs font-sans text-zinc-300 mt-0.5"
+                  data-jargon="Tech Jargon ON — tap Plain English to translate!"
+                  data-plain="Plain English ON — tap Tech Jargon for full hacker mode!"
+                >Tech Jargon ON — tap Plain English to translate!</span>
+              </div>
+              <div class="lang-toggle-shell shrink-0" role="group" aria-label="Switch between technical jargon and plain English">
+                <span class="lang-toggle-slider" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  data-lang-choice="jargon"
+                  aria-pressed="true"
+                  onclick="setLanguageMode('jargon', true)"
+                  class="lang-toggle-option font-mono"
+                >
+                  <i data-lucide="terminal" class="w-3.5 h-3.5 text-neon-cyan"></i>
+                  <span>Tech Jargon</span>
+                </button>
+                <button
+                  type="button"
+                  data-lang-choice="plain"
+                  aria-pressed="false"
+                  onclick="setLanguageMode('plain', true)"
+                  class="lang-toggle-option font-sans"
+                >
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-neon-green"></i>
+                  <span>Plain English</span>
+                </button>
+              </div>
+            </div>
+
             <!-- Beginner-friendly note: Official Goth Techies logo emblem badge -->
-            <div class="relative group my-2">
+            <div class="relative group my-1">
               <div class="absolute -inset-1.5 bg-gradient-to-r from-neon-purple via-neon-magenta to-neon-cyan rounded-full blur-md opacity-70 group-hover:opacity-100 transition duration-500 animate-pulse"></div>
               <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full border-2 border-neon-magenta bg-cyber-black flex items-center justify-center text-neon-magenta shadow-[0_0_25px_rgba(255,0,127,0.6)] group-hover:scale-105 transition-all duration-300">
                 <i data-lucide="terminal" class="w-14 h-14 sm:w-16 sm:h-16 text-neon-magenta"></i>
@@ -250,30 +435,46 @@
 
             <div data-cyber-hover class="px-3.5 py-1.5 border border-neon-magenta/35 bg-neon-magenta/5 text-neon-magenta rounded font-terminal text-[11px] tracking-widest uppercase flex items-center gap-2 select-none">
               <i data-lucide="zap" class="w-3.5 h-3.5 text-neon-yellow animate-bounce"></i>
-              <span>SYSTEM_ONLINE_NODE // TASHIBEE_NET</span>
+              <span
+                data-jargon="SYSTEM_ONLINE_NODE // TASHIBEE_NET"
+                data-plain="Welcome to Tashibee's Corner of the Internet"
+              >SYSTEM_ONLINE_NODE // TASHIBEE_NET</span>
             </div>
 
             <h1 class="text-5xl sm:text-7xl md:text-8xl font-terminal font-extrabold uppercase tracking-tighter text-white">
-              <span class="block leading-none">Hack The</span>
+              <span
+                class="block leading-none"
+                data-jargon="Hack The"
+                data-plain="Learn Tech,"
+              >Hack The</span>
               <span 
                 onclick="triggerSystemHack()" 
                 title="Click to Hack The System!"
                 class="block text-transparent bg-clip-text bg-gradient-to-r from-neon-purple via-neon-magenta to-neon-yellow leading-none animate-glitch py-1 font-retro neon-glow-magenta cursor-pointer hover:scale-105 transition-transform"
+                data-jargon="System."
+                data-plain="Your Way."
               >System.</span>
             </h1>
 
-            <p class="text-base sm:text-lg md:text-xl text-zinc-300 max-w-2xl leading-relaxed mt-2">
+            <p
+              class="text-base sm:text-lg md:text-xl text-zinc-300 max-w-2xl leading-relaxed mt-2"
+              data-jargon="Computer Science, Gaming, Teaching, and Spooky Content for the next generation of Goth Techies."
+              data-plain="Coding tutorials, gaming streams, tech mentoring, and spooky favorites — built for anyone who wants to learn tech without fitting into a boring box."
+            >
               Computer Science, Gaming, Teaching, and Spooky Content for the next generation of Goth Techies.
             </p>
 
             <!-- Beginner-friendly note: On mobile phones, these hero action buttons expand to full width (w-full) for easy tapping, while remaining side-by-side (sm:flex-row) on desktop computers. -->
-            <div class="flex flex-col sm:flex-row gap-3 mt-6 items-center w-full max-w-sm sm:max-w-none">
+            <div class="flex flex-col sm:flex-row gap-3 mt-4 items-center w-full max-w-sm sm:max-w-none">
               <button
                 onclick="triggerSystemHack()"
                 class="w-full sm:w-auto justify-center px-6 py-3.5 bg-gradient-to-r from-neon-purple via-neon-magenta to-neon-yellow hover:brightness-110 text-white font-terminal tracking-widest uppercase rounded cursor-pointer shadow-[0_0_20px_rgba(255,0,127,0.4)] transition-all font-bold text-xs sm:text-sm flex items-center gap-2 select-none animate-pulse min-h-[44px]"
               >
                 <i data-lucide="zap" class="w-4 h-4 text-neon-yellow"></i>
-                <span>⚡ INITIATE SYSTEM HACK</span>
+                <span
+                  data-jargon="⚡ INITIATE SYSTEM HACK"
+                  data-plain="⚡ Try Fun Easter Egg"
+                >⚡ INITIATE SYSTEM HACK</span>
               </button>
 
               <button
@@ -281,7 +482,10 @@
                 class="w-full sm:w-auto justify-center px-5 py-3.5 bg-cyber-dark border border-neon-cyan/50 hover:border-neon-cyan hover:bg-neon-cyan/10 text-neon-cyan font-terminal tracking-widest uppercase rounded cursor-pointer shadow-[0_0_15px_rgba(0,240,255,0.2)] transition-all font-bold text-xs sm:text-sm flex items-center gap-2 select-none min-h-[44px]"
               >
                 <i data-lucide="binary" class="w-4 h-4 text-neon-cyan"></i>
-                <span>Toggle Matrix Rain</span>
+                <span
+                  data-jargon="Toggle Matrix Rain"
+                  data-plain="Falling Code Effect"
+                >Toggle Matrix Rain</span>
               </button>
 
               <button
@@ -289,13 +493,19 @@
                 class="w-full sm:w-auto justify-center px-5 py-3.5 bg-cyber-dark border border-neon-green/50 hover:border-neon-green hover:bg-neon-green/10 text-neon-green font-terminal tracking-widest uppercase rounded cursor-pointer shadow-[0_0_15px_rgba(57,255,20,0.2)] transition-all font-bold text-xs sm:text-sm flex items-center gap-2 select-none min-h-[44px]"
               >
                 <i data-lucide="monitor" class="w-4 h-4 text-neon-green"></i>
-                <span>Toggle CRT</span>
+                <span
+                  data-jargon="Toggle CRT"
+                  data-plain="Retro TV Lines On/Off"
+                >Toggle CRT</span>
               </button>
             </div>
           </div>
 
-          <div class="absolute bottom-6 flex flex-col items-center gap-1.5 text-zinc-500 font-terminal text-[10px] tracking-wider uppercase select-none cursor-pointer" onclick="document.getElementById('hack-console-section').scrollIntoView({behavior: 'smooth'})">
-            <span>SCROLL_TO_HACK_SHELL</span>
+          <div class="mt-10 flex flex-col items-center gap-1.5 text-zinc-500 font-terminal text-[10px] tracking-wider uppercase select-none cursor-pointer" onclick="document.getElementById('hack-console-section').scrollIntoView({behavior: 'smooth'})">
+            <span
+              data-jargon="SCROLL_TO_HACK_SHELL"
+              data-plain="Scroll down to try the mini command box"
+            >SCROLL_TO_HACK_SHELL</span>
             <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce text-neon-cyan"></i>
           </div>
         </section>
@@ -304,7 +514,10 @@
         <section id="hack-console-section" class="py-12 px-4 md:px-8 max-w-5xl mx-auto border-b border-neon-cyan/15">
           <div class="flex items-center gap-2 mb-6 text-xs font-mono text-neon-cyan tracking-widest uppercase">
             <span class="w-2 h-2 bg-neon-cyan rounded-full animate-ping"></span>
-            <span>OUTGOING_INTERACTIVE_TERMINAL // HACK_THE_SYSTEM_SUITE</span>
+            <span
+              data-jargon="OUTGOING_INTERACTIVE_TERMINAL // HACK_THE_SYSTEM_SUITE"
+              data-plain="Interactive Playground — Try Typing Commands"
+            >OUTGOING_INTERACTIVE_TERMINAL // HACK_THE_SYSTEM_SUITE</span>
           </div>
 
           <div class="border border-neon-cyan/40 bg-cyber-dark/95 rounded-xl overflow-hidden shadow-[0_0_35px_rgba(0,240,255,0.15)] transition-all">
@@ -315,53 +528,69 @@
                 <span class="w-3 h-3 rounded-full bg-neon-magenta/80 inline-block"></span>
                 <span class="w-3 h-3 rounded-full bg-neon-yellow/80 inline-block"></span>
                 <span class="w-3 h-3 rounded-full bg-neon-green/80 inline-block"></span>
-                <span class="font-bold text-neon-cyan tracking-wider ml-1">root@tashibee_net:~# [HACK_THE_SYSTEM_SHELL v3.0]</span>
+                <span
+                  class="font-bold text-neon-cyan tracking-wider ml-1"
+                  data-jargon="root@tashibee_net:~# [HACK_THE_SYSTEM_SHELL v3.0]"
+                  data-plain="Tashibee's Interactive Command Box"
+                >root@tashibee_net:~# [HACK_THE_SYSTEM_SHELL v3.0]</span>
               </div>
 
               <div class="flex items-center gap-2">
-                <span id="matrix-toggle-status" class="px-2 py-0.5 bg-neon-green/10 border border-neon-green/30 text-neon-green rounded text-[10px] font-mono font-bold">MATRIX: READY</span>
-                <span id="console-overlord-badge" class="hidden px-2 py-0.5 bg-neon-magenta/20 border border-neon-magenta/50 text-neon-yellow rounded text-[10px] font-mono font-bold animate-pulse">LVL 99 OVERLORD</span>
+                <span id="matrix-toggle-status" class="px-2 py-0.5 bg-neon-green/10 border border-neon-green/30 text-neon-green rounded text-[10px] font-mono font-bold" data-jargon="MATRIX: READY" data-plain="EFFECTS: READY">MATRIX: READY</span>
+                <span id="console-overlord-badge" class="hidden px-2 py-0.5 bg-neon-magenta/20 border border-neon-magenta/50 text-neon-yellow rounded text-[10px] font-mono font-bold animate-pulse" data-jargon="LVL 99 OVERLORD" data-plain="VIP UNLOCKED">LVL 99 OVERLORD</span>
               </div>
             </div>
 
             <!-- ONE-CLICK INTERACTIVE ACTIONS QUICK BAR -->
             <div class="bg-black/60 p-3 border-b border-white/10 flex flex-wrap items-center justify-center sm:justify-start gap-2 font-mono text-xs select-none">
-              <span class="text-zinc-500 text-[11px] hidden md:inline uppercase tracking-wider mr-1">QUICK_HACK:</span>
+              <span class="text-zinc-500 text-[11px] hidden md:inline uppercase tracking-wider mr-1" data-jargon="QUICK_HACK:" data-plain="Quick Buttons:">QUICK_HACK:</span>
               
               <button onclick="triggerSystemHack()" class="px-3 py-1.5 bg-neon-magenta/20 hover:bg-neon-magenta/40 border border-neon-magenta/60 text-white rounded font-terminal font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-[0_0_10px_rgba(255,0,127,0.2)]">
                 <i data-lucide="zap" class="w-3.5 h-3.5 text-neon-yellow"></i>
-                <span>[ 1-CLICK OVERRIDE ]</span>
+                <span data-jargon="[ 1-CLICK OVERRIDE ]" data-plain="Run Surprise Effect">[ 1-CLICK OVERRIDE ]</span>
               </button>
 
               <button onclick="toggleMatrixRain()" class="px-3 py-1.5 bg-neon-cyan/20 hover:bg-neon-cyan/40 border border-neon-cyan/60 text-neon-cyan rounded font-terminal font-bold transition-all flex items-center gap-1.5 cursor-pointer">
                 <i data-lucide="binary" class="w-3.5 h-3.5 text-neon-cyan"></i>
-                <span>[ MATRIX RAIN ]</span>
+                <span data-jargon="[ MATRIX RAIN ]" data-plain="Falling Code Rain">[ MATRIX RAIN ]</span>
               </button>
 
               <button onclick="processHackerCommand('secret')" class="px-3 py-1.5 bg-neon-purple/20 hover:bg-neon-purple/40 border border-neon-purple/60 text-neon-purple rounded font-terminal font-bold transition-all flex items-center gap-1.5 cursor-pointer">
                 <i data-lucide="lock" class="w-3.5 h-3.5 text-neon-yellow"></i>
-                <span>[ DECRYPT DOSSIER ]</span>
+                <span data-jargon="[ DECRYPT DOSSIER ]" data-plain="Open Secret Bonus">[ DECRYPT DOSSIER ]</span>
               </button>
 
               <button onclick="triggerScreenGlitch()" class="px-3 py-1.5 bg-neon-yellow/20 hover:bg-neon-yellow/40 border border-neon-yellow/60 text-neon-yellow rounded font-terminal font-bold transition-all flex items-center gap-1.5 cursor-pointer">
                 <i data-lucide="activity" class="w-3.5 h-3.5 text-neon-magenta"></i>
-                <span>[ GLITCH FX ]</span>
+                <span data-jargon="[ GLITCH FX ]" data-plain="Screen Shake Effect">[ GLITCH FX ]</span>
               </button>
 
               <button onclick="processHackerCommand('clear')" class="px-2.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded font-terminal transition-all flex items-center gap-1 cursor-pointer ml-auto">
                 <i data-lucide="trash-2" class="w-3 h-3 text-zinc-400"></i>
-                <span>[ CLEAR ]</span>
+                <span data-jargon="[ CLEAR ]" data-plain="Clear Box">[ CLEAR ]</span>
               </button>
             </div>
 
             <!-- TERMINAL OUTPUT DISPLAY BUFFER -->
             <div id="terminal-output-logs" class="p-4 sm:p-5 h-64 sm:h-80 overflow-y-auto bg-black/90 font-mono text-xs sm:text-sm text-zinc-300 space-y-2 scrollbar-thin scrollbar-thumb-neon-cyan/20">
               <div class="text-neon-cyan font-bold">========================================================</div>
-              <div class="text-neon-yellow font-extrabold text-sm tracking-wider">welcome operative to tashibee_net interactive shell v3.0</div>
-              <div class="text-zinc-400 text-xs leading-relaxed">
+              <div
+                class="text-neon-yellow font-extrabold text-sm tracking-wider"
+                data-jargon="welcome operative to tashibee_net interactive shell v3.0"
+                data-plain="Welcome! This is Tashibee's interactive playground."
+              >welcome operative to tashibee_net interactive shell v3.0</div>
+              <div
+                class="text-zinc-400 text-xs leading-relaxed"
+                data-jargon="Firewall status: ACTIVE. Type commands or click any action button above to breach systems and unlock Level 99 Overlord status!"
+                data-plain="Everything is ready! Click any button above or type a fun word below to see cool effects and unlock a hidden reward."
+              >
                 Firewall status: <span class="text-neon-green font-bold">ACTIVE</span>. Type commands or click any action button above to breach systems and unlock Level 99 Overlord status!
               </div>
-              <div class="text-neon-magenta text-xs">
+              <div
+                class="text-neon-magenta text-xs"
+                data-jargon="💡 Hint: Try typing 'hack', 'matrix', 'whoami', or 'projects' below!"
+                data-plain="💡 Tip: Try typing 'whoami' (about me), 'projects', 'matrix', or 'hack' below!"
+              >
                 💡 Hint: Try typing <span class="text-neon-yellow font-bold">'hack'</span>, <span class="text-neon-yellow font-bold">'matrix'</span>, <span class="text-neon-yellow font-bold">'whoami'</span>, or <span class="text-neon-yellow font-bold">'projects'</span> below!
               </div>
               <div class="text-neon-cyan font-bold">========================================================</div>
@@ -369,17 +598,23 @@
 
             <!-- INTERACTIVE COMMAND LINE INPUT FIELD -->
             <form onsubmit="handleTerminalSubmit(event)" class="bg-black/95 p-3 border-t border-neon-cyan/20 flex items-center gap-2">
-              <span class="text-neon-cyan font-mono text-xs font-bold select-none shrink-0">[operative@tashibee_net]:~$</span>
+              <span
+                class="text-neon-cyan font-mono text-xs font-bold select-none shrink-0"
+                data-jargon="[operative@tashibee_net]:~$"
+                data-plain="Try a word >"
+              >[operative@tashibee_net]:~$</span>
               <input
                 type="text"
                 id="terminal-cmd-input"
                 placeholder="Type command here (e.g. hack, matrix, whoami, projects, help)..."
+                data-jargon-placeholder="Type command here (e.g. hack, matrix, whoami, projects, help)..."
+                data-plain-placeholder="Type a word like whoami, projects, matrix, or help..."
                 class="flex-1 bg-transparent border-none outline-none font-mono text-xs sm:text-sm text-neon-yellow placeholder-zinc-600 focus:ring-0"
                 autocomplete="off"
                 spellcheck="false"
               />
               <button type="submit" class="px-4 py-1.5 bg-neon-cyan hover:bg-neon-cyan/80 text-cyber-black font-terminal font-bold text-xs uppercase rounded transition-all shrink-0 cursor-pointer flex items-center gap-1">
-                <span>SEND</span>
+                <span data-jargon="SEND" data-plain="GO">SEND</span>
                 <i data-lucide="send" class="w-3 h-3"></i>
               </button>
             </form>

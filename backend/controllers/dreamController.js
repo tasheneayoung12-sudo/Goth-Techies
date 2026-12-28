@@ -1,5 +1,6 @@
 import { Dream } from "../models/Dream.js";
 import { Subscriber } from "../models/Subscriber.js";
+import { processLeadAndNotify } from "../services/emailMarketingService.js";
 import mongoose from "mongoose";
 import fs from "fs";
 import path from "path";
@@ -43,7 +44,7 @@ export const injectDream = async (req, res, next) => {
       return res.status(400).json({ success: false, error: "Title details cannot be empty." });
     }
 
-    const trimmedEmail = email.trim();
+    const trimmedEmail = email.trim().toLowerCase();
     const trimmedTitle = title.trim();
     const trimmedCategory = (category || "ANIME").toUpperCase();
     const year = targetYear || "2026";
@@ -51,6 +52,22 @@ export const injectDream = async (req, res, next) => {
     const shouldSubscribe = subscribeNewsletter === true || subscribeNewsletter === "true";
     const anonymous = isAnonymous === true || isAnonymous === "true";
     const loc = (location || "GENERIC_NODE").trim();
+
+    // Forward project idea to gothtechies26@gmail.com & run marketing placeholder hook
+    const delivery = await processLeadAndNotify({
+      email: trimmedEmail,
+      formType: "Dream Incubator Idea",
+      subject: `New Project Idea (${trimmedCategory}): ${trimmedTitle}`,
+      eventName: "Submitted Project Idea",
+      subscribeToList: shouldSubscribe,
+      fields: {
+        Category: trimmedCategory,
+        Title: trimmedTitle,
+        "Target Year": String(year),
+        Description: desc || "None provided",
+        "Newsletter Opt-In": shouldSubscribe ? "Yes" : "No"
+      }
+    });
 
     if (mongoose.connection.readyState === 1) {
       const dreamDoc = await Dream.create({
@@ -65,8 +82,8 @@ export const injectDream = async (req, res, next) => {
 
       if (shouldSubscribe) {
         await Subscriber.findOneAndUpdate(
-          { email: trimmedEmail.toLowerCase() },
-          { email: trimmedEmail.toLowerCase() },
+          { email: trimmedEmail },
+          { email: trimmedEmail },
           { upsert: true, new: true }
         );
       }
@@ -78,7 +95,8 @@ export const injectDream = async (req, res, next) => {
 
       return res.status(201).json({
         success: true,
-        message: "Uplink success! Stored in MongoDB Atlas.",
+        message: "Uplink success! Stored in MongoDB Atlas & forwarded to inbox.",
+        delivery,
         dream: returnedDoc
       });
     }
@@ -106,8 +124,9 @@ export const injectDream = async (req, res, next) => {
 
     return res.json({
       success: true,
-      message: "Uplink success! Suggestion stored safely.",
+      message: "Uplink success! Suggestion stored safely & forwarded to inbox.",
       database: "Local File DB",
+      delivery,
       dream: returnedDream
     });
   } catch (error) {

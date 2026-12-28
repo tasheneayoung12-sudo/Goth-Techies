@@ -1,4 +1,5 @@
 import { Survey } from "../models/Survey.js";
+import { processLeadAndNotify } from "../services/emailMarketingService.js";
 import mongoose from "mongoose";
 
 /**
@@ -23,14 +24,32 @@ export const submitSurvey = async (req, res, next) => {
       return res.status(400).json({ success: false, error: "Description is required." });
     }
 
+    const cleanEmail = email.trim().toLowerCase();
+    const consent = newsletterConsent === true || newsletterConsent === "true";
+
+    // Forward survey submission to gothtechies26@gmail.com & run marketing placeholder hook
+    const delivery = await processLeadAndNotify({
+      email: cleanEmail,
+      formType: "Website Survey",
+      subject: `New Website Survey (${category.trim()}): ${title.trim()}`,
+      eventName: "Website Survey Submitted",
+      subscribeToList: consent,
+      fields: {
+        Category: category.trim(),
+        Title: title.trim(),
+        Description: description.trim(),
+        "Newsletter Opt-In": consent ? "Yes" : "No"
+      }
+    });
+
     // Check if connected to MongoDB Atlas
     if (mongoose.connection.readyState === 1) {
       const newSurvey = new Survey({
-        email: email.trim(),
+        email: cleanEmail,
         category: category.trim(),
         title: title.trim(),
         description: description.trim(),
-        newsletterConsent: newsletterConsent === true || newsletterConsent === "true",
+        newsletterConsent: consent,
         formName: "Website Survey"
       });
 
@@ -38,15 +57,17 @@ export const submitSurvey = async (req, res, next) => {
 
       return res.status(201).json({
         success: true,
-        message: "UPLINK SUCCESSFUL: Transmitted to database terminal under websiteSurvey collection.",
+        message: "UPLINK SUCCESSFUL: Transmitted to database & forwarded to inbox.",
+        delivery,
         data: newSurvey
       });
     } else {
       // Fallback message if MongoDB is disconnected
       return res.status(200).json({
         success: true,
-        message: "Survey received (Database in offline mode).",
-        data: { email, category, title, description }
+        message: "Survey received & forwarded to inbox (Database in offline mode).",
+        delivery,
+        data: { email: cleanEmail, category, title, description }
       });
     }
   } catch (error) {

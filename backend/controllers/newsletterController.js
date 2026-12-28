@@ -1,4 +1,6 @@
 import { Subscriber } from "../models/Subscriber.js";
+import { processLeadAndNotify } from "../services/emailMarketingService.js";
+import { sanitizeText } from "../middleware/inputValidator.js";
 import mongoose from "mongoose";
 import fs from "fs";
 import path from "path";
@@ -35,12 +37,26 @@ function saveLocalSubscriber(email) {
  */
 export const subscribeNewsletter = async (req, res, next) => {
   try {
-    const { email } = req.body;
+    const { email, name } = req.body;
     if (!email || typeof email !== "string" || !email.includes("@")) {
       return res.status(400).json({ success: false, error: "Please provide a valid email address." });
     }
 
     const trimmedEmail = email.trim().toLowerCase();
+    const cleanName = typeof name === "string" && name.trim() ? sanitizeText(name, 100) : undefined;
+
+    // Forward notification to gothtechies26@gmail.com & run marketing placeholder hook
+    const delivery = await processLeadAndNotify({
+      email: trimmedEmail,
+      firstName: cleanName,
+      formType: "Newsletter Signup",
+      subject: `New Newsletter Subscriber: ${trimmedEmail}`,
+      eventName: "Subscribed to Newsletter",
+      subscribeToList: true,
+      fields: {
+        Source: "Newsletter Signup"
+      }
+    });
 
     // Try MongoDB first if connected
     if (mongoose.connection.readyState === 1) {
@@ -50,7 +66,9 @@ export const subscribeNewsletter = async (req, res, next) => {
       }
       return res.status(200).json({
         success: true,
-        message: "Subscribed successfully to MongoDB Atlas!",
+        message: "Subscribed successfully! Saved to MongoDB Atlas & forwarded to inbox.",
+        database: "MongoDB Atlas",
+        delivery,
         isNew: !existing
       });
     }
@@ -64,8 +82,9 @@ export const subscribeNewsletter = async (req, res, next) => {
 
     return res.status(200).json({
       success: true,
-      message: "Subscribed successfully!",
+      message: "Subscribed successfully! Saved locally & forwarded to inbox.",
       database: "Local File DB",
+      delivery,
       isNew: !isAlreadySubbed
     });
   } catch (error) {
