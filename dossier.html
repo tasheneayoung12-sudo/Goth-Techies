@@ -244,10 +244,8 @@
 
                 <!-- Avatar Box -->
                 <div class="relative w-40 h-40 mb-6 flex items-center justify-center border-2 border-neon-magenta rounded-full bg-cyber-black p-1 shadow-[0_0_15px_rgba(255,0,255,0.25)] overflow-hidden">
-                  <div id="profile-avatar-img" class="w-full h-full flex flex-col items-center justify-center bg-cyber-dark text-neon-magenta rounded-full z-10">
-                    <i data-lucide="user" class="w-16 h-16 text-neon-magenta"></i>
-                  </div>
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none z-20"></div>
+                  <img id="profile-avatar-img" src="/assets/aistudio/1775344772408_da3abb19.png" alt="Tashenea M. Burns-Young" class="w-full h-full object-cover object-top rounded-full z-10" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none z-20"></div>
                   <div class="absolute bottom-2 left-0 right-0 text-center z-30">
                     <span class="font-terminal text-[10px] tracking-widest text-neon-cyan font-bold bg-black/80 px-2 py-0.5 rounded border border-neon-cyan/30">TASHIE_XD</span>
                   </div>
@@ -255,25 +253,29 @@
 
                 <!-- Bio dossier list -->
                 <div class="w-full font-terminal text-xs flex flex-col gap-2.5 border-t border-neon-yellow/15 pt-5 text-zinc-300">
-                  <div class="flex justify-between border-b border-white/5 pb-1.5">
-                    <span class="text-neon-cyan uppercase">Subject:</span>
-                    <span class="text-white font-mono">Tashenea</span>
+                  <div class="flex justify-between gap-2 border-b border-white/5 pb-1.5">
+                    <span class="text-neon-cyan uppercase shrink-0">Subject:</span>
+                    <span class="text-white font-mono text-right">Tashenea M. Burns-Young</span>
                   </div>
-                  <div class="flex justify-between border-b border-white/5 pb-1.5">
-                    <span class="text-neon-magenta uppercase">Hex ID:</span>
-                    <span class="text-white font-mono">Tashie_XD</span>
+                  <div class="flex justify-between gap-2 border-b border-white/5 pb-1.5">
+                    <span class="text-neon-cyan uppercase shrink-0" data-jargon="Base_Node:" data-plain="Location:">Base_Node:</span>
+                    <span class="text-white font-mono text-right">Southern California</span>
                   </div>
-                  <div class="flex justify-between border-b border-white/5 pb-1.5">
-                    <span class="text-neon-purple uppercase">Faction:</span>
-                    <span class="text-neon-purple font-mono">God's Chosen</span>
+                  <div class="flex justify-between gap-2 border-b border-white/5 pb-1.5">
+                    <span class="text-neon-magenta uppercase shrink-0">Hex ID:</span>
+                    <span class="text-white font-mono text-right">Tashie_XD</span>
                   </div>
-                  <div class="flex justify-between border-b border-white/5 pb-1.5">
-                    <span class="text-neon-yellow uppercase">Twitch Handle:</span>
-                    <span class="text-neon-yellow font-mono font-bold">tashibee</span>
+                  <div class="flex justify-between gap-2 border-b border-white/5 pb-1.5">
+                    <span class="text-neon-purple uppercase shrink-0">Faction:</span>
+                    <span class="text-neon-purple font-mono text-right">God's Chosen</span>
                   </div>
-                  <div class="flex justify-between">
-                    <span class="text-neon-green uppercase">Security:</span>
-                    <span class="text-neon-green font-mono">LEVEL_CORE</span>
+                  <div class="flex justify-between gap-2 border-b border-white/5 pb-1.5">
+                    <span class="text-neon-yellow uppercase shrink-0">Twitch Handle:</span>
+                    <span class="text-neon-yellow font-mono font-bold text-right">tashibee</span>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-neon-green uppercase shrink-0">Security:</span>
+                    <span class="text-neon-green font-mono text-right">LEVEL_CORE</span>
                   </div>
                 </div>
 
@@ -284,10 +286,10 @@
                     AESTHETIC_DECK://SOURCE_SELECTOR
                   </span>
                   <div class="grid grid-cols-2 gap-2 mt-1">
-                    <button id="btn-src-stock" onclick="switchProfileImageSource('stock')" class="py-1.5 rounded border border-neon-cyan bg-neon-cyan/10 text-neon-cyan text-[10px] uppercase font-bold tracking-wider transition-all duration-300 hover:bg-neon-cyan/20 cursor-pointer text-center">
+                    <button id="btn-src-stock" onclick="switchProfileImageSource('stock')" class="py-1.5 rounded border border-white/10 bg-black/40 text-zinc-400 text-[10px] uppercase font-bold tracking-wider transition-all duration-300 hover:border-neon-cyan/50 hover:text-neon-cyan cursor-pointer text-center">
                       Cyber Stock
                     </button>
-                    <button id="btn-src-uploaded" onclick="switchProfileImageSource('uploaded')" class="py-1.5 rounded border border-white/10 bg-black/40 text-zinc-400 text-[10px] uppercase font-bold tracking-wider transition-all duration-300 hover:border-neon-magenta/50 hover:text-neon-magenta cursor-pointer text-center">
+                    <button id="btn-src-uploaded" onclick="switchProfileImageSource('uploaded')" class="py-1.5 rounded border border-neon-magenta bg-neon-magenta/10 text-neon-magenta text-[10px] uppercase font-bold tracking-wider transition-all duration-300 hover:bg-neon-magenta/20 cursor-pointer text-center">
                       My Photo
                     </button>
                   </div>
@@ -330,6 +332,66 @@
                   </a>
                 </div>
               </div>
+
+              <!-- Training & Credentials -->
+              <div class="border border-neon-green/20 bg-cyber-dark/80 p-5 rounded-lg flex flex-col gap-3.5">
+                <div class="flex items-center gap-2 text-neon-green font-terminal text-xs font-bold uppercase tracking-wider">
+                  <i data-lucide="award" class="w-4 h-4 text-neon-green"></i>
+                  <span data-jargon="CREDENTIALS://TRAINING_LOGS" data-plain="Training &amp; Credentials">CREDENTIALS://TRAINING_LOGS</span>
+                </div>
+                <ul class="flex flex-col gap-2.5 text-xs font-sans text-zinc-300">
+                  <li class="border-b border-white/5 pb-2">
+                    <span class="text-white font-semibold block">40-Hour Registered Behavior Technician Training</span>
+                    <span class="text-zinc-400 font-mono text-[11px]">CentralReach &bull; 2026 (Completed Training)</span>
+                  </li>
+                  <li class="border-b border-white/5 pb-2">
+                    <span class="text-white font-semibold block">Crisis Prevention Institute Advanced Training</span>
+                    <span class="text-zinc-400 font-mono text-[11px]">2025</span>
+                  </li>
+                  <li class="border-b border-white/5 pb-2">
+                    <span class="text-white font-semibold block">CPR Training</span>
+                    <span class="text-zinc-400 font-mono text-[11px]">2026</span>
+                  </li>
+                  <li class="border-b border-white/5 pb-2">
+                    <span class="text-white font-semibold block">Six Sigma Yellow Belt</span>
+                    <span class="text-zinc-400 font-mono text-[11px]">2026</span>
+                  </li>
+                  <li>
+                    <span class="text-white font-semibold block">CyberSafe</span>
+                    <span class="text-zinc-400 font-mono text-[11px]">2024</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Professional Writing & Thought Leadership -->
+              <div class="border border-neon-purple/25 bg-cyber-dark/80 p-5 rounded-lg flex flex-col gap-3">
+                <div class="flex items-center gap-2 text-neon-purple font-terminal text-xs font-bold uppercase tracking-wider">
+                  <i data-lucide="book-open" class="w-4 h-4 text-neon-purple"></i>
+                  <span data-jargon="TRANSMISSIONS://WRITING_&_IDEAS" data-plain="Writing &amp; Thought Leadership">TRANSMISSIONS://WRITING_&_IDEAS</span>
+                </div>
+                <p class="text-xs font-sans text-zinc-300 leading-relaxed">
+                  I write at the intersection of lived experience, computer science, education, and career growth. Through my LinkedIn newsletter series, <strong class="text-white">The Skills I Had Before I Knew Their Names</strong>, I explore how abilities built while navigating real-world systems translate into computational thinking and technical capability.
+                </p>
+                <p class="border-l-2 border-neon-purple/60 pl-3 py-1.5 italic text-xs font-sans text-zinc-200 bg-neon-purple/5 rounded-r">
+                  &ldquo;How often do we overlook our own abilities simply because we haven&rsquo;t learned what to call them?&rdquo;
+                </p>
+              </div>
+
+              <!-- Long-Term Professional Goals -->
+              <div class="border border-neon-yellow/25 bg-cyber-dark/80 p-5 rounded-lg flex flex-col gap-3">
+                <div class="flex items-center gap-2 text-neon-yellow font-terminal text-xs font-bold uppercase tracking-wider">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-neon-yellow"></i>
+                  <span data-jargon="TRAJECTORY://LONG_TERM_GOALS" data-plain="Where I'm Headed Next">TRAJECTORY://LONG_TERM_GOALS</span>
+                </div>
+                <ul class="flex flex-col gap-2 text-xs font-sans text-zinc-300 leading-relaxed">
+                  <li class="flex gap-2 items-start"><span class="text-neon-yellow font-mono">&gt;</span><span>Completing my Master of Science in Computer Science (AI &amp; ML).</span></li>
+                  <li class="flex gap-2 items-start"><span class="text-neon-yellow font-mono">&gt;</span><span>Pursuing a Ph.D. in Computer Science and contributing to AI research and development.</span></li>
+                  <li class="flex gap-2 items-start"><span class="text-neon-yellow font-mono">&gt;</span><span>Advancing responsible AI, algorithmic accountability, and AI ethics.</span></li>
+                  <li class="flex gap-2 items-start"><span class="text-neon-yellow font-mono">&gt;</span><span>Exploring legal education, technology regulation, public policy, and AI governance.</span></li>
+                  <li class="flex gap-2 items-start"><span class="text-neon-yellow font-mono">&gt;</span><span>Building accessible educational technology and STEM pathways for foster youth and underrepresented communities.</span></li>
+                  <li class="flex gap-2 items-start"><span class="text-neon-yellow font-mono">&gt;</span><span>Growing my technology-centered entrepreneurial initiatives.</span></li>
+                </ul>
+              </div>
             </div>
 
             <!-- Detailed Dossier & Manifesto -->
@@ -351,19 +413,20 @@
                       <div class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-neon-cyan z-20"></div>
                       <div class="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-neon-cyan z-20"></div>
                       <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-neon-cyan z-20"></div>
-                      <div id="profile-portrait-img" class="w-full h-52 flex flex-col items-center justify-center bg-cyber-dark text-neon-cyan rounded-md border border-zinc-800 gap-2">
-                        <i data-lucide="cpu" class="w-12 h-12 text-neon-cyan"></i>
-                        <span class="font-terminal text-[10px] text-neon-cyan/70 tracking-widest">DOSSIER_ARCHIVE</span>
-                      </div>
+                      <img id="profile-portrait-img" src="/assets/aistudio/1775344772408_da3abb19.png" alt="Tashenea M. Burns-Young" class="w-full aspect-square object-cover object-top rounded-md border border-zinc-800" />
                     </div>
                   </div>
                   <!-- Bio Text -->
                   <div class="flex-1 text-zinc-300 font-sans text-sm md:text-base leading-relaxed">
                     <p class="border-l-2 border-neon-purple/50 pl-4 py-1.5 italic bg-neon-purple/5 rounded-r mb-4">
-                      &ldquo;I don't conform to traditional corporate tech grids. As a goth techie, I believe digital tools, coding, and AI are mediums of creative rebellion and spiritual authenticity.&rdquo;
+                      &ldquo;You can absolutely be what you can&rsquo;t see!&rdquo;
+                      <span class="block not-italic text-xs font-mono text-neon-purple mt-1">&mdash; Kimberly Bryant</span>
+                    </p>
+                    <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-3">
+                      Hey, I&rsquo;m <strong class="text-white">Tashenea M. Burns-Young</strong>&mdash;a Computer Scientist, Developer, Technology Educator, AI &amp; Machine Learning Graduate Student, and Foster Youth Advocate based in Southern California. I work at the intersection of computer science, artificial intelligence, education, accessibility, and community advocacy.
                     </p>
                     <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
-                      Hey, I'm Tashenea! A Computer Science graduate and current Master's student specializing in AI and Machine Learning. I do not fit into traditional corporate boxes, and neither should you. I fuse gothic cyberpunk aesthetics with deep engineering, gaming culture, and value-driven Christian principles. Through my Twitch channel (tashibee) and my digital teachings, I equip bold, non-conforming girls and young women with the absolute elite programming, AI, and freelancing skillsets needed to build a custom kingdom of global freedom.
+                      My work brings together technical rigor, alternative self-expression, intellectual curiosity, creativity, and a practical commitment to opening doors for others. From navigating systems to understanding and building them, I prove that individuality and analytical depth belong in the same space.
                     </p>
                   </div>
                 </div>
@@ -377,29 +440,168 @@
 
                   <div class="flex flex-col gap-3 font-terminal text-xs md:text-sm">
                     <div class="flex gap-2.5 items-start">
-                      <i data-lucide="award" class="w-4 h-4 text-neon-green shrink-0 mt-0.5"></i>
+                      <i data-lucide="sparkles" class="w-4 h-4 text-neon-magenta shrink-0 mt-0.5"></i>
                       <div>
-                        <span class="text-white font-bold block">B.S. in Computer Science, Cal Poly Humboldt</span>
-                        <span class="text-zinc-500 text-xs">Architectural systems programming, standard algorithms, compilation theories</span>
+                        <span class="text-neon-magenta font-bold block">M.S. in Computer Science &mdash; AI &amp; Machine Learning Specialization, Western Governors University</span>
+                        <span class="text-zinc-400 text-xs font-sans block mt-0.5">Currently pursuing &bull; Anticipated graduation: February 2027. Coursework spans artificial intelligence, machine learning, deep learning, natural language processing, applied algorithms, and advanced AI systems.</span>
                       </div>
                     </div>
 
                     <div class="flex gap-2.5 items-start border-t border-white/5 pt-3">
-                      <i data-lucide="sparkles" class="w-4 h-4 text-neon-magenta shrink-0 mt-0.5"></i>
+                      <i data-lucide="award" class="w-4 h-4 text-neon-green shrink-0 mt-0.5"></i>
                       <div>
-                        <span class="text-neon-magenta font-bold block">M.S. in Computer Science, Western Governors University (AI & ML, Current)</span>
-                        <span class="text-zinc-500 text-xs">Focusing on Deep Learning architectures, Neural Network engineering, alignment of cognitive AI structures</span>
+                        <span class="text-white font-bold block">B.S. in Computer Science, California Polytechnic State University, Humboldt (Class of 2024)</span>
+                        <span class="text-zinc-400 text-xs font-sans block mt-0.5">Served as President of the National Society of Black Engineers (NSBE), while building hands-on experience in technical support, university administration, leadership, and student engagement.</span>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Christian values & Church Home -->
+              <!-- Professional Experience -->
+              <div class="border border-neon-cyan/20 bg-cyber-dark/80 rounded-lg p-6 md:p-8 relative">
+                <div class="absolute top-4 right-4 text-[10px] font-mono text-neon-cyan/50">WORK_HISTORY://LOG</div>
+                <h3 class="text-xs font-terminal font-bold uppercase tracking-widest text-neon-cyan mb-5 flex items-center gap-2">
+                  <i data-lucide="briefcase" class="w-4 h-4"></i>
+                  <span data-jargon="EXPERIENCE_LOG://PROFESSIONAL_OPERATIONS" data-plain="Professional Experience">EXPERIENCE_LOG://PROFESSIONAL_OPERATIONS</span>
+                </h3>
+
+                <div class="flex flex-col gap-4 text-xs font-sans text-zinc-300 leading-relaxed">
+                  <div class="p-4 bg-black/50 border border-white/10 rounded-lg">
+                    <div class="flex flex-wrap justify-between gap-2 mb-1">
+                      <span class="text-white font-terminal font-bold text-sm">Junior Full-Stack Developer &amp; Technology Instructor</span>
+                      <span class="text-neon-cyan font-mono text-[11px]">Made in South LA &mdash; Code &amp; Conquer</span>
+                    </div>
+                    <p>I developed beginner-friendly technology curricula, instructional scripts, technical demonstrations, exercises, and documentation covering AI, cybersecurity, web development, databases, digital marketing, and emerging technologies. I facilitated live workshops and hands-on labs for learners at all experience levels, while also contributing to software development, quality assurance, troubleshooting, and Agile workflows using Jira.</p>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div class="p-4 bg-black/50 border border-white/10 rounded-lg">
+                      <span class="text-white font-terminal font-bold text-xs block">Behavior Technician</span>
+                      <span class="text-neon-magenta font-mono text-[11px] block mb-1.5">A Change in Trajectory</span>
+                      <p>I support individuals in building communication, social, behavioral, and independent living skills through structured problem-solving, observation, data collection, and individualized, accessible learning strategies alongside interdisciplinary teams and families.</p>
+                    </div>
+
+                    <div class="p-4 bg-black/50 border border-white/10 rounded-lg">
+                      <span class="text-white font-terminal font-bold text-xs block">Far Northern Community Liaison</span>
+                      <span class="text-neon-yellow font-mono text-[11px] block mb-1.5">California Youth Connection &bull; May 2023 &ndash; July 2024</span>
+                      <p>I supported foster youth engagement, leadership, and advocacy&mdash;leading community outreach and youth-centered initiatives that elevated the voices and lived experiences of foster youth.</p>
+                    </div>
+
+                    <div class="p-4 bg-black/50 border border-white/10 rounded-lg">
+                      <span class="text-white font-terminal font-bold text-xs block">Community Integration Specialist</span>
+                      <span class="text-neon-purple font-mono text-[11px] block mb-1.5">California Spectrum Care</span>
+                      <p>Supported individuals in building independent living and community integration skills while promoting accessibility, inclusion, communication, and self-advocacy.</p>
+                    </div>
+
+                    <div class="p-4 bg-black/50 border border-white/10 rounded-lg">
+                      <span class="text-white font-terminal font-bold text-xs block">After-School Instructor</span>
+                      <span class="text-neon-green font-mono text-[11px] block mb-1.5">Youth Education</span>
+                      <p>Guided youth through structured educational activities that encouraged creativity, problem-solving, confidence, and active academic engagement.</p>
+                    </div>
+
+                    <div class="p-4 bg-black/50 border border-white/10 rounded-lg">
+                      <span class="text-white font-terminal font-bold text-xs block">Admissions &amp; Records Administrator</span>
+                      <span class="text-neon-cyan font-mono text-[11px] block mb-1.5">Cal Poly Humboldt</span>
+                      <p>Supported university operations, student records, documentation, and administrative systems while helping students navigate institutional processes.</p>
+                    </div>
+
+                    <div class="p-4 bg-black/50 border border-white/10 rounded-lg">
+                      <span class="text-white font-terminal font-bold text-xs block">Help Desk Technician</span>
+                      <span class="text-neon-cyan font-mono text-[11px] block mb-1.5">Cal Poly Humboldt</span>
+                      <p>Provided hands-on technical support and troubleshooting while translating technical concepts clearly for users with varying levels of tech experience.</p>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 bg-cyber-goth/25 border border-neon-cyan/15 rounded-lg">
+                    <span class="text-neon-cyan font-mono text-[11px] uppercase font-bold block mb-1">Additional Experience:</span>
+                    <p>Executive administration, application development assistance with <strong class="text-white">Stepping Forward LA</strong>, internship experience with the <strong class="text-white">She Ready Foundation</strong>, career readiness workshops through <strong class="text-white">Tomorrow&rsquo;s Talent</strong>, and ongoing youth mentorship and community engagement.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Technical Skills & Academic Projects -->
+              <div class="border border-neon-purple/20 bg-cyber-dark/80 rounded-lg p-6 md:p-8 relative">
+                <div class="absolute top-4 right-4 text-[10px] font-mono text-neon-purple/50">STACK_&_PROJECTS</div>
+                <h3 class="text-xs font-terminal font-bold uppercase tracking-widest text-neon-purple mb-2 flex items-center gap-2">
+                  <i data-lucide="cpu" class="w-4 h-4"></i>
+                  <span data-jargon="TECH_MATRIX://SKILLS_&_PROJECTS" data-plain="Technical Skills &amp; Academic Projects">TECH_MATRIX://SKILLS_&_PROJECTS</span>
+                </h3>
+                <p class="text-xs font-sans text-zinc-400 mb-5">
+                  Areas of hands-on experience and working familiarity across software development, systems, and graduate AI/ML coursework.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs font-sans text-zinc-300 mb-6">
+                  <div class="p-3.5 bg-black/50 border border-white/10 rounded-lg">
+                    <span class="text-neon-cyan font-mono font-bold uppercase text-[11px] block mb-1.5">Programming Languages (Experience &amp; Familiarity)</span>
+                    <p class="leading-relaxed">Python, JavaScript, HTML5, CSS3, Java, C++, PHP, SQL, PL/SQL, Bash, Racket, and Assembly programming.</p>
+                  </div>
+
+                  <div class="p-3.5 bg-black/50 border border-white/10 rounded-lg">
+                    <span class="text-neon-magenta font-mono font-bold uppercase text-[11px] block mb-1.5">Software &amp; Web Development</span>
+                    <p class="leading-relaxed">Front-end &amp; full-stack development, Node.js, Express.js, REST APIs, responsive web design, database integration, software testing, QA, technical documentation, AI-assisted development, and website deployment &amp; maintenance.</p>
+                  </div>
+
+                  <div class="p-3.5 bg-black/50 border border-white/10 rounded-lg">
+                    <span class="text-neon-purple font-mono font-bold uppercase text-[11px] block mb-1.5">AI &amp; Machine Learning (Academic Coursework &amp; Research Interests)</span>
+                    <p class="leading-relaxed">Machine learning fundamentals, deep learning, natural language processing, data preprocessing &amp; augmentation, image classification, algorithm development, prompt engineering, generative AI, AI-assisted development, responsible AI, and AI ethics &amp; governance.</p>
+                  </div>
+
+                  <div class="p-3.5 bg-black/50 border border-white/10 rounded-lg">
+                    <span class="text-neon-yellow font-mono font-bold uppercase text-[11px] block mb-1.5">Databases &amp; Systems</span>
+                    <p class="leading-relaxed">MongoDB Atlas, Oracle Database, SQL databases, Linux, UNIX, shell scripting, SSH &amp; SFTP, and database management fundamentals.</p>
+                  </div>
+
+                  <div class="p-3.5 bg-black/50 border border-white/10 rounded-lg">
+                    <span class="text-neon-green font-mono font-bold uppercase text-[11px] block mb-1.5">Dev &amp; Project Tools</span>
+                    <p class="leading-relaxed">Git, GitHub, GitLab, Jira, Atlassian Rovo, Google AI Studio, Visual Studio Code, Render, GitHub Pages, Figma, Scribe, and Agile methodologies.</p>
+                  </div>
+
+                  <div class="p-3.5 bg-black/50 border border-white/10 rounded-lg">
+                    <span class="text-neon-cyan font-mono font-bold uppercase text-[11px] block mb-1.5">Cybersecurity</span>
+                    <p class="leading-relaxed">Cybersecurity fundamentals, secure development practices, environment variable management, API security fundamentals, CORS, Helmet, rate limiting, and digital safety awareness.</p>
+                  </div>
+                </div>
+
+                <!-- Academic & Technical Projects Sub-block -->
+                <div class="border-t border-white/10 pt-5">
+                  <span class="text-xs font-terminal font-bold uppercase tracking-wider text-neon-yellow block mb-3.5" data-jargon="BUILD_ARCHIVE://ACADEMIC_&_TECHNICAL_PROJECTS" data-plain="Academic &amp; Technical Projects">
+                    BUILD_ARCHIVE://ACADEMIC_&_TECHNICAL_PROJECTS
+                  </span>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-sans text-zinc-300 leading-relaxed">
+                    <div class="p-3 bg-black/40 border border-white/5 rounded-md">
+                      <strong class="text-white block font-terminal">Algorithm Development</strong>
+                      <span>Implemented and evaluated Dijkstra&rsquo;s and Bellman-Ford shortest-path algorithms to study computational performance and efficiency.</span>
+                    </div>
+                    <div class="p-3 bg-black/40 border border-white/5 rounded-md">
+                      <strong class="text-white block font-terminal">UNIX &amp; Linux Automation</strong>
+                      <span>Built shell scripts for user account creation, deletion, and administrative automation in Linux environments.</span>
+                    </div>
+                    <div class="p-3 bg-black/40 border border-white/5 rounded-md">
+                      <strong class="text-white block font-terminal">Artificial Intelligence Foundations</strong>
+                      <span>Completed foundational AI coursework focused on data preparation, clustering, categorization, and core problem-solving methods.</span>
+                    </div>
+                    <div class="p-3 bg-black/40 border border-white/5 rounded-md">
+                      <strong class="text-white block font-terminal">Deep Learning &amp; Image Classification</strong>
+                      <span>Worked with the CIFAR-10 dataset&mdash;covering image inspection, data cleaning, preprocessing, augmentation, and deep learning prep.</span>
+                    </div>
+                    <div class="p-3 bg-black/40 border border-white/5 rounded-md">
+                      <strong class="text-white block font-terminal">Natural Language Processing</strong>
+                      <span>Explored computational approaches to human language, text processing, and NLP workflows using Python and NLP libraries.</span>
+                    </div>
+                    <div class="p-3 bg-black/40 border border-white/5 rounded-md">
+                      <strong class="text-white block font-terminal">Advanced Artificial Intelligence</strong>
+                      <span>Actively expanding my graduate-level understanding of advanced AI concepts and computational systems at WGU.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Leadership, Advocacy, Christian Values & Church Home -->
               <div class="border border-neon-magenta/20 bg-cyber-dark/80 rounded-lg p-6 md:p-8">
                 <h3 class="text-xs font-terminal font-bold uppercase tracking-widest text-neon-magenta mb-5 flex items-center gap-2">
                   <i data-lucide="shield" class="w-4 h-4"></i>
-                  FAITH_DIRECTIVES://CHRISTIAN_VALUES & CHURCH_HOME
+                  FAITH_DIRECTIVES://CHRISTIAN_VALUES &amp; CHURCH_HOME
                 </h3>
 
                 <!-- Church Feature Spotlight -->
@@ -416,29 +618,29 @@
                   </div>
                 </div>
 
-                <p class="text-zinc-300 font-sans text-sm mb-5 leading-relaxed">
-                  True strength comes from alignment with foundational truth. As a Christian, my mission is to direct technology toward purposeful construction rather than system dependency, showing alternate techies that code can carry value and light.
+                <p class="text-zinc-300 font-sans text-sm mb-4 leading-relaxed">
+                  My faith keeps my work anchored in purpose, and my lived experience as a former foster youth deeply shaped how I think about systems, accessibility, leadership, and problem-solving. While it is only one part of who I am alongside my technical work, navigating complex systems taught me pattern recognition, adaptability, and self-advocacy long before I entered a computer science classroom.
                 </p>
 
                 <div class="flex flex-col gap-3">
                   <div data-cyber-hover class="flex gap-3 items-center p-3 bg-cyber-goth/20 border border-neon-magenta/10 rounded-md hover:border-neon-magenta/25 transition-all group">
                     <div class="w-2 h-2 rounded-full bg-neon-magenta shrink-0 group-hover:scale-125 transition-all"></div>
-                    <span class="font-terminal text-xs md:text-sm text-zinc-300 group-hover:text-white transition-colors">Faith and Future-Craft: Technology is a divine medium for creation.</span>
+                    <span class="font-terminal text-xs md:text-sm text-zinc-300 group-hover:text-white transition-colors">Systems Thinking in Practice: Problem decomposition, pattern recognition, systems thinking, iterative problem-solving, adaptability, and critical thinking.</span>
                   </div>
                   <div data-cyber-hover class="flex gap-3 items-center p-3 bg-cyber-goth/20 border border-neon-magenta/10 rounded-md hover:border-neon-magenta/25 transition-all group">
                     <div class="w-2 h-2 rounded-full bg-neon-magenta shrink-0 group-hover:scale-125 transition-all"></div>
-                    <span class="font-terminal text-xs md:text-sm text-zinc-300 group-hover:text-white transition-colors">Aesthetic Freedom: Alternative style does not compromise intellectual elite status.</span>
+                    <span class="font-terminal text-xs md:text-sm text-zinc-300 group-hover:text-white transition-colors">Leadership &amp; Advocacy Focus: Foster youth empowerment, educational and technology accessibility, youth leadership, mentorship, representation in STEM, and supporting underserved communities.</span>
                   </div>
                   <div data-cyber-hover class="flex gap-3 items-center p-3 bg-cyber-goth/20 border border-neon-magenta/10 rounded-md hover:border-neon-magenta/25 transition-all group">
                     <div class="w-2 h-2 rounded-full bg-neon-magenta shrink-0 group-hover:scale-125 transition-all"></div>
-                    <span class="font-terminal text-xs md:text-sm text-zinc-300 group-hover:text-white transition-colors">Global Liberation: Freelancing and automation build the pathways of freedom.</span>
+                    <span class="font-terminal text-xs md:text-sm text-zinc-300 group-hover:text-white transition-colors">Purposeful Technology: Creating real pathways into technology alongside ethical and responsible technological development.</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Goth Techies Spotlight Banner -->
+          <!-- Goth Techies & Entrepreneurial Initiatives Spotlight Banner -->
           <div class="mt-12 border border-neon-cyan/25 bg-cyber-black/85 rounded-xl p-6 md:p-10 relative overflow-hidden shadow-[0_0_20px_rgba(0,255,255,0.1)] border-glow-cyan group">
             <div class="absolute -right-10 -bottom-10 text-white/5 pointer-events-none group-hover:text-neon-cyan/10 transition-all duration-700">
               <i data-lucide="skull" class="w-48 h-48"></i>
@@ -462,23 +664,47 @@
                 </h3>
                 
                 <p class="text-sm md:text-base text-zinc-300 font-sans leading-relaxed">
-                  Goth Techies are where alternative style meets digital innovation. They blend a dark, expressive aesthetic with a strong passion for technology—coding, gaming, cybersecurity, AI, design, and all things digital creation.
+                  I built <strong class="text-white">Goth Techies</strong> for the intersection of alternative culture, computer science, artificial intelligence, software development, technology education, digital creativity, cybersecurity awareness, professional development, and tech accessibility. It challenges the outdated assumption that tech professionals have to conform to one appearance, personality, or lifestyle.
                 </p>
-                
-                <p class="text-sm md:text-base text-zinc-300 font-sans leading-relaxed">
-                  More than a look, it’s a mindset: creative, curious, and unapologetically individual. Goth Techies thrive in spaces where logic and imagination intersect, building projects that are both functional and visually bold.
-                </p>
+
+                <!-- Entrepreneurial & Creative Initiatives Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-left mt-1">
+                  <div class="p-3.5 bg-cyber-dark/70 border border-neon-purple/25 rounded-lg">
+                    <span class="text-xs font-terminal font-bold text-neon-purple uppercase block mb-1">Bits &amp; Brains Collective</span>
+                    <p class="text-xs text-zinc-300 font-sans leading-relaxed">An educational initiative making computer science and AI approachable for teens, adult beginners, and newcomers through animated storytelling, characters, and beginner-friendly explanations.</p>
+                  </div>
+
+                  <div class="p-3.5 bg-cyber-dark/70 border border-neon-cyan/25 rounded-lg">
+                    <span class="text-xs font-terminal font-bold text-neon-cyan uppercase block mb-1">OtterBytes</span>
+                    <p class="text-xs text-zinc-300 font-sans leading-relaxed">A personal technology and creative project combining technical development with approachable, accessible digital experiences.</p>
+                  </div>
+
+                  <div class="p-3.5 bg-cyber-dark/70 border border-neon-magenta/25 rounded-lg">
+                    <span class="text-xs font-terminal font-bold text-neon-magenta uppercase block mb-1">Site Confetti</span>
+                    <p class="text-xs text-zinc-300 font-sans leading-relaxed">A digital entrepreneurship initiative focused on creative digital products, website services, productivity resources, and accessible tech solutions.</p>
+                  </div>
+
+                  <div class="p-3.5 bg-cyber-dark/70 border border-neon-yellow/25 rounded-lg md:col-span-2 lg:col-span-2">
+                    <span class="text-xs font-terminal font-bold text-neon-yellow uppercase block mb-1">Book a Brain</span>
+                    <p class="text-xs text-zinc-300 font-sans leading-relaxed">A professional service concept offering computer science tutoring, programming and debugging support, website development and maintenance, digital content editing, administrative support, grant writing support, and AI-assisted technology solutions.</p>
+                  </div>
+
+                  <div class="p-3.5 bg-cyber-dark/70 border border-neon-green/25 rounded-lg">
+                    <span class="text-xs font-terminal font-bold text-neon-green uppercase block mb-1">Quiet Bloom</span>
+                    <p class="text-xs text-zinc-300 font-sans leading-relaxed">A digital product initiative centered on gentle productivity, personal growth, intentional goal-setting, organization, and printable resources built for sustainable progress.</p>
+                  </div>
+                </div>
                 
                 <div class="border-t border-white/15 pt-4 mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <span class="text-xs text-neon-magenta font-mono tracking-wide">
-                    &ldquo;They represent a new kind of tech culture—one that embraces identity, artistry, and innovation all at once.&rdquo;
+                    &ldquo;Alternative aesthetic. Analytical mind. Technology without conformity.&rdquo;
                   </span>
                   
-                  <div class="flex gap-2 shrink-0 justify-center">
+                  <div class="flex flex-wrap gap-2 shrink-0 justify-center">
                     <span class="px-2.5 py-1 bg-black/50 border border-white/5 rounded text-[10px] font-mono text-zinc-400">#Coding</span>
-                    <span class="px-2.5 py-1 bg-black/50 border border-white/5 rounded text-[10px] font-mono text-zinc-400">#Gaming</span>
-                    <span class="px-2.5 py-1 bg-black/50 border border-white/5 rounded text-[10px] font-mono text-zinc-400">#Cybersecurity</span>
                     <span class="px-2.5 py-1 bg-black/50 border border-white/5 rounded text-[10px] font-mono text-zinc-400">#AI</span>
+                    <span class="px-2.5 py-1 bg-black/50 border border-white/5 rounded text-[10px] font-mono text-zinc-400">#TechEducation</span>
+                    <span class="px-2.5 py-1 bg-black/50 border border-white/5 rounded text-[10px] font-mono text-zinc-400">#Cybersecurity</span>
                   </div>
                 </div>
               </div>

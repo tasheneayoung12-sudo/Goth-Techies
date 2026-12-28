@@ -93,7 +93,6 @@ function setAsActiveDriveLogo(urlOrId) {
     localStorage.setItem("gdrive_active_file_id", parsed.fileId);
     applyStoredDriveLogo();
     if (typeof playCyberSound === "function") playCyberSound("success");
-    alert("⚡ Google Drive image set as active site main image!");
     return true;
   } catch (e) {
     console.error("Failed to save active drive logo:", e);
@@ -110,7 +109,7 @@ function handleLoadDriveImage() {
   const val = input.value.trim() || DEFAULT_DRIVE_FOLDER_URL;
   const parsed = parseGoogleDriveUrl(val);
   if (!parsed) {
-    alert("Could not extract a valid Google Drive File ID. Make sure the link is from Google Drive.");
+    console.warn("Could not extract a valid Google Drive File ID.");
     return;
   }
 
@@ -424,7 +423,7 @@ function playCyberSound(type, customParam) {
 // Global UI State
 const state = {
   activeHobby: "anime",
-  activeImageSource: "stock",
+  activeImageSource: "uploaded",
   dreams: [
     {
       id: "dream_1",
@@ -518,9 +517,9 @@ const state = {
         </div>
         <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%; padding-bottom: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.5); overflow: hidden; border-radius: 8px; will-change: transform;" class="border border-neon-cyan/20">
           <iframe id="canva-video-iframe" loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;"
-            src="https://www.canva.com/design/DAHOqcFLJg8/3wvBD1Hxxf6HFVs7tbgJ-w/watch?embed&autoplay=1&loop=1" 
+            src="https://www.canva.com/design/DAHOqcFLJg8/3wvBD1Hxxf6HFVs7tbgJ-w/watch?embed" 
             allowfullscreen="allowfullscreen" 
-            allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write; web-share">
+            allow="fullscreen; encrypted-media; picture-in-picture">
           </iframe>
         </div>
         <div class="mt-2 text-[10px] font-sans text-zinc-500 flex justify-between items-center">
@@ -1262,14 +1261,14 @@ function applyImageSource() {
   const btnStock = document.getElementById("btn-src-stock");
   const btnUploaded = document.getElementById("btn-src-uploaded");
 
-  const source = state.activeImageSource || "stock";
+  const source = state.activeImageSource || "uploaded";
 
   if (avatarImg && avatarImg.tagName === "IMG") {
-    avatarImg.alt = "Goth Techies Avatar";
+    avatarImg.alt = "Tashenea M. Burns-Young";
   }
 
   if (portraitImg && portraitImg.tagName === "IMG") {
-    portraitImg.alt = "Goth Techies Portrait";
+    portraitImg.alt = "Tashenea M. Burns-Young";
   }
 
   // Update button styles
@@ -2118,44 +2117,14 @@ function setAnonymousPost(val) {
 }
 
 async function fetchLocationString() {
-  let locationStr = "";
-  
-  // Try IP-based geolocation for fast, silent, highly reliable matching
+  // Zero-permission, silent timezone label (never requests browser geolocation or external tracking)
   try {
-    const res = await fetch("https://ipapi.co/json/", { signal: AbortSignal.timeout(2000) });
-    const ipGeo = await res.json();
-    if (ipGeo && ipGeo.city && ipGeo.country_name) {
-      locationStr = `${ipGeo.city}, ${ipGeo.country_code}`;
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if (tz) {
+      return tz.split("/").pop().replace(/_/g, " ");
     }
-  } catch (err) {
-    // Fail silently to next method
-  }
-
-  // Fallback to browser HTML5 geolocation if permission is already given
-  if (!locationStr && navigator.geolocation) {
-    try {
-      const coords = await new Promise((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(
-          (pos) => resolve(pos.coords),
-          (err) => reject(err),
-          { timeout: 1200 }
-        );
-      });
-      locationStr = `GPS [${coords.latitude.toFixed(2)}, ${coords.longitude.toFixed(2)}]`;
-    } catch (_) {}
-  }
-
-  // Solid, infallible fallback to device timezone + browser locale
-  if (!locationStr) {
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-      locationStr = `${tz.split("/").pop().replace("_", " ")}`;
-    } catch (_) {
-      locationStr = "CYBER_GRID_COORDS";
-    }
-  }
-
-  return locationStr;
+  } catch (_) {}
+  return "Online Visitor";
 }
 
 function renderDreams() {

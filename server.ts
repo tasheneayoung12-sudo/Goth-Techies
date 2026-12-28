@@ -259,8 +259,7 @@ app.get("/api/drive/image/:fileId", async (req, res) => {
 
   const driveUrls = [
     `https://lh3.googleusercontent.com/d/${cleanId}`,
-    `https://drive.google.com/thumbnail?id=${cleanId}&sz=w1600`,
-    `https://drive.google.com/uc?export=download&id=${cleanId}`
+    `https://drive.google.com/thumbnail?id=${cleanId}&sz=w1600`
   ];
 
   for (const url of driveUrls) {
@@ -268,8 +267,9 @@ app.get("/api/drive/image/:fileId", async (req, res) => {
       const response = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
       if (response.ok) {
         const contentType = response.headers.get("content-type") || "";
-        if (contentType.includes("image") || contentType.includes("octet-stream")) {
-          res.setHeader("Content-Type", contentType.includes("image") ? contentType : "image/jpeg");
+        if (contentType.includes("image")) {
+          res.setHeader("Content-Type", contentType);
+          res.setHeader("Content-Disposition", "inline");
           res.setHeader("Cache-Control", "public, max-age=86400");
           const arrayBuffer = await response.arrayBuffer();
           return res.send(Buffer.from(arrayBuffer));

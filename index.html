@@ -197,21 +197,14 @@
           </div>
         </div>
 
-        <!-- Trigger button / Handshake (Unlocked after emergence) -->
+        <!-- Trigger button (Immediately accessible — no waiting or permissions) -->
         <div class="flex flex-col items-center justify-center gap-2">
-          <div id="boot-handshake-status" class="px-6 py-2.5 border border-neon-cyan/20 text-neon-cyan/60 bg-cyber-black/80 rounded flex items-center gap-2 text-xs sm:text-sm font-mono select-none">
-            <i data-lucide="radio" class="w-4 h-4 animate-pulse text-neon-magenta"></i>
-            <span
-              id="boot-handshake-text"
-              data-jargon="Datalink Handshake & Neural Awakening in Progress..."
-              data-plain="Getting everything ready for you..."
-            >Datalink Handshake & Neural Awakening in Progress...</span>
-          </div>
+          <div id="boot-handshake-status" class="hidden"></div>
           
           <button
             id="boot-access-btn"
             onclick="handleAccess()"
-            class="hidden w-full sm:w-auto px-8 py-3.5 border border-neon-magenta text-white font-terminal tracking-widest uppercase rounded cursor-pointer transition-all flex items-center justify-center gap-3 bg-gradient-to-r from-neon-purple/20 via-neon-magenta/30 to-neon-cyan/20 select-none shadow-[0_0_20px_rgba(255,0,127,0.35)] hover:scale-[1.03] hover:border-neon-cyan hover:shadow-[0_0_30px_rgba(0,255,255,0.5)] active:scale-95"
+            class="w-full sm:w-auto px-8 py-3.5 border border-neon-magenta text-white font-terminal tracking-widest uppercase rounded cursor-pointer transition-all flex items-center justify-center gap-3 bg-gradient-to-r from-neon-purple/20 via-neon-magenta/30 to-neon-cyan/20 select-none shadow-[0_0_20px_rgba(255,0,127,0.35)] hover:scale-[1.03] hover:border-neon-cyan hover:shadow-[0_0_30px_rgba(0,255,255,0.5)] active:scale-95"
           >
             <span class="flex items-center gap-2 font-bold tracking-wider text-xs sm:text-sm">
               <span class="text-neon-magenta">⚡</span>
