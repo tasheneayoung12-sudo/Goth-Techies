@@ -7,7 +7,8 @@ import rateLimit from "express-rate-limit";
  */
 export const globalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15-minute window
-  max: 150, // limit each IP address
+  max: 500, // generous limit to prevent false positives behind reverse proxies
+  skip: (req) => req.path === "/health" || req.path === "/contact/config",
   standardHeaders: true, // Return standard RateLimit headers
   legacyHeaders: false, // Disable old X-RateLimit headers
   message: {

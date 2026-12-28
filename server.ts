@@ -79,16 +79,26 @@ connectDB();
 // Health Check Endpoint
 app.get("/api/health", (req, res) => {
   const isMongoConnected = mongoose.connection.readyState === 1;
-  const isEmailConfigured = Boolean(process.env.SMTP_PASS);
+  const web3formsKey = (process.env.WEB3FORMS_ACCESS_KEY || process.env.VITE_WEB3FORMS_ACCESS_KEY || "").trim();
+  const isSmtpConfigured = Boolean(process.env.SMTP_PASS);
   res.json({
     status: "ok",
     message: "Server backend active",
     backend: "ONLINE",
     mongodb: isMongoConnected ? "CONNECTED" : "OFFLINE",
     mongoReadyState: mongoose.connection.readyState,
-    emailForwarding: isEmailConfigured ? "ACTIVE" : "PENDING_SMTP_SECRET",
+    emailForwarding: web3formsKey ? "ACTIVE_WEB3FORMS" : (isSmtpConfigured ? "ACTIVE_SMTP" : "PENDING_EMAIL_SECRET"),
     marketingProvider: process.env.MARKETING_PROVIDER || "placeholder",
     timestamp: new Date().toISOString()
+  });
+});
+
+// Public Web3Forms Contact Config Endpoint (Web3Forms access keys are scoped public form keys designed for browser submission)
+app.get("/api/contact/config", (_req, res) => {
+  const web3formsAccessKey = (process.env.WEB3FORMS_ACCESS_KEY || process.env.VITE_WEB3FORMS_ACCESS_KEY || "").trim();
+  res.json({
+    web3formsConfigured: Boolean(web3formsAccessKey),
+    web3formsAccessKey
   });
 });
 

@@ -51,20 +51,19 @@ export const createSecureMessage = async (req, res, next) => {
 
     const numericCoffee = coffeeAmount ? Number(coffeeAmount) : null;
 
-    // Forward contact message to gothtechies26@gmail.com & run marketing placeholder hook
+    // Forward contact message to gothtechies26@gmail.com with exact subject ("name - what is this about") and verbatim body
     const delivery = await processLeadAndNotify({
       email: senderEmail,
       firstName: senderName !== "Anonymous Node" ? senderName : undefined,
-      formType: numericCoffee ? "Fuel Coffee Support" : "Contact Message",
-      subject: numericCoffee
-        ? `Coffee Support ($${numericCoffee}) from ${senderName}`
-        : `New Message (${categoryVal}) from ${senderName}`,
-      eventName: numericCoffee ? "Fuel Coffee Contribution" : "Contact Message Submitted",
+      formType: "Contact Message",
+      subject: `${senderName} - ${categoryVal}`,
+      exactSubject: true,
+      verbatimBody: payloadVal,
+      eventName: "Contact Message Submitted",
       subscribeToList: false,
       fields: {
         Category: categoryVal,
-        Message: payloadVal,
-        ...(numericCoffee ? { "Coffee Support": `$${numericCoffee}` } : {})
+        Message: payloadVal
       }
     });
 

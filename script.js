@@ -3247,87 +3247,53 @@ let fuelAmount = 5;
 
 function setContactMode(mode) {
   playCyberSound("click");
-  contactMode = mode;
+  contactMode = mode === "COFFEE" ? "COFFEE" : "MESSAGE";
 
   const msgTab = document.getElementById("tab-msg");
   const coffeeTab = document.getElementById("tab-coffee");
-  const newsletterTab = document.getElementById("tab-newsletter");
   const infoEl = document.getElementById("contact-info-text");
-  const configGrid = document.getElementById("coffee-fuel-grid");
-  const categoryGroup = document.getElementById("contact-category-group");
-  const messageGroup = document.getElementById("contact-message-group");
+  const contactForm = document.getElementById("contact-form");
+  const supportPanel = document.getElementById("support-paypal-panel");
   const msgInput = document.getElementById("message-input");
   const submitBtn = document.getElementById("submit-btn");
+  const isPlain = getLanguageMode() === "plain";
 
-  if (msgInput) {
-    msgInput.required = (mode !== "NEWSLETTER");
-  }
-
-  if (mode === "MESSAGE") {
+  if (contactMode === "MESSAGE") {
     if (msgTab) msgTab.className = "px-4 py-2 text-xs font-mono font-bold uppercase rounded tracking-wider cursor-pointer border border-neon-cyan text-neon-cyan bg-neon-cyan/10 transition-all";
     if (coffeeTab) coffeeTab.className = "px-4 py-2 text-xs font-mono font-bold uppercase rounded tracking-wider cursor-pointer border border-transparent text-zinc-500 hover:text-zinc-300 transition-all flex items-center gap-2";
-    if (newsletterTab) newsletterTab.className = "px-4 py-2 text-xs font-mono font-bold uppercase rounded tracking-wider cursor-pointer border border-transparent text-zinc-500 hover:text-zinc-300 transition-all flex items-center gap-2";
-    if (infoEl) infoEl.textContent = "Draft generic transmissions, ask queries, or propose contract collaborations directly. This transaction registers instantly to the local buffer index.";
-    if (configGrid) configGrid.classList.add("hidden");
-    if (categoryGroup) categoryGroup.classList.remove("hidden");
-    if (messageGroup) messageGroup.classList.remove("hidden");
-    
+    if (infoEl) {
+      infoEl.textContent = isPlain
+        ? "Send a question, project idea, or friendly hello right here — I'll get it straight in my inbox."
+        : "Draft generic transmissions, ask queries, or propose contract collaborations directly. This transaction registers instantly to the local buffer index.";
+    }
+    if (supportPanel) supportPanel.classList.add("hidden");
+    if (contactForm) contactForm.classList.remove("hidden");
+
     const msgLabel = document.getElementById("message-label");
-    if (msgLabel) msgLabel.textContent = "TRANSMISSION://RAW_MESSAGE_PAYLOAD";
-    if (msgInput) msgInput.placeholder = "Draft your digital package protocols here...";
+    if (msgLabel) msgLabel.textContent = isPlain ? "Your Message" : "TRANSMISSION://RAW_MESSAGE_PAYLOAD";
+    if (msgInput) msgInput.placeholder = isPlain ? "Write your message here..." : "Draft your digital package protocols here...";
     if (submitBtn) {
       submitBtn.innerHTML = `
         <i data-lucide="send" class="w-4 h-4"></i>
-        <span>Send Signal / Transmit Message</span>
+        <span>${isPlain ? "Send Message" : "Send Signal / Transmit Message"}</span>
       `;
     }
-  } else if (mode === "COFFEE") {
+  } else if (contactMode === "COFFEE") {
     if (msgTab) msgTab.className = "px-4 py-2 text-xs font-mono font-bold uppercase rounded tracking-wider cursor-pointer border border-transparent text-zinc-500 hover:text-zinc-300 transition-all";
     if (coffeeTab) coffeeTab.className = "px-4 py-2 text-xs font-mono font-bold uppercase rounded tracking-wider cursor-pointer border border-neon-yellow text-neon-yellow bg-neon-yellow/10 border-glow-yellow transition-all flex items-center gap-2";
-    if (newsletterTab) newsletterTab.className = "px-4 py-2 text-xs font-mono font-bold uppercase rounded tracking-wider cursor-pointer border border-transparent text-zinc-500 hover:text-zinc-300 transition-all flex items-center gap-2";
     if (infoEl) {
       infoEl.innerHTML = `
-        <span class="font-bold text-neon-yellow flex items-center gap-1">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          COFFEE FUEL RECHARGE INITIATED
+        <span class="font-bold text-neon-yellow flex items-center gap-1 mb-1">
+          <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+          ${isPlain ? "Support My Work" : "SUPPORT_PROTOCOL://COMMUNITY_BACKING"}
         </span>
         <span>
-          Fuel Tashenea's research and development schedule. Select a custom resource tier to inject dynamic caffeine cells. Includes secure local ledger persistence.
+          Thank you for supporting Goth Techies, my educational content, and my AI &amp; Computer Science journey. Use my PayPal link below to contribute directly.
         </span>
       `;
     }
-    if (configGrid) configGrid.classList.remove("hidden");
-    if (categoryGroup) categoryGroup.classList.remove("hidden");
-    if (messageGroup) messageGroup.classList.remove("hidden");
-    
-    const msgLabel = document.getElementById("message-label");
-    if (msgLabel) msgLabel.textContent = "RECHARGE_PROTOCOL://SUPPORT_MESSAGE";
-    if (msgInput) msgInput.placeholder = "Write a coffee greeting or word of encouragement...";
-    updateSubmitBtnCoffee();
-  } else if (mode === "NEWSLETTER") {
-    if (msgTab) msgTab.className = "px-4 py-2 text-xs font-mono font-bold uppercase rounded tracking-wider cursor-pointer border border-transparent text-zinc-500 hover:text-zinc-300 transition-all";
-    if (coffeeTab) coffeeTab.className = "px-4 py-2 text-xs font-mono font-bold uppercase rounded tracking-wider cursor-pointer border border-transparent text-zinc-500 hover:text-zinc-300 transition-all flex items-center gap-2";
-    if (newsletterTab) newsletterTab.className = "px-4 py-2 text-xs font-mono font-bold uppercase rounded tracking-wider cursor-pointer border border-neon-cyan text-neon-cyan bg-neon-cyan/10 transition-all flex items-center gap-2";
-    if (infoEl) {
-      infoEl.innerHTML = `
-        <span class="font-bold text-neon-cyan flex items-center gap-1">
-          <i data-lucide="mail" class="w-3.5 h-3.5 animate-pulse"></i>
-          NEWSLETTER_GATEWAY://SUBSCRIBE_UPLINK
-        </span>
-        <span>
-          Join our exclusive Cyber-Hive frequency. Get career-acceleration tactics, Christian tech mentoring, freelance strategies, and building telemetry updates delivered directly to your node.
-        </span>
-      `;
-    }
-    if (configGrid) configGrid.classList.add("hidden");
-    if (categoryGroup) categoryGroup.classList.add("hidden");
-    if (messageGroup) messageGroup.classList.add("hidden");
-    if (submitBtn) {
-      submitBtn.innerHTML = `
-        <i data-lucide="mail" class="w-4 h-4 text-neon-cyan"></i>
-        <span>Subscribe to Newsletter / Establish Uplink</span>
-      `;
-    }
+    if (contactForm) contactForm.classList.add("hidden");
+    if (supportPanel) supportPanel.classList.remove("hidden");
   }
   lucide.createIcons();
 }
@@ -3335,14 +3301,15 @@ function setContactMode(mode) {
 function selectCoffeeAmount(amt) {
   playCyberSound("click");
   fuelAmount = amt;
-  document.getElementById("custom-coffee-input").value = "";
+  const customInput = document.getElementById("custom-coffee-input");
+  if (customInput) customInput.value = "";
 
   document.querySelectorAll("[data-coffee-btn]").forEach((btn) => {
     const val = parseInt(btn.getAttribute("data-coffee-btn"));
     if (val === amt) {
-      btn.className = "p-3 border rounded text-center flex flex-col gap-1.5 items-center justify-center border-neon-yellow bg-neon-yellow/10 text-white font-bold transition-all";
+      btn.className = "p-3 border rounded text-center flex flex-col gap-1.5 items-center justify-center border-neon-yellow bg-neon-yellow/10 text-white font-bold transition-all cursor-pointer";
     } else {
-      btn.className = "p-3 border border-white/5 bg-cyber-black/40 text-zinc-400 hover:border-white/10 text-center flex flex-col gap-1.5 items-center justify-center transition-all";
+      btn.className = "p-3 border border-white/5 bg-cyber-black/40 text-zinc-400 hover:border-white/10 text-center flex flex-col gap-1.5 items-center justify-center transition-all cursor-pointer";
     }
   });
 
@@ -3356,16 +3323,29 @@ function handleCustomCoffee(e) {
   }
   // Remove highlighted buttons since custom value is typed
   document.querySelectorAll("[data-coffee-btn]").forEach((btn) => {
-    btn.className = "p-3 border border-white/5 bg-cyber-black/40 text-zinc-400 hover:border-white/10 text-center flex flex-col gap-1.5 items-center justify-center transition-all";
+    btn.className = "p-3 border border-white/5 bg-cyber-black/40 text-zinc-400 hover:border-white/10 text-center flex flex-col gap-1.5 items-center justify-center transition-all cursor-pointer";
   });
   updateSubmitBtnCoffee();
 }
 
 function updateSubmitBtnCoffee() {
-  document.getElementById("submit-btn").innerHTML = `
-    <i data-lucide="coffee" class="w-4 h-4 text-neon-yellow animate-bounce"></i>
-    <span>FUEL COFFEE CELL ($${fuelAmount}.00) & SEND MESSAGE</span>
-  `;
+  const formattedAmt = Number.isInteger(fuelAmount) ? `${fuelAmount}` : fuelAmount.toFixed(2);
+  const paypalLink = document.getElementById("paypal-support-link");
+  const paypalLinkText = document.getElementById("paypal-support-link-text");
+  if (paypalLink) {
+    paypalLink.href = `https://www.paypal.me/tashenea21/${formattedAmt}`;
+  }
+  if (paypalLinkText) {
+    paypalLinkText.textContent = `Support $${formattedAmt} via PayPal`;
+  }
+
+  const submitBtn = document.getElementById("submit-btn");
+  if (submitBtn) {
+    submitBtn.innerHTML = `
+      <i data-lucide="heart" class="w-4 h-4 text-neon-yellow"></i>
+      <span>Send Support Note ($${formattedAmt} via PayPal)</span>
+    `;
+  }
   lucide.createIcons();
 }
 
@@ -3509,10 +3489,47 @@ function handleTransmit(e) {
   submitBtn.disabled = true;
   submitBtn.innerHTML = `
     <div class="w-4 h-4 border-2 border-t-transparent rounded-full animate-spin border-current"></div>
-    <span>TRANSMITTING PAYLOAD TO Secure_Message COLLECTION...</span>
+    <span>${getLanguageMode() === "plain" ? "Sending your message..." : "TRANSMITTING PAYLOAD TO INBOX & DATABASE..."}</span>
   `;
 
-  fetch(getApiEndpoint("/api/secure-message"), {
+  const sendToWeb3Forms = async () => {
+    try {
+      let accessKey = (import.meta.env && import.meta.env.VITE_WEB3FORMS_ACCESS_KEY) || "";
+      if (!accessKey) {
+        const cfgRes = await fetch(getApiEndpoint("/api/contact/config"));
+        if (cfgRes.ok) {
+          const cfg = await cfgRes.json();
+          accessKey = (cfg && cfg.web3formsAccessKey) || "";
+        }
+      }
+      if (!accessKey) {
+        return { sent: false, reason: "WEB3FORMS_ACCESS_KEY not configured yet" };
+      }
+
+      const w3Res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `${name} - ${category}`,
+          from_name: name,
+          replyto: email,
+          email: email,
+          message: message
+        })
+      });
+      const w3Data = await w3Res.json().catch(() => ({}));
+      return { sent: Boolean(w3Res.ok && w3Data.success), message: w3Data.message };
+    } catch (err) {
+      console.error("Web3Forms delivery error:", err);
+      return { sent: false, reason: "Web3Forms request failed" };
+    }
+  };
+
+  const dbRequest = fetch(getApiEndpoint("/api/secure-message"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -3520,11 +3537,19 @@ function handleTransmit(e) {
       email: email,
       protocol_category: category,
       raw_message_payload: message,
-      coffeeAmount: contactMode === "COFFEE" ? fuelAmount : null
+      coffeeAmount: null
     })
-  })
-    .then(res => res.json())
-    .then(data => {
+  }).then(res => res.json());
+
+  Promise.allSettled([dbRequest, sendToWeb3Forms()])
+    .then(([dbResult, w3Result]) => {
+      const data = dbResult.status === "fulfilled" ? dbResult.value : {};
+      const web3Status = w3Result.status === "fulfilled" ? w3Result.value : { sent: false };
+
+      if (dbResult.status !== "fulfilled" && !web3Status.sent) {
+        throw new Error("Both database and Web3Forms delivery failed");
+      }
+
       playCyberSound("success");
       submitBtn.disabled = false;
 
@@ -3532,7 +3557,10 @@ function handleTransmit(e) {
       transmissionLog.remove();
       const successLog = document.createElement("div");
       successLog.className = "text-neon-green font-bold mt-1 flex items-center gap-1";
-      successLog.innerHTML = `<span>✔ ${data.message || "TRANSMISSION STORED IN Secure_Message!"} [${data.database}]</span>`;
+      const inboxNote = web3Status.sent
+        ? "Delivered to inbox!"
+        : (data.database ? `Saved in ${data.database}` : "Message received");
+      successLog.innerHTML = `<span>✔ ${getLanguageMode() === "plain" ? `Message sent! (${inboxNote})` : `${data.message || "TRANSMISSION STORED"} [${inboxNote}]`}</span>`;
       tunnelLogs.appendChild(successLog);
       tunnelLogs.scrollTop = tunnelLogs.scrollHeight;
 
@@ -3544,7 +3572,7 @@ function handleTransmit(e) {
         category: category,
         message: message,
         timestamp: now.toISOString().replace("T", " ").substring(0, 19),
-        coffeeAmount: contactMode === "COFFEE" ? fuelAmount : null
+        coffeeAmount: null
       };
 
       state.transmissions.unshift(payload);
@@ -3556,29 +3584,26 @@ function handleTransmit(e) {
       syncToMarketingPlaceholder(
         email,
         { firstName: name || undefined },
-        contactMode === "COFFEE" ? "Fuel Coffee Contribution" : "Sent Encrypted Message",
+        "Sent Encrypted Message",
         { category: category, source: "Contact Uplink" }
       );
 
-      // Reset Form inputs
-      document.getElementById("contact-name").value = "";
-      document.getElementById("contact-email").value = "";
-      document.getElementById("message-input").value = "";
-      document.getElementById("custom-coffee-input").value = "";
+      // Reset Form inputs safely
+      const nameInput = document.getElementById("contact-name");
+      const emailInput = document.getElementById("contact-email");
+      const msgInput = document.getElementById("message-input");
+      if (nameInput) nameInput.value = "";
+      if (emailInput) emailInput.value = "";
+      if (msgInput) msgInput.value = "";
 
       setTimeout(() => {
         successLog.remove();
       }, 6000);
 
-      // Reset submit buttons style
-      if (contactMode === "COFFEE") {
-        updateSubmitBtnCoffee();
-      } else {
-        submitBtn.innerHTML = `
-          <i data-lucide="send" class="w-4 h-4"></i>
-          <span>Send Signal / Transmit Message</span>
-        `;
-      }
+      submitBtn.innerHTML = `
+        <i data-lucide="send" class="w-4 h-4"></i>
+        <span>${getLanguageMode() === "plain" ? "Send Message" : "Send Signal / Transmit Message"}</span>
+      `;
       lucide.createIcons();
     })
     .catch(err => {
@@ -4333,7 +4358,7 @@ const JARGON_TO_PLAIN_MAP = {
   "[02_DOSSIER // About & Bio]": "About Me",
   "[03_VAULT // Projects & Code Archive]": "Projects",
   "[04_SUBCULTURE // Anime, Music & Dreams]": "Favorites & Ideas",
-  "[05_PIPELINES // Tech Stack & Workflows]": "Skills & Guides",
+  "[05_CONTACT // Uplink & Socials]": "Contact",
   "[06_CONTACT // Uplink & Socials]": "Contact",
   "LVL 99 OVERLORD": "VIP Unlocked",
   "REBOOT": "Replay Intro",
@@ -4426,21 +4451,20 @@ const JARGON_TO_PLAIN_MAP = {
   // Contact Page
   "INDEX_LOG://COMM_SIGNAL://CONTACT_INTERFACE": "Get In Touch",
   "SECURE_TUNNEL // Uplink & Contact": "Send Me a Message",
-  "Submit your coordinate files and message logs. Our security pipeline encrypts transmissions via multi-hop nodes to verify secure handshakes. You can also voluntarily fuel caffeine cells via Coffee Protocols.": "Have a question, want to collaborate, or just want to say hi? Fill out the form and your note goes straight to my inbox — or buy me a coffee to support my work!",
+  "Submit your coordinate files and message logs. Our security pipeline encrypts transmissions via multi-hop nodes to verify secure handshakes. You can also support my educational content, community projects, and AI/ML studies via Support My Work.": "Have a question, want to collaborate, or just want to say hi? Fill out the form to send me a message — or use Support My Work to back my projects via PayPal.",
   "CIPHER_UPLINK Status : OK": "Contact Form: Ready",
   "TUNNEL_ROUTE: Port 3000 Verified": "Direct Email Delivery: Connected",
-  "HONEY_CAFFEINE_STOCK: Port Active": "Coffee Support: Open",
+  "SUPPORT_MY_WORK: PayPal Active": "Support My Work: PayPal Active",
   "STRIKE_RATE: Stable": "Response Status: Active",
   "DIRECT SOCIAL MEDIA CHANNELS": "Follow Me on Social Media",
   "LIVE_LINKS": "Active",
   "TRANSMITTED SIGNALS HISTORY LOG": "Your Sent Messages",
   "SECURE_DOCK": "CONTACT FORM",
-  "✉ SECURE_MESSAGE": "✉ Send a Message",
-  "☕ BUY_ME_A_COFFEE": "☕ Buy Me a Coffee",
-  "📰 NEWSLETTER_GATEWAY": "📰 Join Newsletter",
+  "✉ SECURE_MESSAGE": "✉ Send Me a Message",
+  "♥ SUPPORT_MY_WORK": "♥ Support My Work",
   "Draft generic transmissions, ask queries, or propose contract collaborations directly. This transaction registers instantly to the local buffer index.": "Send a question, project idea, or friendly hello right here — I'll get it straight in my inbox.",
-  "SELECT CAFFEINE PROTOCOLS:": "Pick a Coffee Support Amount:",
-  "CUSTOM RECHARGE VALUE (USD $):": "Or Enter Your Own Amount ($):",
+  "SELECT SUPPORT AMOUNT:": "Pick a Support Amount:",
+  "CUSTOM SUPPORT AMOUNT (USD $):": "Or Enter Your Own Amount ($):",
   "SENDER_COORDINATES://NAME": "Your Name",
   "TUNNEL_GATEWAY://EMAIL_UPLINK": "Your Email Address",
   "PROTOCOL_CATEGORY://TUNNEL_STREAM_FILTER": "What is this about?",

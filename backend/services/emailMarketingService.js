@@ -57,61 +57,76 @@ function getTransporter(config) {
  */
 export async function sendOwnerEmailNotification({
   subject,
+  exactSubject = false,
+  verbatimBody = null,
   submitterEmail,
   submitterName,
   formType,
   fields = {}
 }) {
   const config = getEmailConfig();
+  const safeSubject = sanitizeText(subject || `New ${formType || "Website"} Submission`, 160);
+  const finalSubject = exactSubject ? safeSubject : `[Goth Techies] ${safeSubject}`;
+  const safeEmail = isValidEmail(submitterEmail) ? submitterEmail.trim().toLowerCase() : "";
 
   if (!config.smtpConfigured) {
     return {
       sent: false,
       recipient: config.notifyEmail,
+      subject: finalSubject,
+      previewBody: verbatimBody !== null ? String(verbatimBody) : undefined,
       reason: "SMTP_PASS not configured yet (submission still saved to database)"
     };
   }
 
-  const safeSubject = sanitizeText(subject || `New ${formType || "Website"} Submission`, 160);
-  const safeEmail = isValidEmail(submitterEmail) ? submitterEmail.trim().toLowerCase() : "";
-  const safeName = submitterName ? sanitizeText(String(submitterName), 120) : "Website Visitor";
-  const safeFormType = sanitizeText(String(formType || "Website Form"), 80);
+  let textBody;
+  let htmlBody;
 
-  const fieldEntries = Object.entries(fields)
-    .filter(([, val]) => val !== undefined && val !== null && String(val).trim() !== "")
-    .map(([k, v]) => [sanitizeText(String(k), 64), sanitizeText(String(v), 2000)]);
+  if (verbatimBody !== null && verbatimBody !== undefined) {
+    const exactMessage = String(verbatimBody);
+    textBody = exactMessage;
+    htmlBody = `<div style="font-family:Arial,sans-serif;color:#111;white-space:pre-wrap;line-height:1.5;">${escapeHtml(exactMessage)}</div>`;
+  } else {
+    const safeName = submitterName ? sanitizeText(String(submitterName), 120) : "Website Visitor";
+    const safeFormType = sanitizeText(String(formType || "Website Form"), 80);
 
-  const textLines = [
-    `New submission from your website (${safeFormType})`,
-    `--------------------------------------------------`,
-    `Name: ${safeName}`,
-    `Email: ${safeEmail || "Not provided"}`,
-    ...fieldEntries.map(([k, v]) => `${k}: ${v}`),
-    `--------------------------------------------------`,
-    `Timestamp: ${new Date().toISOString()}`
-  ];
+    const fieldEntries = Object.entries(fields)
+      .filter(([, val]) => val !== undefined && val !== null && String(val).trim() !== "")
+      .map(([k, v]) => [sanitizeText(String(k), 64), sanitizeText(String(v), 2000)]);
 
-  const htmlRows = [
-    `<tr><td style="padding:6px 10px;font-weight:bold;color:#444;">Form</td><td style="padding:6px 10px;">${escapeHtml(safeFormType)}</td></tr>`,
-    `<tr><td style="padding:6px 10px;font-weight:bold;color:#444;">Name</td><td style="padding:6px 10px;">${escapeHtml(safeName)}</td></tr>`,
-    `<tr><td style="padding:6px 10px;font-weight:bold;color:#444;">Email</td><td style="padding:6px 10px;">${escapeHtml(safeEmail || "Not provided")}</td></tr>`,
-    ...fieldEntries.map(
-      ([k, v]) =>
-        `<tr><td style="padding:6px 10px;font-weight:bold;color:#444;">${escapeHtml(k)}</td><td style="padding:6px 10px;white-space:pre-wrap;">${escapeHtml(v)}</td></tr>`
-    )
-  ].join("");
+    const textLines = [
+      `New submission from your website (${safeFormType})`,
+      `--------------------------------------------------`,
+      `Name: ${safeName}`,
+      `Email: ${safeEmail || "Not provided"}`,
+      ...fieldEntries.map(([k, v]) => `${k}: ${v}`),
+      `--------------------------------------------------`,
+      `Timestamp: ${new Date().toISOString()}`
+    ];
 
-  const htmlBody = `
-    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#111;">
-      <h2 style="margin-bottom:12px;">New Website Submission: ${escapeHtml(safeFormType)}</h2>
-      <table style="border-collapse:collapse;width:100%;border:1px solid #ddd;">
-        ${htmlRows}
-      </table>
-      <p style="font-size:12px;color:#666;margin-top:14px;">
-        Received at ${escapeHtml(new Date().toISOString())}
-      </p>
-    </div>
-  `;
+    const htmlRows = [
+      `<tr><td style="padding:6px 10px;font-weight:bold;color:#444;">Form</td><td style="padding:6px 10px;">${escapeHtml(safeFormType)}</td></tr>`,
+      `<tr><td style="padding:6px 10px;font-weight:bold;color:#444;">Name</td><td style="padding:6px 10px;">${escapeHtml(safeName)}</td></tr>`,
+      `<tr><td style="padding:6px 10px;font-weight:bold;color:#444;">Email</td><td style="padding:6px 10px;">${escapeHtml(safeEmail || "Not provided")}</td></tr>`,
+      ...fieldEntries.map(
+        ([k, v]) =>
+          `<tr><td style="padding:6px 10px;font-weight:bold;color:#444;">${escapeHtml(k)}</td><td style="padding:6px 10px;white-space:pre-wrap;">${escapeHtml(v)}</td></tr>`
+      )
+    ].join("");
+
+    textBody = textLines.join("\n");
+    htmlBody = `
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#111;">
+        <h2 style="margin-bottom:12px;">New Website Submission: ${escapeHtml(safeFormType)}</h2>
+        <table style="border-collapse:collapse;width:100%;border:1px solid #ddd;">
+          ${htmlRows}
+        </table>
+        <p style="font-size:12px;color:#666;margin-top:14px;">
+          Received at ${escapeHtml(new Date().toISOString())}
+        </p>
+      </div>
+    `;
+  }
 
   try {
     const transporter = getTransporter(config);
@@ -119,20 +134,22 @@ export async function sendOwnerEmailNotification({
       from: `"Goth Techies Website" <${config.smtpUser}>`,
       to: config.notifyEmail,
       ...(safeEmail ? { replyTo: safeEmail } : {}),
-      subject: `[Goth Techies] ${safeSubject}`,
-      text: textLines.join("\n"),
+      subject: finalSubject,
+      text: textBody,
       html: htmlBody
     });
 
     return {
       sent: true,
-      recipient: config.notifyEmail
+      recipient: config.notifyEmail,
+      subject: finalSubject
     };
   } catch (err) {
     console.error("Email forwarding error:", err?.message || err);
     return {
       sent: false,
       recipient: config.notifyEmail,
+      subject: finalSubject,
       reason: "Email delivery failed (check SMTP settings)"
     };
   }
@@ -185,6 +202,8 @@ export async function processLeadAndNotify({
   firstName,
   formType,
   subject,
+  exactSubject = false,
+  verbatimBody = null,
   eventName,
   subscribeToList = false,
   fields = {}
@@ -192,6 +211,8 @@ export async function processLeadAndNotify({
   const [emailNotification, marketing] = await Promise.all([
     sendOwnerEmailNotification({
       subject,
+      exactSubject,
+      verbatimBody,
       submitterEmail: email,
       submitterName: firstName,
       formType,

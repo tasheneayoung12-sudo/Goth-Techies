@@ -16,7 +16,6 @@ export default defineConfig(() => {
           dossier: path.resolve(process.cwd(), 'dossier.html'),
           vault: path.resolve(process.cwd(), 'vault.html'),
           subculture: path.resolve(process.cwd(), 'subculture.html'),
-          pipelines: path.resolve(process.cwd(), 'pipelines.html'),
           contact: path.resolve(process.cwd(), 'contact.html'),
         }
       }
